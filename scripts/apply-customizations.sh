@@ -33,4 +33,8 @@ sed -i 's/--verifytypes orb /--verifytypes orb_sdk /' pyproject.toml
 sed -i "s/exclude = \['src\/orb\/_files.py'/exclude = ['src\/orb_sdk\/_files.py'/" pyproject.toml
 sed -i 's/known-first-party = \["orb", "tests"\]/known-first-party = ["orb_sdk", "tests"]/' pyproject.toml
 
+# Disable import sorting lint (orb->orb_sdk changes sort order)
+echo "Disabling I001 import sorting lint"
+sed -i 's/ignore = \[/ignore = [\n  # import sorting - disabled because orb->orb_sdk rename changes sort order\n  "I001",/' pyproject.toml
+
 echo "Customizations applied successfully"
