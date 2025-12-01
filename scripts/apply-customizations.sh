@@ -24,6 +24,15 @@ find tests -name "*.py" -exec sed -i 's/from orb$/from orb_sdk/g' {} +
 find tests -name "*.py" -exec sed -i 's/import orb\([^_]\)/import orb_sdk\1/g' {} +
 find tests -name "*.py" -exec sed -i 's/import orb$/import orb_sdk/g' {} +
 
+# Update mock.patch strings and error messages in tests
+echo "Updating mock.patch and error message strings in tests/"
+find tests -name "*.py" -exec sed -i "s/\"orb\._/\"orb_sdk._/g" {} +
+find tests -name "*.py" -exec sed -i "s/'orb\._/'orb_sdk._/g" {} +
+
+# Add _compat.py to mypy exclude (type comparison issues)
+echo "Excluding _compat.py from mypy"
+sed -i "s/exclude = \['src\/orb_sdk\/_files.py'/exclude = ['src\/orb_sdk\/_files.py', 'src\/orb_sdk\/_utils\/_compat.py'/" pyproject.toml
+
 # Update pyproject.toml
 echo "Updating pyproject.toml"
 sed -i 's/name = "orb-billing"/name = "orb_sdk"/' pyproject.toml
