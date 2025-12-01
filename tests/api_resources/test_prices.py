@@ -7,16 +7,16 @@ from typing import Any, cast
 
 import pytest
 
-from orb import Orb, AsyncOrb
-from orb.types import (
+from orb_sdk import Orb, AsyncOrb
+from orb_sdk.types import (
     PriceEvaluateResponse,
     PriceEvaluateMultipleResponse,
     PriceEvaluatePreviewEventsResponse,
 )
-from orb._utils import parse_datetime
+from orb_sdk._utils import parse_datetime
 from tests.utils import assert_matches_type
-from orb.pagination import SyncPage, AsyncPage
-from orb.types.shared import Price
+from orb_sdk.pagination import SyncPage, AsyncPage
+from orb_sdk.types.shared import Price
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 

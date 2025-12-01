@@ -18,12 +18,12 @@ import pytest
 from respx import MockRouter
 from pydantic import ValidationError
 
-from orb import Orb, AsyncOrb, APIResponseValidationError
-from orb._types import Omit
-from orb._utils import asyncify
-from orb._models import BaseModel, FinalRequestOptions
-from orb._exceptions import OrbError, APIStatusError, APITimeoutError, APIResponseValidationError
-from orb._base_client import (
+from orb_sdk import Orb, AsyncOrb, APIResponseValidationError
+from orb_sdk._types import Omit
+from orb_sdk._utils import asyncify
+from orb_sdk._models import BaseModel, FinalRequestOptions
+from orb_sdk._exceptions import OrbError, APIStatusError, APITimeoutError, APIResponseValidationError
+from orb_sdk._base_client import (
     DEFAULT_TIMEOUT,
     HTTPX_DEFAULT_TIMEOUT,
     BaseClient,

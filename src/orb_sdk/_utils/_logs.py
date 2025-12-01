@@ -1,7 +1,7 @@
 import os
 import logging
 
-logger: logging.Logger = logging.getLogger("orb")
+logger: logging.Logger = logging.getLogger("orb_sdk")
 httpx_logger: logging.Logger = logging.getLogger("httpx")
 
 

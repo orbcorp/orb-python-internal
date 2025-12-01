@@ -7,9 +7,9 @@ import pytest
 import pydantic
 from pydantic import Field
 
-from orb._utils import PropertyInfo
-from orb._compat import PYDANTIC_V1, parse_obj, model_dump, model_json
-from orb._models import DISCRIMINATOR_CACHE, BaseModel, construct_type
+from orb_sdk._utils import PropertyInfo
+from orb_sdk._compat import PYDANTIC_V1, parse_obj, model_dump, model_json
+from orb_sdk._models import DISCRIMINATOR_CACHE, BaseModel, construct_type
 
 
 class BasicModel(BaseModel):

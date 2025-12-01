@@ -6,8 +6,8 @@ import httpx
 import pytest
 import pydantic
 
-from orb import Orb, AsyncOrb, BaseModel
-from orb._response import (
+from orb_sdk import Orb, AsyncOrb, BaseModel
+from orb_sdk._response import (
     APIResponse,
     BaseAPIResponse,
     AsyncAPIResponse,
@@ -15,8 +15,8 @@ from orb._response import (
     AsyncBinaryAPIResponse,
     extract_response_type,
 )
-from orb._streaming import Stream
-from orb._base_client import FinalRequestOptions
+from orb_sdk._streaming import Stream
+from orb_sdk._base_client import FinalRequestOptions
 
 
 class ConcreteBaseAPIResponse(APIResponse[bytes]): ...
@@ -68,7 +68,7 @@ def test_response_parse_mismatched_basemodel(client: Orb) -> None:
 
     with pytest.raises(
         TypeError,
-        match="Pydantic models must subclass our base model type, e.g. `from orb import BaseModel`",
+        match="Pydantic models must subclass our base model type, e.g. `from orb_sdk import BaseModel`",
     ):
         response.parse(to=PydanticModel)
 
@@ -86,7 +86,7 @@ async def test_async_response_parse_mismatched_basemodel(async_client: AsyncOrb)
 
     with pytest.raises(
         TypeError,
-        match="Pydantic models must subclass our base model type, e.g. `from orb import BaseModel`",
+        match="Pydantic models must subclass our base model type, e.g. `from orb_sdk import BaseModel`",
     ):
         await response.parse(to=PydanticModel)
 

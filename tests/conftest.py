@@ -10,8 +10,8 @@ import httpx
 import pytest
 from pytest_asyncio import is_async_test
 
-from orb import Orb, AsyncOrb, DefaultAioHttpClient
-from orb._utils import is_dict
+from orb_sdk import Orb, AsyncOrb, DefaultAioHttpClient
+from orb_sdk._utils import is_dict
 
 if TYPE_CHECKING:
     from _pytest.fixtures import FixtureRequest  # pyright: ignore[reportPrivateImportUsage]

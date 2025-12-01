@@ -221,7 +221,7 @@ class BaseAPIResponse(Generic[R]):
             and not issubclass(origin, BaseModel)
             and issubclass(origin, pydantic.BaseModel)
         ):
-            raise TypeError("Pydantic models must subclass our base model type, e.g. `from orb import BaseModel`")
+            raise TypeError("Pydantic models must subclass our base model type, e.g. `from orb_sdk import BaseModel`")
 
         if (
             cast_to is not object
@@ -287,7 +287,7 @@ class APIResponse(BaseAPIResponse[R]):
         the `to` argument, e.g.
 
         ```py
-        from orb import BaseModel
+        from orb_sdk import BaseModel
 
 
         class MyModel(BaseModel):
@@ -389,7 +389,7 @@ class AsyncAPIResponse(BaseAPIResponse[R]):
         the `to` argument, e.g.
 
         ```py
-        from orb import BaseModel
+        from orb_sdk import BaseModel
 
 
         class MyModel(BaseModel):

@@ -1,4 +1,4 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-__title__ = "orb"
+__title__ = "orb_sdk"
 __version__ = "4.43.1"  # x-release-please-version

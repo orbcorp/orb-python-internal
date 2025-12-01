@@ -4,8 +4,8 @@ from typing import Sequence
 
 import pytest
 
-from orb._types import FileTypes
-from orb._utils import extract_files
+from orb_sdk._types import FileTypes
+from orb_sdk._utils import extract_files
 
 
 def test_removes_files_from_input() -> None:

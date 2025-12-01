@@ -6,10 +6,10 @@ import httpx
 import pytest
 import pydantic
 
-from orb import Orb, BaseModel
-from orb._streaming import Stream
-from orb._base_client import FinalRequestOptions
-from orb._legacy_response import LegacyAPIResponse
+from orb_sdk import Orb, BaseModel
+from orb_sdk._streaming import Stream
+from orb_sdk._base_client import FinalRequestOptions
+from orb_sdk._legacy_response import LegacyAPIResponse
 
 
 class PydanticModel(pydantic.BaseModel): ...
@@ -27,7 +27,7 @@ def test_response_parse_mismatched_basemodel(client: Orb) -> None:
 
     with pytest.raises(
         TypeError,
-        match="Pydantic models must subclass our base model type, e.g. `from orb import BaseModel`",
+        match="Pydantic models must subclass our base model type, e.g. `from orb_sdk import BaseModel`",
     ):
         response.parse(to=PydanticModel)
 

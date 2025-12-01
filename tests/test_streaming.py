@@ -5,8 +5,8 @@ from typing import Iterator, AsyncIterator
 import httpx
 import pytest
 
-from orb import Orb, AsyncOrb
-from orb._streaming import Stream, AsyncStream, ServerSentEvent
+from orb_sdk import Orb, AsyncOrb
+from orb_sdk._streaming import Stream, AsyncStream, ServerSentEvent
 
 
 @pytest.mark.asyncio
