@@ -241,6 +241,8 @@ select = [
 ignore = [
   # mutable defaults
   "B006",
+  # import sorting - disabled because orb->orb_sdk rename changes sort order
+  "I001",
 ]
 unfixable = [
   # disable auto fix for print statements
