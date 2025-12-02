@@ -29,9 +29,9 @@ echo "Updating mock.patch and error message strings in tests/"
 find tests -name "*.py" -exec sed -i "s/\"orb\._/\"orb_sdk._/g" {} +
 find tests -name "*.py" -exec sed -i "s/'orb\._/'orb_sdk._/g" {} +
 
-# Add _compat.py to mypy exclude (type comparison issues)
-echo "Excluding _compat.py from mypy"
-sed -i "s/exclude = \['src\/orb_sdk\/_files.py'/exclude = ['src\/orb_sdk\/_files.py', 'src\/orb_sdk\/_utils\/_compat.py'/" pyproject.toml
+# Update scripts/lint import check
+echo "Updating scripts/lint import check"
+sed -i "s/python -c 'import orb'/python -c 'import orb_sdk'/" scripts/lint
 
 # Update pyproject.toml
 echo "Updating pyproject.toml"
