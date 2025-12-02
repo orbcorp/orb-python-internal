@@ -752,7 +752,7 @@ class TestOrb:
         calculated = client._calculate_retry_timeout(remaining_retries, options, headers)
         assert calculated == pytest.approx(timeout, 0.5 * 0.875)  # pyright: ignore[reportUnknownMemberType]
 
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_retrying_timeout_errors_doesnt_leak(self, respx_mock: MockRouter, client: Orb) -> None:
         respx_mock.post("/customers").mock(side_effect=httpx.TimeoutException("Test timeout error"))
@@ -762,7 +762,7 @@ class TestOrb:
 
         assert _get_open_connections(client) == 0
 
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_retrying_status_errors_doesnt_leak(self, respx_mock: MockRouter, client: Orb) -> None:
         respx_mock.post("/customers").mock(return_value=httpx.Response(500))
@@ -772,7 +772,7 @@ class TestOrb:
         assert _get_open_connections(client) == 0
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     @pytest.mark.parametrize("failure_mode", ["status", "exception"])
     def test_retries_taken(
@@ -803,7 +803,7 @@ class TestOrb:
         assert int(response.http_request.headers.get("x-stainless-retry-count")) == failures_before_success
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_omit_retry_count_header(self, client: Orb, failures_before_success: int, respx_mock: MockRouter) -> None:
         client = client.with_options(max_retries=4)
@@ -826,7 +826,7 @@ class TestOrb:
         assert len(response.http_request.headers.get_list("x-stainless-retry-count")) == 0
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_overwrite_retry_count_header(
         self, client: Orb, failures_before_success: int, respx_mock: MockRouter
@@ -851,7 +851,7 @@ class TestOrb:
         assert response.http_request.headers.get("x-stainless-retry-count") == "42"
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     def test_retries_taken_new_response_class(
         self, client: Orb, failures_before_success: int, respx_mock: MockRouter
@@ -1630,7 +1630,7 @@ class TestAsyncOrb:
         calculated = async_client._calculate_retry_timeout(remaining_retries, options, headers)
         assert calculated == pytest.approx(timeout, 0.5 * 0.875)  # pyright: ignore[reportUnknownMemberType]
 
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     async def test_retrying_timeout_errors_doesnt_leak(self, respx_mock: MockRouter, async_client: AsyncOrb) -> None:
         respx_mock.post("/customers").mock(side_effect=httpx.TimeoutException("Test timeout error"))
@@ -1642,7 +1642,7 @@ class TestAsyncOrb:
 
         assert _get_open_connections(async_client) == 0
 
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     async def test_retrying_status_errors_doesnt_leak(self, respx_mock: MockRouter, async_client: AsyncOrb) -> None:
         respx_mock.post("/customers").mock(return_value=httpx.Response(500))
@@ -1654,7 +1654,7 @@ class TestAsyncOrb:
         assert _get_open_connections(async_client) == 0
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     @pytest.mark.parametrize("failure_mode", ["status", "exception"])
     async def test_retries_taken(
@@ -1685,7 +1685,7 @@ class TestAsyncOrb:
         assert int(response.http_request.headers.get("x-stainless-retry-count")) == failures_before_success
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     async def test_omit_retry_count_header(
         self, async_client: AsyncOrb, failures_before_success: int, respx_mock: MockRouter
@@ -1710,7 +1710,7 @@ class TestAsyncOrb:
         assert len(response.http_request.headers.get_list("x-stainless-retry-count")) == 0
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     async def test_overwrite_retry_count_header(
         self, async_client: AsyncOrb, failures_before_success: int, respx_mock: MockRouter
@@ -1735,7 +1735,7 @@ class TestAsyncOrb:
         assert response.http_request.headers.get("x-stainless-retry-count") == "42"
 
     @pytest.mark.parametrize("failures_before_success", [0, 2, 4])
-    @mock.patch("orb._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
+    @mock.patch("orb_sdk._base_client.BaseClient._calculate_retry_timeout", _low_retry_timeout)
     @pytest.mark.respx(base_url=base_url)
     async def test_retries_taken_new_response_class(
         self, async_client: AsyncOrb, failures_before_success: int, respx_mock: MockRouter

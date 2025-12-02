@@ -24,6 +24,20 @@ find tests -name "*.py" -exec sed -i 's/from orb$/from orb_sdk/g' {} +
 find tests -name "*.py" -exec sed -i 's/import orb\([^_]\)/import orb_sdk\1/g' {} +
 find tests -name "*.py" -exec sed -i 's/import orb$/import orb_sdk/g' {} +
 
+# Update mock.patch strings and error messages in tests
+echo "Updating mock.patch and error message strings in tests/"
+find tests -name "*.py" -exec sed -i "s/\"orb\._/\"orb_sdk._/g" {} +
+find tests -name "*.py" -exec sed -i "s/'orb\._/'orb_sdk._/g" {} +
+
+# Update scripts/lint import check
+echo "Updating scripts/lint import check"
+sed -i "s/python -c 'import orb'/python -c 'import orb_sdk'/" scripts/lint
+
+# Remove pydantic v1 tests (we only use pydantic v2)
+echo "Removing pydantic v1 tests from scripts/test"
+sed -i '/Running Pydantic v1 tests/d' scripts/test
+sed -i '/nox -s test-pydantic-v1/d' scripts/test
+
 # Update pyproject.toml
 echo "Updating pyproject.toml"
 sed -i 's/name = "orb-billing"/name = "orb_sdk"/' pyproject.toml
