@@ -16,6 +16,8 @@ __all__ = ["NewPlanGroupedAllocationPrice", "GroupedAllocationConfig", "Conversi
 
 
 class GroupedAllocationConfig(BaseModel):
+    """Configuration for grouped_allocation pricing"""
+
     allocation: str
     """Usage allocation per group"""
 
@@ -97,6 +99,9 @@ class NewPlanGroupedAllocationPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

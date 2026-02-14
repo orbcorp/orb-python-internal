@@ -16,14 +16,17 @@ __all__ = ["NewPlanGroupedTieredPrice", "GroupedTieredConfig", "GroupedTieredCon
 
 
 class GroupedTieredConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     tier_lower_bound: str
-    """Tier lower bound"""
 
     unit_amount: str
     """Per unit amount"""
 
 
 class GroupedTieredConfig(BaseModel):
+    """Configuration for grouped_tiered pricing"""
+
     grouping_key: str
     """The billable metric property used to group before tiering"""
 
@@ -105,6 +108,9 @@ class NewPlanGroupedTieredPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

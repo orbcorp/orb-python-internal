@@ -30,139 +30,170 @@ __all__ = [
     "UnitPrice",
     "UnitPriceCompositePriceFilter",
     "UnitPriceConversionRateConfig",
+    "UnitPriceLicenseType",
     "TieredPrice",
     "TieredPriceCompositePriceFilter",
     "TieredPriceConversionRateConfig",
+    "TieredPriceLicenseType",
     "BulkPrice",
     "BulkPriceCompositePriceFilter",
     "BulkPriceConversionRateConfig",
+    "BulkPriceLicenseType",
     "BulkWithFiltersPrice",
     "BulkWithFiltersPriceBulkWithFiltersConfig",
     "BulkWithFiltersPriceBulkWithFiltersConfigFilter",
     "BulkWithFiltersPriceBulkWithFiltersConfigTier",
     "BulkWithFiltersPriceCompositePriceFilter",
     "BulkWithFiltersPriceConversionRateConfig",
+    "BulkWithFiltersPriceLicenseType",
     "PackagePrice",
     "PackagePriceCompositePriceFilter",
     "PackagePriceConversionRateConfig",
+    "PackagePriceLicenseType",
     "MatrixPrice",
     "MatrixPriceCompositePriceFilter",
     "MatrixPriceConversionRateConfig",
+    "MatrixPriceLicenseType",
     "ThresholdTotalAmountPrice",
     "ThresholdTotalAmountPriceCompositePriceFilter",
     "ThresholdTotalAmountPriceConversionRateConfig",
     "ThresholdTotalAmountPriceThresholdTotalAmountConfig",
     "ThresholdTotalAmountPriceThresholdTotalAmountConfigConsumptionTable",
+    "ThresholdTotalAmountPriceLicenseType",
     "TieredPackagePrice",
     "TieredPackagePriceCompositePriceFilter",
     "TieredPackagePriceConversionRateConfig",
     "TieredPackagePriceTieredPackageConfig",
     "TieredPackagePriceTieredPackageConfigTier",
+    "TieredPackagePriceLicenseType",
     "TieredWithMinimumPrice",
     "TieredWithMinimumPriceCompositePriceFilter",
     "TieredWithMinimumPriceConversionRateConfig",
     "TieredWithMinimumPriceTieredWithMinimumConfig",
     "TieredWithMinimumPriceTieredWithMinimumConfigTier",
+    "TieredWithMinimumPriceLicenseType",
     "GroupedTieredPrice",
     "GroupedTieredPriceCompositePriceFilter",
     "GroupedTieredPriceConversionRateConfig",
     "GroupedTieredPriceGroupedTieredConfig",
     "GroupedTieredPriceGroupedTieredConfigTier",
+    "GroupedTieredPriceLicenseType",
     "TieredPackageWithMinimumPrice",
     "TieredPackageWithMinimumPriceCompositePriceFilter",
     "TieredPackageWithMinimumPriceConversionRateConfig",
     "TieredPackageWithMinimumPriceTieredPackageWithMinimumConfig",
     "TieredPackageWithMinimumPriceTieredPackageWithMinimumConfigTier",
+    "TieredPackageWithMinimumPriceLicenseType",
     "PackageWithAllocationPrice",
     "PackageWithAllocationPriceCompositePriceFilter",
     "PackageWithAllocationPriceConversionRateConfig",
     "PackageWithAllocationPricePackageWithAllocationConfig",
+    "PackageWithAllocationPriceLicenseType",
     "UnitWithPercentPrice",
     "UnitWithPercentPriceCompositePriceFilter",
     "UnitWithPercentPriceConversionRateConfig",
     "UnitWithPercentPriceUnitWithPercentConfig",
+    "UnitWithPercentPriceLicenseType",
     "MatrixWithAllocationPrice",
     "MatrixWithAllocationPriceCompositePriceFilter",
     "MatrixWithAllocationPriceConversionRateConfig",
+    "MatrixWithAllocationPriceLicenseType",
     "TieredWithProrationPrice",
     "TieredWithProrationPriceCompositePriceFilter",
     "TieredWithProrationPriceConversionRateConfig",
     "TieredWithProrationPriceTieredWithProrationConfig",
     "TieredWithProrationPriceTieredWithProrationConfigTier",
+    "TieredWithProrationPriceLicenseType",
     "UnitWithProrationPrice",
     "UnitWithProrationPriceCompositePriceFilter",
     "UnitWithProrationPriceConversionRateConfig",
     "UnitWithProrationPriceUnitWithProrationConfig",
+    "UnitWithProrationPriceLicenseType",
     "GroupedAllocationPrice",
     "GroupedAllocationPriceCompositePriceFilter",
     "GroupedAllocationPriceConversionRateConfig",
     "GroupedAllocationPriceGroupedAllocationConfig",
+    "GroupedAllocationPriceLicenseType",
     "BulkWithProrationPrice",
     "BulkWithProrationPriceBulkWithProrationConfig",
     "BulkWithProrationPriceBulkWithProrationConfigTier",
     "BulkWithProrationPriceCompositePriceFilter",
     "BulkWithProrationPriceConversionRateConfig",
+    "BulkWithProrationPriceLicenseType",
     "GroupedWithProratedMinimumPrice",
     "GroupedWithProratedMinimumPriceCompositePriceFilter",
     "GroupedWithProratedMinimumPriceConversionRateConfig",
     "GroupedWithProratedMinimumPriceGroupedWithProratedMinimumConfig",
+    "GroupedWithProratedMinimumPriceLicenseType",
     "GroupedWithMeteredMinimumPrice",
     "GroupedWithMeteredMinimumPriceCompositePriceFilter",
     "GroupedWithMeteredMinimumPriceConversionRateConfig",
     "GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfig",
     "GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfigScalingFactor",
     "GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfigUnitAmount",
+    "GroupedWithMeteredMinimumPriceLicenseType",
     "GroupedWithMinMaxThresholdsPrice",
     "GroupedWithMinMaxThresholdsPriceCompositePriceFilter",
     "GroupedWithMinMaxThresholdsPriceConversionRateConfig",
     "GroupedWithMinMaxThresholdsPriceGroupedWithMinMaxThresholdsConfig",
+    "GroupedWithMinMaxThresholdsPriceLicenseType",
     "MatrixWithDisplayNamePrice",
     "MatrixWithDisplayNamePriceCompositePriceFilter",
     "MatrixWithDisplayNamePriceConversionRateConfig",
     "MatrixWithDisplayNamePriceMatrixWithDisplayNameConfig",
     "MatrixWithDisplayNamePriceMatrixWithDisplayNameConfigUnitAmount",
+    "MatrixWithDisplayNamePriceLicenseType",
     "GroupedTieredPackagePrice",
     "GroupedTieredPackagePriceCompositePriceFilter",
     "GroupedTieredPackagePriceConversionRateConfig",
     "GroupedTieredPackagePriceGroupedTieredPackageConfig",
     "GroupedTieredPackagePriceGroupedTieredPackageConfigTier",
+    "GroupedTieredPackagePriceLicenseType",
     "MaxGroupTieredPackagePrice",
     "MaxGroupTieredPackagePriceCompositePriceFilter",
     "MaxGroupTieredPackagePriceConversionRateConfig",
     "MaxGroupTieredPackagePriceMaxGroupTieredPackageConfig",
     "MaxGroupTieredPackagePriceMaxGroupTieredPackageConfigTier",
+    "MaxGroupTieredPackagePriceLicenseType",
     "ScalableMatrixWithUnitPricingPrice",
     "ScalableMatrixWithUnitPricingPriceCompositePriceFilter",
     "ScalableMatrixWithUnitPricingPriceConversionRateConfig",
     "ScalableMatrixWithUnitPricingPriceScalableMatrixWithUnitPricingConfig",
     "ScalableMatrixWithUnitPricingPriceScalableMatrixWithUnitPricingConfigMatrixScalingFactor",
+    "ScalableMatrixWithUnitPricingPriceLicenseType",
     "ScalableMatrixWithTieredPricingPrice",
     "ScalableMatrixWithTieredPricingPriceCompositePriceFilter",
     "ScalableMatrixWithTieredPricingPriceConversionRateConfig",
     "ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfig",
     "ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfigMatrixScalingFactor",
     "ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfigTier",
+    "ScalableMatrixWithTieredPricingPriceLicenseType",
     "CumulativeGroupedBulkPrice",
     "CumulativeGroupedBulkPriceCompositePriceFilter",
     "CumulativeGroupedBulkPriceConversionRateConfig",
     "CumulativeGroupedBulkPriceCumulativeGroupedBulkConfig",
     "CumulativeGroupedBulkPriceCumulativeGroupedBulkConfigDimensionValue",
+    "CumulativeGroupedBulkPriceLicenseType",
     "CumulativeGroupedAllocationPrice",
     "CumulativeGroupedAllocationPriceCompositePriceFilter",
     "CumulativeGroupedAllocationPriceConversionRateConfig",
     "CumulativeGroupedAllocationPriceCumulativeGroupedAllocationConfig",
+    "CumulativeGroupedAllocationPriceLicenseType",
     "MinimumCompositePrice",
     "MinimumCompositePriceCompositePriceFilter",
     "MinimumCompositePriceConversionRateConfig",
-    "MinimumCompositePriceMinimumConfig",
+    "MinimumCompositePriceMinimumCompositeConfig",
+    "MinimumCompositePriceLicenseType",
     "PercentCompositePrice",
     "PercentCompositePriceCompositePriceFilter",
     "PercentCompositePriceConversionRateConfig",
     "PercentCompositePricePercentConfig",
+    "PercentCompositePriceLicenseType",
     "EventOutputPrice",
     "EventOutputPriceCompositePriceFilter",
     "EventOutputPriceConversionRateConfig",
     "EventOutputPriceEventOutputConfig",
+    "EventOutputPriceLicenseType",
 ]
 
 
@@ -180,6 +211,25 @@ class UnitPriceCompositePriceFilter(BaseModel):
 UnitPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class UnitPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class UnitPrice(BaseModel):
@@ -255,6 +305,13 @@ class UnitPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[UnitPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class TieredPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -270,6 +327,25 @@ class TieredPriceCompositePriceFilter(BaseModel):
 TieredPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class TieredPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class TieredPrice(BaseModel):
@@ -345,6 +421,13 @@ class TieredPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[TieredPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class BulkPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -360,6 +443,25 @@ class BulkPriceCompositePriceFilter(BaseModel):
 BulkPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class BulkPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class BulkPrice(BaseModel):
@@ -435,8 +537,17 @@ class BulkPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[BulkPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class BulkWithFiltersPriceBulkWithFiltersConfigFilter(BaseModel):
+    """Configuration for a single property filter"""
+
     property_key: str
     """Event property key to filter on"""
 
@@ -445,6 +556,8 @@ class BulkWithFiltersPriceBulkWithFiltersConfigFilter(BaseModel):
 
 
 class BulkWithFiltersPriceBulkWithFiltersConfigTier(BaseModel):
+    """Configuration for a single bulk pricing tier"""
+
     unit_amount: str
     """Amount per unit"""
 
@@ -453,6 +566,8 @@ class BulkWithFiltersPriceBulkWithFiltersConfigTier(BaseModel):
 
 
 class BulkWithFiltersPriceBulkWithFiltersConfig(BaseModel):
+    """Configuration for bulk_with_filters pricing"""
+
     filters: List[BulkWithFiltersPriceBulkWithFiltersConfigFilter]
     """Property filters to apply (all must match)"""
 
@@ -474,6 +589,25 @@ class BulkWithFiltersPriceCompositePriceFilter(BaseModel):
 BulkWithFiltersPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class BulkWithFiltersPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class BulkWithFiltersPrice(BaseModel):
@@ -549,6 +683,13 @@ class BulkWithFiltersPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[BulkWithFiltersPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class PackagePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -564,6 +705,25 @@ class PackagePriceCompositePriceFilter(BaseModel):
 PackagePriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class PackagePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class PackagePrice(BaseModel):
@@ -639,6 +799,13 @@ class PackagePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[PackagePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class MatrixPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -654,6 +821,25 @@ class MatrixPriceCompositePriceFilter(BaseModel):
 MatrixPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class MatrixPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class MatrixPrice(BaseModel):
@@ -729,6 +915,13 @@ class MatrixPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[MatrixPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class ThresholdTotalAmountPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -747,14 +940,17 @@ ThresholdTotalAmountPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class ThresholdTotalAmountPriceThresholdTotalAmountConfigConsumptionTable(BaseModel):
+    """Configuration for a single threshold"""
+
     threshold: str
-    """Quantity threshold"""
 
     total_amount: str
     """Total amount for this threshold"""
 
 
 class ThresholdTotalAmountPriceThresholdTotalAmountConfig(BaseModel):
+    """Configuration for threshold_total_amount pricing"""
+
     consumption_table: List[ThresholdTotalAmountPriceThresholdTotalAmountConfigConsumptionTable]
     """
     When the quantity consumed passes a provided threshold, the configured total
@@ -763,6 +959,25 @@ class ThresholdTotalAmountPriceThresholdTotalAmountConfig(BaseModel):
 
     prorate: Optional[bool] = None
     """If true, the unit price will be prorated to the billing period"""
+
+
+class ThresholdTotalAmountPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class ThresholdTotalAmountPrice(BaseModel):
@@ -838,6 +1053,13 @@ class ThresholdTotalAmountPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[ThresholdTotalAmountPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class TieredPackagePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -856,16 +1078,18 @@ TieredPackagePriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class TieredPackagePriceTieredPackageConfigTier(BaseModel):
+    """Configuration for a single tier with business logic"""
+
     per_unit: str
     """Price per package"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
 
 class TieredPackagePriceTieredPackageConfig(BaseModel):
+    """Configuration for tiered_package pricing"""
+
     package_size: str
-    """Package size"""
 
     tiers: List[TieredPackagePriceTieredPackageConfigTier]
     """Apply tiered pricing after rounding up the quantity to the package size.
@@ -874,6 +1098,25 @@ class TieredPackagePriceTieredPackageConfig(BaseModel):
     based on the total quantity rather than the number of packages, so they must be
     multiples of the package size.
     """
+
+
+class TieredPackagePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class TieredPackagePrice(BaseModel):
@@ -949,6 +1192,13 @@ class TieredPackagePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[TieredPackagePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class TieredWithMinimumPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -967,17 +1217,19 @@ TieredWithMinimumPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class TieredWithMinimumPriceTieredWithMinimumConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     minimum_amount: str
-    """Minimum amount"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
     unit_amount: str
     """Per unit amount"""
 
 
 class TieredWithMinimumPriceTieredWithMinimumConfig(BaseModel):
+    """Configuration for tiered_with_minimum pricing"""
+
     tiers: List[TieredWithMinimumPriceTieredWithMinimumConfigTier]
     """Tiered pricing with a minimum amount dependent on the volume tier.
 
@@ -989,6 +1241,25 @@ class TieredWithMinimumPriceTieredWithMinimumConfig(BaseModel):
 
     prorate: Optional[bool] = None
     """If true, the unit price will be prorated to the billing period"""
+
+
+class TieredWithMinimumPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class TieredWithMinimumPrice(BaseModel):
@@ -1064,6 +1335,13 @@ class TieredWithMinimumPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[TieredWithMinimumPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedTieredPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1082,14 +1360,17 @@ GroupedTieredPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedTieredPriceGroupedTieredConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     tier_lower_bound: str
-    """Tier lower bound"""
 
     unit_amount: str
     """Per unit amount"""
 
 
 class GroupedTieredPriceGroupedTieredConfig(BaseModel):
+    """Configuration for grouped_tiered pricing"""
+
     grouping_key: str
     """The billable metric property used to group before tiering"""
 
@@ -1098,6 +1379,25 @@ class GroupedTieredPriceGroupedTieredConfig(BaseModel):
     Apply tiered pricing to each segment generated after grouping with the provided
     key
     """
+
+
+class GroupedTieredPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedTieredPrice(BaseModel):
@@ -1173,6 +1473,13 @@ class GroupedTieredPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedTieredPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class TieredPackageWithMinimumPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1191,25 +1498,44 @@ TieredPackageWithMinimumPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class TieredPackageWithMinimumPriceTieredPackageWithMinimumConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     minimum_amount: str
-    """Minimum amount"""
 
     per_unit: str
-    """Price per package"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
 
 class TieredPackageWithMinimumPriceTieredPackageWithMinimumConfig(BaseModel):
+    """Configuration for tiered_package_with_minimum pricing"""
+
     package_size: float
-    """Package size"""
 
     tiers: List[TieredPackageWithMinimumPriceTieredPackageWithMinimumConfigTier]
     """Apply tiered pricing after rounding up the quantity to the package size.
 
     Tiers are defined using exclusive lower bounds.
     """
+
+
+class TieredPackageWithMinimumPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class TieredPackageWithMinimumPrice(BaseModel):
@@ -1285,6 +1611,13 @@ class TieredPackageWithMinimumPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[TieredPackageWithMinimumPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class PackageWithAllocationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1303,14 +1636,32 @@ PackageWithAllocationPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class PackageWithAllocationPricePackageWithAllocationConfig(BaseModel):
+    """Configuration for package_with_allocation pricing"""
+
     allocation: str
-    """Usage allocation"""
 
     package_amount: str
-    """Price per package"""
 
     package_size: str
-    """Package size"""
+
+
+class PackageWithAllocationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class PackageWithAllocationPrice(BaseModel):
@@ -1386,6 +1737,13 @@ class PackageWithAllocationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[PackageWithAllocationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class UnitWithPercentPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1404,11 +1762,32 @@ UnitWithPercentPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class UnitWithPercentPriceUnitWithPercentConfig(BaseModel):
+    """Configuration for unit_with_percent pricing"""
+
     percent: str
     """What percent, out of 100, of the calculated total to charge"""
 
     unit_amount: str
     """Rate per unit of usage"""
+
+
+class UnitWithPercentPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class UnitWithPercentPrice(BaseModel):
@@ -1484,6 +1863,13 @@ class UnitWithPercentPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[UnitWithPercentPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class MatrixWithAllocationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1499,6 +1885,25 @@ class MatrixWithAllocationPriceCompositePriceFilter(BaseModel):
 MatrixWithAllocationPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class MatrixWithAllocationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class MatrixWithAllocationPrice(BaseModel):
@@ -1574,6 +1979,13 @@ class MatrixWithAllocationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[MatrixWithAllocationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class TieredWithProrationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1592,6 +2004,8 @@ TieredWithProrationPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class TieredWithProrationPriceTieredWithProrationConfigTier(BaseModel):
+    """Configuration for a single tiered with proration tier"""
+
     tier_lower_bound: str
     """Inclusive tier starting value"""
 
@@ -1600,11 +2014,32 @@ class TieredWithProrationPriceTieredWithProrationConfigTier(BaseModel):
 
 
 class TieredWithProrationPriceTieredWithProrationConfig(BaseModel):
+    """Configuration for tiered_with_proration pricing"""
+
     tiers: List[TieredWithProrationPriceTieredWithProrationConfigTier]
     """
     Tiers for rating based on total usage quantities into the specified tier with
     proration
     """
+
+
+class TieredWithProrationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class TieredWithProrationPrice(BaseModel):
@@ -1680,6 +2115,13 @@ class TieredWithProrationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[TieredWithProrationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class UnitWithProrationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1698,8 +2140,29 @@ UnitWithProrationPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class UnitWithProrationPriceUnitWithProrationConfig(BaseModel):
+    """Configuration for unit_with_proration pricing"""
+
     unit_amount: str
     """Rate per unit of usage"""
+
+
+class UnitWithProrationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class UnitWithProrationPrice(BaseModel):
@@ -1775,6 +2238,13 @@ class UnitWithProrationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[UnitWithProrationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedAllocationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1793,6 +2263,8 @@ GroupedAllocationPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedAllocationPriceGroupedAllocationConfig(BaseModel):
+    """Configuration for grouped_allocation pricing"""
+
     allocation: str
     """Usage allocation per group"""
 
@@ -1801,6 +2273,25 @@ class GroupedAllocationPriceGroupedAllocationConfig(BaseModel):
 
     overage_unit_rate: str
     """Unit rate for post-allocation"""
+
+
+class GroupedAllocationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedAllocationPrice(BaseModel):
@@ -1876,8 +2367,17 @@ class GroupedAllocationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedAllocationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class BulkWithProrationPriceBulkWithProrationConfigTier(BaseModel):
+    """Configuration for a single bulk pricing tier with proration"""
+
     unit_amount: str
     """Cost per unit"""
 
@@ -1886,6 +2386,8 @@ class BulkWithProrationPriceBulkWithProrationConfigTier(BaseModel):
 
 
 class BulkWithProrationPriceBulkWithProrationConfig(BaseModel):
+    """Configuration for bulk_with_proration pricing"""
+
     tiers: List[BulkWithProrationPriceBulkWithProrationConfigTier]
     """Bulk tiers for rating based on total usage volume"""
 
@@ -1904,6 +2406,25 @@ class BulkWithProrationPriceCompositePriceFilter(BaseModel):
 BulkWithProrationPriceConversionRateConfig: TypeAlias = Annotated[
     Union[UnitConversionRateConfig, TieredConversionRateConfig], PropertyInfo(discriminator="conversion_rate_type")
 ]
+
+
+class BulkWithProrationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class BulkWithProrationPrice(BaseModel):
@@ -1979,6 +2500,13 @@ class BulkWithProrationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[BulkWithProrationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedWithProratedMinimumPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -1997,6 +2525,8 @@ GroupedWithProratedMinimumPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedWithProratedMinimumPriceGroupedWithProratedMinimumConfig(BaseModel):
+    """Configuration for grouped_with_prorated_minimum pricing"""
+
     grouping_key: str
     """How to determine the groups that should each have a minimum"""
 
@@ -2005,6 +2535,25 @@ class GroupedWithProratedMinimumPriceGroupedWithProratedMinimumConfig(BaseModel)
 
     unit_rate: str
     """The amount to charge per unit"""
+
+
+class GroupedWithProratedMinimumPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedWithProratedMinimumPrice(BaseModel):
@@ -2080,6 +2629,13 @@ class GroupedWithProratedMinimumPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedWithProratedMinimumPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedWithMeteredMinimumPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2098,22 +2654,25 @@ GroupedWithMeteredMinimumPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfigScalingFactor(BaseModel):
+    """Configuration for a scaling factor"""
+
     scaling_factor: str
-    """Scaling factor"""
 
     scaling_value: str
-    """Scaling value"""
 
 
 class GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfigUnitAmount(BaseModel):
+    """Configuration for a unit amount"""
+
     pricing_value: str
-    """Pricing value"""
 
     unit_amount: str
     """Per unit amount"""
 
 
 class GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfig(BaseModel):
+    """Configuration for grouped_with_metered_minimum pricing"""
+
     grouping_key: str
     """Used to partition the usage into groups.
 
@@ -2137,6 +2696,25 @@ class GroupedWithMeteredMinimumPriceGroupedWithMeteredMinimumConfig(BaseModel):
 
     The minimum amount is applied any unmatched usage.
     """
+
+
+class GroupedWithMeteredMinimumPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedWithMeteredMinimumPrice(BaseModel):
@@ -2212,6 +2790,13 @@ class GroupedWithMeteredMinimumPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedWithMeteredMinimumPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedWithMinMaxThresholdsPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2230,6 +2815,8 @@ GroupedWithMinMaxThresholdsPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedWithMinMaxThresholdsPriceGroupedWithMinMaxThresholdsConfig(BaseModel):
+    """Configuration for grouped_with_min_max_thresholds pricing"""
+
     grouping_key: str
     """The event property used to group before applying thresholds"""
 
@@ -2241,6 +2828,25 @@ class GroupedWithMinMaxThresholdsPriceGroupedWithMinMaxThresholdsConfig(BaseMode
 
     per_unit_rate: str
     """The base price charged per group"""
+
+
+class GroupedWithMinMaxThresholdsPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedWithMinMaxThresholdsPrice(BaseModel):
@@ -2316,6 +2922,13 @@ class GroupedWithMinMaxThresholdsPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedWithMinMaxThresholdsPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class MatrixWithDisplayNamePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2334,6 +2947,8 @@ MatrixWithDisplayNamePriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class MatrixWithDisplayNamePriceMatrixWithDisplayNameConfigUnitAmount(BaseModel):
+    """Configuration for a unit amount item"""
+
     dimension_value: str
     """The dimension value"""
 
@@ -2345,11 +2960,32 @@ class MatrixWithDisplayNamePriceMatrixWithDisplayNameConfigUnitAmount(BaseModel)
 
 
 class MatrixWithDisplayNamePriceMatrixWithDisplayNameConfig(BaseModel):
+    """Configuration for matrix_with_display_name pricing"""
+
     dimension: str
     """Used to determine the unit rate"""
 
     unit_amounts: List[MatrixWithDisplayNamePriceMatrixWithDisplayNameConfigUnitAmount]
     """Apply per unit pricing to each dimension value"""
+
+
+class MatrixWithDisplayNamePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class MatrixWithDisplayNamePrice(BaseModel):
@@ -2425,6 +3061,13 @@ class MatrixWithDisplayNamePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[MatrixWithDisplayNamePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class GroupedTieredPackagePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2443,25 +3086,46 @@ GroupedTieredPackagePriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class GroupedTieredPackagePriceGroupedTieredPackageConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     per_unit: str
-    """Price per package"""
+    """Per package"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
 
 class GroupedTieredPackagePriceGroupedTieredPackageConfig(BaseModel):
+    """Configuration for grouped_tiered_package pricing"""
+
     grouping_key: str
     """The event property used to group before tiering"""
 
     package_size: str
-    """Package size"""
 
     tiers: List[GroupedTieredPackagePriceGroupedTieredPackageConfigTier]
     """Apply tiered pricing after rounding up the quantity to the package size.
 
     Tiers are defined using exclusive lower bounds.
     """
+
+
+class GroupedTieredPackagePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class GroupedTieredPackagePrice(BaseModel):
@@ -2537,6 +3201,13 @@ class GroupedTieredPackagePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[GroupedTieredPackagePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class MaxGroupTieredPackagePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2555,24 +3226,45 @@ MaxGroupTieredPackagePriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class MaxGroupTieredPackagePriceMaxGroupTieredPackageConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     tier_lower_bound: str
-    """Tier lower bound"""
 
     unit_amount: str
     """Per unit amount"""
 
 
 class MaxGroupTieredPackagePriceMaxGroupTieredPackageConfig(BaseModel):
+    """Configuration for max_group_tiered_package pricing"""
+
     grouping_key: str
     """
     The event property used to group before tiering the group with the highest value
     """
 
     package_size: str
-    """Package size"""
 
     tiers: List[MaxGroupTieredPackagePriceMaxGroupTieredPackageConfigTier]
     """Apply tiered pricing to the largest group after grouping with the provided key."""
+
+
+class MaxGroupTieredPackagePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class MaxGroupTieredPackagePrice(BaseModel):
@@ -2648,6 +3340,13 @@ class MaxGroupTieredPackagePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[MaxGroupTieredPackagePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class ScalableMatrixWithUnitPricingPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2666,17 +3365,18 @@ ScalableMatrixWithUnitPricingPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class ScalableMatrixWithUnitPricingPriceScalableMatrixWithUnitPricingConfigMatrixScalingFactor(BaseModel):
+    """Configuration for a single matrix scaling factor"""
+
     first_dimension_value: str
-    """First dimension value"""
 
     scaling_factor: str
-    """Scaling factor"""
 
     second_dimension_value: Optional[str] = None
-    """Second dimension value (optional)"""
 
 
 class ScalableMatrixWithUnitPricingPriceScalableMatrixWithUnitPricingConfig(BaseModel):
+    """Configuration for scalable_matrix_with_unit_pricing pricing"""
+
     first_dimension: str
     """Used to determine the unit rate"""
 
@@ -2693,6 +3393,25 @@ class ScalableMatrixWithUnitPricingPriceScalableMatrixWithUnitPricingConfig(Base
 
     second_dimension: Optional[str] = None
     """Used to determine the unit rate (optional)"""
+
+
+class ScalableMatrixWithUnitPricingPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class ScalableMatrixWithUnitPricingPrice(BaseModel):
@@ -2768,6 +3487,13 @@ class ScalableMatrixWithUnitPricingPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[ScalableMatrixWithUnitPricingPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class ScalableMatrixWithTieredPricingPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2786,25 +3512,26 @@ ScalableMatrixWithTieredPricingPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfigMatrixScalingFactor(BaseModel):
+    """Configuration for a single matrix scaling factor"""
+
     first_dimension_value: str
-    """First dimension value"""
 
     scaling_factor: str
-    """Scaling factor"""
 
     second_dimension_value: Optional[str] = None
-    """Second dimension value (optional)"""
 
 
 class ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfigTier(BaseModel):
+    """Configuration for a single tier entry with business logic"""
+
     tier_lower_bound: str
-    """Tier lower bound"""
 
     unit_amount: str
-    """Per unit amount"""
 
 
 class ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfig(BaseModel):
+    """Configuration for scalable_matrix_with_tiered_pricing pricing"""
+
     first_dimension: str
     """Used for the scalable matrix first dimension"""
 
@@ -2814,10 +3541,28 @@ class ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfig(
     """Apply a scaling factor to each dimension"""
 
     tiers: List[ScalableMatrixWithTieredPricingPriceScalableMatrixWithTieredPricingConfigTier]
-    """Tier pricing structure"""
 
     second_dimension: Optional[str] = None
     """Used for the scalable matrix second dimension (optional)"""
+
+
+class ScalableMatrixWithTieredPricingPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class ScalableMatrixWithTieredPricingPrice(BaseModel):
@@ -2895,6 +3640,13 @@ class ScalableMatrixWithTieredPricingPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[ScalableMatrixWithTieredPricingPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class CumulativeGroupedBulkPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -2913,6 +3665,8 @@ CumulativeGroupedBulkPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class CumulativeGroupedBulkPriceCumulativeGroupedBulkConfigDimensionValue(BaseModel):
+    """Configuration for a dimension value entry"""
+
     grouping_key: str
     """Grouping key value"""
 
@@ -2924,11 +3678,31 @@ class CumulativeGroupedBulkPriceCumulativeGroupedBulkConfigDimensionValue(BaseMo
 
 
 class CumulativeGroupedBulkPriceCumulativeGroupedBulkConfig(BaseModel):
+    """Configuration for cumulative_grouped_bulk pricing"""
+
     dimension_values: List[CumulativeGroupedBulkPriceCumulativeGroupedBulkConfigDimensionValue]
     """Each tier lower bound must have the same group of values."""
 
     group: str
-    """Grouping key name"""
+
+
+class CumulativeGroupedBulkPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class CumulativeGroupedBulkPrice(BaseModel):
@@ -3004,6 +3778,13 @@ class CumulativeGroupedBulkPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[CumulativeGroupedBulkPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class CumulativeGroupedAllocationPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -3022,6 +3803,8 @@ CumulativeGroupedAllocationPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class CumulativeGroupedAllocationPriceCumulativeGroupedAllocationConfig(BaseModel):
+    """Configuration for cumulative_grouped_allocation pricing"""
+
     cumulative_allocation: str
     """The overall allocation across all groups"""
 
@@ -3033,6 +3816,25 @@ class CumulativeGroupedAllocationPriceCumulativeGroupedAllocationConfig(BaseMode
 
     unit_amount: str
     """The amount to charge for each unit outside of the allocation"""
+
+
+class CumulativeGroupedAllocationPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class CumulativeGroupedAllocationPrice(BaseModel):
@@ -3108,6 +3910,13 @@ class CumulativeGroupedAllocationPrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[CumulativeGroupedAllocationPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class MinimumCompositePriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -3125,12 +3934,33 @@ MinimumCompositePriceConversionRateConfig: TypeAlias = Annotated[
 ]
 
 
-class MinimumCompositePriceMinimumConfig(BaseModel):
+class MinimumCompositePriceMinimumCompositeConfig(BaseModel):
+    """Configuration for minimum_composite pricing"""
+
     minimum_amount: str
     """The minimum amount to apply"""
 
     prorated: Optional[bool] = None
     """If true, subtotals from this price are prorated based on the service period"""
+
+
+class MinimumCompositePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class MinimumCompositePrice(BaseModel):
@@ -3186,10 +4016,10 @@ class MinimumCompositePrice(BaseModel):
 
     minimum_amount: Optional[str] = None
 
-    minimum_config: MinimumCompositePriceMinimumConfig
-    """Configuration for minimum pricing"""
+    minimum_composite_config: MinimumCompositePriceMinimumCompositeConfig
+    """Configuration for minimum_composite pricing"""
 
-    price_model_type: Literal["minimum"] = FieldInfo(alias="model_type")
+    price_model_type: Literal["minimum_composite"] = FieldInfo(alias="model_type")
     """The pricing model type"""
 
     name: str
@@ -3205,6 +4035,13 @@ class MinimumCompositePrice(BaseModel):
     """
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
+
+    license_type: Optional[MinimumCompositePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
 
 
 class PercentCompositePriceCompositePriceFilter(BaseModel):
@@ -3224,8 +4061,29 @@ PercentCompositePriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class PercentCompositePricePercentConfig(BaseModel):
+    """Configuration for percent pricing"""
+
     percent: float
     """What percent of the component subtotals to charge"""
+
+
+class PercentCompositePriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class PercentCompositePrice(BaseModel):
@@ -3301,6 +4159,13 @@ class PercentCompositePrice(BaseModel):
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
 
+    license_type: Optional[PercentCompositePriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
+
 
 class EventOutputPriceCompositePriceFilter(BaseModel):
     field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
@@ -3319,6 +4184,8 @@ EventOutputPriceConversionRateConfig: TypeAlias = Annotated[
 
 
 class EventOutputPriceEventOutputConfig(BaseModel):
+    """Configuration for event_output pricing"""
+
     unit_rating_key: str
     """The key in the event data to extract the unit rate from."""
 
@@ -3334,6 +4201,25 @@ class EventOutputPriceEventOutputConfig(BaseModel):
 
     All events will also be grouped by their unit rate.
     """
+
+
+class EventOutputPriceLicenseType(BaseModel):
+    """
+    The LicenseType resource represents a type of license that can be assigned to users.
+    License types are used during billing by grouping metrics on the configured grouping key.
+    """
+
+    id: str
+    """The Orb-assigned unique identifier for the license type."""
+
+    grouping_key: str
+    """The key used for grouping licenses of this type.
+
+    This is typically a user identifier field.
+    """
+
+    name: str
+    """The name of the license type."""
 
 
 class EventOutputPrice(BaseModel):
@@ -3408,6 +4294,13 @@ class EventOutputPrice(BaseModel):
     """
 
     dimensional_price_configuration: Optional[DimensionalPriceConfiguration] = None
+
+    license_type: Optional[EventOutputPriceLicenseType] = None
+    """
+    The LicenseType resource represents a type of license that can be assigned to
+    users. License types are used during billing by grouping metrics on the
+    configured grouping key.
+    """
 
 
 Price: TypeAlias = Annotated[

@@ -76,6 +76,14 @@ from .webhooks import (
     Webhooks,
     AsyncWebhooks,
 )
+from .licenses import (
+    Licenses,
+    AsyncLicenses,
+    LicensesWithRawResponse,
+    AsyncLicensesWithRawResponse,
+    LicensesWithStreamingResponse,
+    AsyncLicensesWithStreamingResponse,
+)
 from .customers import (
     Customers,
     AsyncCustomers,
@@ -99,6 +107,22 @@ from .credit_notes import (
     AsyncCreditNotesWithRawResponse,
     CreditNotesWithStreamingResponse,
     AsyncCreditNotesWithStreamingResponse,
+)
+from .credit_blocks import (
+    CreditBlocks,
+    AsyncCreditBlocks,
+    CreditBlocksWithRawResponse,
+    AsyncCreditBlocksWithRawResponse,
+    CreditBlocksWithStreamingResponse,
+    AsyncCreditBlocksWithStreamingResponse,
+)
+from .license_types import (
+    LicenseTypes,
+    AsyncLicenseTypes,
+    LicenseTypesWithRawResponse,
+    AsyncLicenseTypesWithRawResponse,
+    LicenseTypesWithStreamingResponse,
+    AsyncLicenseTypesWithStreamingResponse,
 )
 from .subscriptions import (
     Subscriptions,
@@ -232,4 +256,22 @@ __all__ = [
     "AsyncSubscriptionChangesWithRawResponse",
     "SubscriptionChangesWithStreamingResponse",
     "AsyncSubscriptionChangesWithStreamingResponse",
+    "CreditBlocks",
+    "AsyncCreditBlocks",
+    "CreditBlocksWithRawResponse",
+    "AsyncCreditBlocksWithRawResponse",
+    "CreditBlocksWithStreamingResponse",
+    "AsyncCreditBlocksWithStreamingResponse",
+    "LicenseTypes",
+    "AsyncLicenseTypes",
+    "LicenseTypesWithRawResponse",
+    "AsyncLicenseTypesWithRawResponse",
+    "LicenseTypesWithStreamingResponse",
+    "AsyncLicenseTypesWithStreamingResponse",
+    "Licenses",
+    "AsyncLicenses",
+    "LicensesWithRawResponse",
+    "AsyncLicensesWithRawResponse",
+    "LicensesWithStreamingResponse",
+    "AsyncLicensesWithStreamingResponse",
 ]

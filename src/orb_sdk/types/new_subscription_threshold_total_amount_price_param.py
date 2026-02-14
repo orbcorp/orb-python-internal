@@ -19,14 +19,17 @@ __all__ = [
 
 
 class ThresholdTotalAmountConfigConsumptionTable(TypedDict, total=False):
+    """Configuration for a single threshold"""
+
     threshold: Required[str]
-    """Quantity threshold"""
 
     total_amount: Required[str]
     """Total amount for this threshold"""
 
 
 class ThresholdTotalAmountConfig(TypedDict, total=False):
+    """Configuration for threshold_total_amount pricing"""
+
     consumption_table: Required[Iterable[ThresholdTotalAmountConfigConsumptionTable]]
     """
     When the quantity consumed passes a provided threshold, the configured total
@@ -106,6 +109,9 @@ class NewSubscriptionThresholdTotalAmountPriceParam(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

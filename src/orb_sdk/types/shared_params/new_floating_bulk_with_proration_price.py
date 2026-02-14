@@ -19,6 +19,8 @@ __all__ = [
 
 
 class BulkWithProrationConfigTier(TypedDict, total=False):
+    """Configuration for a single bulk pricing tier with proration"""
+
     unit_amount: Required[str]
     """Cost per unit"""
 
@@ -27,6 +29,8 @@ class BulkWithProrationConfigTier(TypedDict, total=False):
 
 
 class BulkWithProrationConfig(TypedDict, total=False):
+    """Configuration for bulk_with_proration pricing"""
+
     tiers: Required[Iterable[BulkWithProrationConfigTier]]
     """Bulk tiers for rating based on total usage volume"""
 
@@ -97,6 +101,9 @@ class NewFloatingBulkWithProrationPrice(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

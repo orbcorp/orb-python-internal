@@ -9,14 +9,18 @@ from .threshold import Threshold
 from .shared.customer_minified import CustomerMinified
 from .shared.subscription_minified import SubscriptionMinified
 
-__all__ = ["Alert", "Metric", "Plan", "BalanceAlertStatus"]
+__all__ = ["Alert", "Metric", "Plan", "BalanceAlertStatus", "LicenseType"]
 
 
 class Metric(BaseModel):
+    """The metric the alert applies to."""
+
     id: str
 
 
 class Plan(BaseModel):
+    """The plan the alert applies to."""
+
     id: Optional[str] = None
 
     external_plan_id: Optional[str] = None
@@ -32,6 +36,8 @@ class Plan(BaseModel):
 
 
 class BalanceAlertStatus(BaseModel):
+    """Alert status is used to determine if an alert is currently in-alert or not."""
+
     in_alert: bool
     """Whether the alert is currently in-alert or not."""
 
@@ -39,7 +45,20 @@ class BalanceAlertStatus(BaseModel):
     """The value of the threshold that defines the alert status."""
 
 
+class LicenseType(BaseModel):
+    """Minified license type for alert serialization."""
+
+    id: str
+
+
 class Alert(BaseModel):
+    """
+    [Alerts within Orb](/product-catalog/configuring-alerts) monitor spending,
+    usage, or credit balance and trigger webhooks when a threshold is exceeded.
+
+    Alerts created through the API can be scoped to either customers or subscriptions.
+    """
+
     id: str
     """Also referred to as alert_id in this documentation."""
 
@@ -76,6 +95,7 @@ class Alert(BaseModel):
         "credit_balance_recovered",
         "usage_exceeded",
         "cost_exceeded",
+        "license_balance_threshold_reached",
     ]
     """The type of alert. This must be a valid alert type."""
 
@@ -84,3 +104,6 @@ class Alert(BaseModel):
 
     This field is only present for credit balance alerts.
     """
+
+    license_type: Optional[LicenseType] = None
+    """Minified license type for alert serialization."""

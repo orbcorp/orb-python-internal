@@ -14,6 +14,8 @@ __all__ = ["NewFloatingGroupedWithProratedMinimumPrice", "GroupedWithProratedMin
 
 
 class GroupedWithProratedMinimumConfig(TypedDict, total=False):
+    """Configuration for grouped_with_prorated_minimum pricing"""
+
     grouping_key: Required[str]
     """How to determine the groups that should each have a minimum"""
 
@@ -90,6 +92,9 @@ class NewFloatingGroupedWithProratedMinimumPrice(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

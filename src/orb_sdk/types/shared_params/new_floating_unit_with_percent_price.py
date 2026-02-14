@@ -14,6 +14,8 @@ __all__ = ["NewFloatingUnitWithPercentPrice", "UnitWithPercentConfig", "Conversi
 
 
 class UnitWithPercentConfig(TypedDict, total=False):
+    """Configuration for unit_with_percent pricing"""
+
     percent: Required[str]
     """What percent, out of 100, of the calculated total to charge"""
 
@@ -87,6 +89,9 @@ class NewFloatingUnitWithPercentPrice(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

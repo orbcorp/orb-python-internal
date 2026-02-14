@@ -258,6 +258,13 @@ class PaymentAttempt(BaseModel):
 
 
 class Invoice(BaseModel):
+    """
+    An [`Invoice`](/core-concepts#invoice) is a fundamental billing entity, representing the request for payment for
+    a single subscription. This includes a set of line items, which correspond to prices in the subscription's plan and
+    can represent fixed recurring fees or usage-based fees. They are generated at the end of a billing period, or as
+    the result of an action, such as a cancellation.
+    """
+
     id: str
 
     amount_due: str
@@ -391,6 +398,7 @@ class Invoice(BaseModel):
     | Peru                   | `pe_ruc`     | Peruvian RUC Number                                                                                     |
     | Philippines            | `ph_tin`     | Philippines Tax Identification Number                                                                   |
     | Poland                 | `eu_vat`     | European VAT Number                                                                                     |
+    | Poland                 | `pl_nip`     | Polish Tax ID Number                                                                                    |
     | Portugal               | `eu_vat`     | European VAT Number                                                                                     |
     | Romania                | `eu_vat`     | European VAT Number                                                                                     |
     | Romania                | `ro_tin`     | Romanian Tax ID Number                                                                                  |

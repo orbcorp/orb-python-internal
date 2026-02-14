@@ -21,6 +21,8 @@ __all__ = [
 
 
 class MatrixWithDisplayNameConfigUnitAmount(BaseModel):
+    """Configuration for a unit amount item"""
+
     dimension_value: str
     """The dimension value"""
 
@@ -32,6 +34,8 @@ class MatrixWithDisplayNameConfigUnitAmount(BaseModel):
 
 
 class MatrixWithDisplayNameConfig(BaseModel):
+    """Configuration for matrix_with_display_name pricing"""
+
     dimension: str
     """Used to determine the unit rate"""
 
@@ -107,6 +111,9 @@ class NewFloatingMatrixWithDisplayNamePrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.
