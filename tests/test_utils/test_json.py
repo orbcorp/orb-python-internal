@@ -5,8 +5,8 @@ from typing import Union
 
 import pydantic
 
-from orb import _compat
-from orb._utils._json import openapi_dumps
+from orb_sdk import _compat
+from orb_sdk._utils._json import openapi_dumps
 
 
 class TestOpenapiDumps:

@@ -7,10 +7,10 @@ from typing import Any, cast
 
 import pytest
 
-from orb import Orb, AsyncOrb
-from orb._utils import parse_date
+from orb_sdk import Orb, AsyncOrb
+from orb_sdk._utils import parse_date
 from tests.utils import assert_matches_type
-from orb.types.licenses import (
+from orb_sdk.types.licenses import (
     UsageGetUsageResponse,
     UsageGetAllUsageResponse,
 )
