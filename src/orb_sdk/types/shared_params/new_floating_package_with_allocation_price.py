@@ -14,14 +14,13 @@ __all__ = ["NewFloatingPackageWithAllocationPrice", "PackageWithAllocationConfig
 
 
 class PackageWithAllocationConfig(TypedDict, total=False):
+    """Configuration for package_with_allocation pricing"""
+
     allocation: Required[str]
-    """Usage allocation"""
 
     package_amount: Required[str]
-    """Price per package"""
 
     package_size: Required[str]
-    """Package size"""
 
 
 ConversionRateConfig: TypeAlias = Union[UnitConversionRateConfig, TieredConversionRateConfig]
@@ -90,6 +89,9 @@ class NewFloatingPackageWithAllocationPrice(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

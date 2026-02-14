@@ -110,11 +110,9 @@ class Ledger(SyncAPIResource):
 
         As usage for a customer is reported into Orb, credits may be deducted according
         to the customer's plan configuration. An automated deduction of this type will
-        result in a ledger entry, also with a starting and ending balance. In order to
-        provide better tracing capabilities for automatic deductions, Orb always
-        associates each automatic deduction with the `event_id` at the time of
-        ingestion, used to pinpoint _why_ credit deduction took place and to ensure that
-        credits are never deducted without an associated usage event.
+        result in a ledger entry, also with a starting and ending balance. Each day's
+        usage for a particular price, invoice, and block will be grouped into a single
+        entry.
 
         By default, Orb uses an algorithm that automatically deducts from the _soonest
         expiring credit block_ first in order to ensure that all credits are utilized
@@ -288,7 +286,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -461,7 +460,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -621,7 +621,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -789,7 +790,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -951,7 +953,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -1190,7 +1193,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -1363,7 +1367,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -1523,7 +1528,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -1691,7 +1697,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -1853,7 +1860,8 @@ class Ledger(SyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -2076,11 +2084,9 @@ class Ledger(SyncAPIResource):
 
         As usage for a customer is reported into Orb, credits may be deducted according
         to the customer's plan configuration. An automated deduction of this type will
-        result in a ledger entry, also with a starting and ending balance. In order to
-        provide better tracing capabilities for automatic deductions, Orb always
-        associates each automatic deduction with the `event_id` at the time of
-        ingestion, used to pinpoint _why_ credit deduction took place and to ensure that
-        credits are never deducted without an associated usage event.
+        result in a ledger entry, also with a starting and ending balance. Each day's
+        usage for a particular price, invoice, and block will be grouped into a single
+        entry.
 
         By default, Orb uses an algorithm that automatically deducts from the _soonest
         expiring credit block_ first in order to ensure that all credits are utilized
@@ -2261,11 +2267,9 @@ class AsyncLedger(AsyncAPIResource):
 
         As usage for a customer is reported into Orb, credits may be deducted according
         to the customer's plan configuration. An automated deduction of this type will
-        result in a ledger entry, also with a starting and ending balance. In order to
-        provide better tracing capabilities for automatic deductions, Orb always
-        associates each automatic deduction with the `event_id` at the time of
-        ingestion, used to pinpoint _why_ credit deduction took place and to ensure that
-        credits are never deducted without an associated usage event.
+        result in a ledger entry, also with a starting and ending balance. Each day's
+        usage for a particular price, invoice, and block will be grouped into a single
+        entry.
 
         By default, Orb uses an algorithm that automatically deducts from the _soonest
         expiring credit block_ first in order to ensure that all credits are utilized
@@ -2439,7 +2443,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -2612,7 +2617,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -2772,7 +2778,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -2940,7 +2947,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -3102,7 +3110,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -3341,7 +3350,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -3514,7 +3524,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -3674,7 +3685,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -3842,7 +3854,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -4004,7 +4017,8 @@ class AsyncLedger(AsyncAPIResource):
         also generate a one-off invoice for the customer for the credits pre-purchase.
         Note that you _must_ provide the `per_unit_cost_basis`, since the total charges
         on the invoice are calculated by multiplying the cost basis with the number of
-        credit units added.
+        credit units added. Additionally, Orb also enforces invoice generation when a
+        non-zero `per_unit_cost_basis` value is provided.
 
         ## Deducting Credits
 
@@ -4227,11 +4241,9 @@ class AsyncLedger(AsyncAPIResource):
 
         As usage for a customer is reported into Orb, credits may be deducted according
         to the customer's plan configuration. An automated deduction of this type will
-        result in a ledger entry, also with a starting and ending balance. In order to
-        provide better tracing capabilities for automatic deductions, Orb always
-        associates each automatic deduction with the `event_id` at the time of
-        ingestion, used to pinpoint _why_ credit deduction took place and to ensure that
-        credits are never deducted without an associated usage event.
+        result in a ledger entry, also with a starting and ending balance. Each day's
+        usage for a particular price, invoice, and block will be grouped into a single
+        entry.
 
         By default, Orb uses an algorithm that automatically deducts from the _soonest
         expiring credit block_ first in order to ensure that all credits are utilized

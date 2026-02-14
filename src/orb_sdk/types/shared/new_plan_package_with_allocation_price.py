@@ -16,14 +16,13 @@ __all__ = ["NewPlanPackageWithAllocationPrice", "PackageWithAllocationConfig", "
 
 
 class PackageWithAllocationConfig(BaseModel):
+    """Configuration for package_with_allocation pricing"""
+
     allocation: str
-    """Usage allocation"""
 
     package_amount: str
-    """Price per package"""
 
     package_size: str
-    """Package size"""
 
 
 ConversionRateConfig: TypeAlias = Annotated[
@@ -97,6 +96,9 @@ class NewPlanPackageWithAllocationPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

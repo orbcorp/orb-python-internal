@@ -21,14 +21,17 @@ __all__ = [
 
 
 class ThresholdTotalAmountConfigConsumptionTable(BaseModel):
+    """Configuration for a single threshold"""
+
     threshold: str
-    """Quantity threshold"""
 
     total_amount: str
     """Total amount for this threshold"""
 
 
 class ThresholdTotalAmountConfig(BaseModel):
+    """Configuration for threshold_total_amount pricing"""
+
     consumption_table: List[ThresholdTotalAmountConfigConsumptionTable]
     """
     When the quantity consumed passes a provided threshold, the configured total
@@ -110,6 +113,9 @@ class NewPlanThresholdTotalAmountPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

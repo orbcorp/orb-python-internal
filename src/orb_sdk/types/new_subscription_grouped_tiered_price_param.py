@@ -19,14 +19,17 @@ __all__ = [
 
 
 class GroupedTieredConfigTier(TypedDict, total=False):
+    """Configuration for a single tier"""
+
     tier_lower_bound: Required[str]
-    """Tier lower bound"""
 
     unit_amount: Required[str]
     """Per unit amount"""
 
 
 class GroupedTieredConfig(TypedDict, total=False):
+    """Configuration for grouped_tiered pricing"""
+
     grouping_key: Required[str]
     """The billable metric property used to group before tiering"""
 
@@ -106,6 +109,9 @@ class NewSubscriptionGroupedTieredPriceParam(TypedDict, total=False):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.

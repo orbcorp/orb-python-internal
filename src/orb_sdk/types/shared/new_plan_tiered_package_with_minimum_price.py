@@ -21,19 +21,19 @@ __all__ = [
 
 
 class TieredPackageWithMinimumConfigTier(BaseModel):
+    """Configuration for a single tier"""
+
     minimum_amount: str
-    """Minimum amount"""
 
     per_unit: str
-    """Price per package"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
 
 class TieredPackageWithMinimumConfig(BaseModel):
+    """Configuration for tiered_package_with_minimum pricing"""
+
     package_size: float
-    """Package size"""
 
     tiers: List[TieredPackageWithMinimumConfigTier]
     """Apply tiered pricing after rounding up the quantity to the package size.
@@ -113,6 +113,9 @@ class NewPlanTieredPackageWithMinimumPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

@@ -21,6 +21,8 @@ __all__ = [
 
 
 class TieredWithProrationConfigTier(BaseModel):
+    """Configuration for a single tiered with proration tier"""
+
     tier_lower_bound: str
     """Inclusive tier starting value"""
 
@@ -29,6 +31,8 @@ class TieredWithProrationConfigTier(BaseModel):
 
 
 class TieredWithProrationConfig(BaseModel):
+    """Configuration for tiered_with_proration pricing"""
+
     tiers: List[TieredWithProrationConfigTier]
     """
     Tiers for rating based on total usage quantities into the specified tier with
@@ -104,6 +108,9 @@ class NewFloatingTieredWithProrationPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

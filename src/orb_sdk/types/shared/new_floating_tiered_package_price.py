@@ -16,16 +16,18 @@ __all__ = ["NewFloatingTieredPackagePrice", "TieredPackageConfig", "TieredPackag
 
 
 class TieredPackageConfigTier(BaseModel):
+    """Configuration for a single tier with business logic"""
+
     per_unit: str
     """Price per package"""
 
     tier_lower_bound: str
-    """Tier lower bound"""
 
 
 class TieredPackageConfig(BaseModel):
+    """Configuration for tiered_package pricing"""
+
     package_size: str
-    """Package size"""
 
     tiers: List[TieredPackageConfigTier]
     """Apply tiered pricing after rounding up the quantity to the package size.
@@ -104,6 +106,9 @@ class NewFloatingTieredPackagePrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

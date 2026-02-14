@@ -16,6 +16,8 @@ __all__ = ["NewPlanUnitWithPercentPrice", "UnitWithPercentConfig", "ConversionRa
 
 
 class UnitWithPercentConfig(BaseModel):
+    """Configuration for unit_with_percent pricing"""
+
     percent: str
     """What percent, out of 100, of the calculated total to charge"""
 
@@ -94,6 +96,9 @@ class NewPlanUnitWithPercentPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

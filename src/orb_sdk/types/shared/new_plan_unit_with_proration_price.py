@@ -16,6 +16,8 @@ __all__ = ["NewPlanUnitWithProrationPrice", "UnitWithProrationConfig", "Conversi
 
 
 class UnitWithProrationConfig(BaseModel):
+    """Configuration for unit_with_proration pricing"""
+
     unit_amount: str
     """Rate per unit of usage"""
 
@@ -91,6 +93,9 @@ class NewPlanUnitWithProrationPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.

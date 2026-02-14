@@ -12,6 +12,8 @@ __all__ = ["NewAllocationPrice", "Filter"]
 
 
 class Filter(TypedDict, total=False):
+    """A PriceFilter that only allows item_id field for block filters."""
+
     field: Required[Literal["item_id"]]
     """The property of the price the block applies to. Only item_id is supported."""
 
@@ -53,6 +55,9 @@ class NewAllocationPrice(TypedDict, total=False):
     associated with. If not provided, the default allocation item for the currency
     will be used (e.g. 'Included Allocation (USD)').
     """
+
+    license_type_id: Optional[str]
+    """The license type ID to associate the price with license allocation."""
 
     per_unit_cost_basis: str
     """The (per-unit) cost basis of each created block.

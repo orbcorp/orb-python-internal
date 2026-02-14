@@ -10,6 +10,8 @@ __all__ = ["NewAllocationPrice", "Filter"]
 
 
 class Filter(BaseModel):
+    """A PriceFilter that only allows item_id field for block filters."""
+
     field: Literal["item_id"]
     """The property of the price the block applies to. Only item_id is supported."""
 
@@ -51,6 +53,9 @@ class NewAllocationPrice(BaseModel):
     associated with. If not provided, the default allocation item for the currency
     will be used (e.g. 'Included Allocation (USD)').
     """
+
+    license_type_id: Optional[str] = None
+    """The license type ID to associate the price with license allocation."""
 
     per_unit_cost_basis: Optional[str] = None
     """The (per-unit) cost basis of each created block.

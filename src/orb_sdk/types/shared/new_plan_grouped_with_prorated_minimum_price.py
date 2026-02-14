@@ -16,6 +16,8 @@ __all__ = ["NewPlanGroupedWithProratedMinimumPrice", "GroupedWithProratedMinimum
 
 
 class GroupedWithProratedMinimumConfig(BaseModel):
+    """Configuration for grouped_with_prorated_minimum pricing"""
+
     grouping_key: str
     """How to determine the groups that should each have a minimum"""
 
@@ -97,6 +99,9 @@ class NewPlanGroupedWithProratedMinimumPrice(BaseModel):
 
     If unspecified, a single invoice is produced per billing cycle.
     """
+
+    license_type_id: Optional[str] = None
+    """The ID of the license type to associate with this price."""
 
     metadata: Optional[Dict[str, Optional[str]]] = None
     """User-specified key/value pairs for the resource.
