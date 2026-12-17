@@ -68,6 +68,28 @@ class TestAlerts:
         assert_matches_type(Alert, alert, path=["response"])
 
     @parametrize
+    def test_method_update_with_all_params(self, client: Orb) -> None:
+        alert = client.alerts.update(
+            alert_configuration_id="alert_configuration_id",
+            thresholds=[{"value": 0}],
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+            threshold_overrides=[
+                {
+                    "group_values": ["string"],
+                    "thresholds": [{"value": 0}],
+                    "group_keys": ["string"],
+                }
+            ],
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
     def test_raw_response_update(self, client: Orb) -> None:
         response = client.alerts.with_raw_response.update(
             alert_configuration_id="alert_configuration_id",
@@ -146,6 +168,46 @@ class TestAlerts:
             assert_matches_type(SyncPage[Alert], alert, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_delete(self, client: Orb) -> None:
+        alert = client.alerts.delete(
+            "alert_configuration_id",
+        )
+        assert alert is None
+
+    @parametrize
+    def test_raw_response_delete(self, client: Orb) -> None:
+        response = client.alerts.with_raw_response.delete(
+            "alert_configuration_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        alert = response.parse()
+        assert alert is None
+
+    @parametrize
+    def test_streaming_response_delete(self, client: Orb) -> None:
+        with client.alerts.with_streaming_response.delete(
+            "alert_configuration_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            alert = response.parse()
+            assert alert is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_delete(self, client: Orb) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `alert_configuration_id` but received ''"
+        ):
+            client.alerts.with_raw_response.delete(
+                "",
+            )
 
     @parametrize
     def test_method_create_for_customer(self, client: Orb) -> None:
@@ -260,6 +322,72 @@ class TestAlerts:
             )
 
     @parametrize
+    def test_method_create_for_plan(self, client: Orb) -> None:
+        alert = client.alerts.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    def test_method_create_for_plan_with_all_params(self, client: Orb) -> None:
+        alert = client.alerts.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+            currency="currency",
+            grouping_keys=["string"],
+            metric_id="metric_id",
+            plan_version=0,
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_for_plan(self, client: Orb) -> None:
+        response = client.alerts.with_raw_response.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        alert = response.parse()
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_for_plan(self, client: Orb) -> None:
+        with client.alerts.with_streaming_response.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            alert = response.parse()
+            assert_matches_type(Alert, alert, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_create_for_plan(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `plan_id` but received ''"):
+            client.alerts.with_raw_response.create_for_plan(
+                plan_id="",
+                thresholds=[{"value": 0}],
+                type="usage_exceeded",
+            )
+
+    @parametrize
     def test_method_create_for_subscription(self, client: Orb) -> None:
         alert = client.alerts.create_for_subscription(
             subscription_id="subscription_id",
@@ -274,7 +402,23 @@ class TestAlerts:
             subscription_id="subscription_id",
             thresholds=[{"value": 0}],
             type="usage_exceeded",
+            currency="currency",
+            grouping_keys=["string"],
             metric_id="metric_id",
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+            threshold_overrides=[
+                {
+                    "group_values": ["string"],
+                    "thresholds": [{"value": 0}],
+                    "group_keys": ["string"],
+                }
+            ],
         )
         assert_matches_type(Alert, alert, path=["response"])
 
@@ -464,6 +608,28 @@ class TestAsyncAlerts:
         assert_matches_type(Alert, alert, path=["response"])
 
     @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncOrb) -> None:
+        alert = await async_client.alerts.update(
+            alert_configuration_id="alert_configuration_id",
+            thresholds=[{"value": 0}],
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+            threshold_overrides=[
+                {
+                    "group_values": ["string"],
+                    "thresholds": [{"value": 0}],
+                    "group_keys": ["string"],
+                }
+            ],
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
     async def test_raw_response_update(self, async_client: AsyncOrb) -> None:
         response = await async_client.alerts.with_raw_response.update(
             alert_configuration_id="alert_configuration_id",
@@ -542,6 +708,46 @@ class TestAsyncAlerts:
             assert_matches_type(AsyncPage[Alert], alert, path=["response"])
 
         assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_delete(self, async_client: AsyncOrb) -> None:
+        alert = await async_client.alerts.delete(
+            "alert_configuration_id",
+        )
+        assert alert is None
+
+    @parametrize
+    async def test_raw_response_delete(self, async_client: AsyncOrb) -> None:
+        response = await async_client.alerts.with_raw_response.delete(
+            "alert_configuration_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        alert = response.parse()
+        assert alert is None
+
+    @parametrize
+    async def test_streaming_response_delete(self, async_client: AsyncOrb) -> None:
+        async with async_client.alerts.with_streaming_response.delete(
+            "alert_configuration_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            alert = await response.parse()
+            assert alert is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_delete(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(
+            ValueError, match=r"Expected a non-empty value for `alert_configuration_id` but received ''"
+        ):
+            await async_client.alerts.with_raw_response.delete(
+                "",
+            )
 
     @parametrize
     async def test_method_create_for_customer(self, async_client: AsyncOrb) -> None:
@@ -656,6 +862,72 @@ class TestAsyncAlerts:
             )
 
     @parametrize
+    async def test_method_create_for_plan(self, async_client: AsyncOrb) -> None:
+        alert = await async_client.alerts.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    async def test_method_create_for_plan_with_all_params(self, async_client: AsyncOrb) -> None:
+        alert = await async_client.alerts.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+            currency="currency",
+            grouping_keys=["string"],
+            metric_id="metric_id",
+            plan_version=0,
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+        )
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_for_plan(self, async_client: AsyncOrb) -> None:
+        response = await async_client.alerts.with_raw_response.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        alert = response.parse()
+        assert_matches_type(Alert, alert, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_for_plan(self, async_client: AsyncOrb) -> None:
+        async with async_client.alerts.with_streaming_response.create_for_plan(
+            plan_id="plan_id",
+            thresholds=[{"value": 0}],
+            type="usage_exceeded",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            alert = await response.parse()
+            assert_matches_type(Alert, alert, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_create_for_plan(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `plan_id` but received ''"):
+            await async_client.alerts.with_raw_response.create_for_plan(
+                plan_id="",
+                thresholds=[{"value": 0}],
+                type="usage_exceeded",
+            )
+
+    @parametrize
     async def test_method_create_for_subscription(self, async_client: AsyncOrb) -> None:
         alert = await async_client.alerts.create_for_subscription(
             subscription_id="subscription_id",
@@ -670,7 +942,23 @@ class TestAsyncAlerts:
             subscription_id="subscription_id",
             thresholds=[{"value": 0}],
             type="usage_exceeded",
+            currency="currency",
+            grouping_keys=["string"],
             metric_id="metric_id",
+            price_filters=[
+                {
+                    "field": "price_id",
+                    "operator": "includes",
+                    "values": ["string"],
+                }
+            ],
+            threshold_overrides=[
+                {
+                    "group_values": ["string"],
+                    "thresholds": [{"value": 0}],
+                    "group_keys": ["string"],
+                }
+            ],
         )
         assert_matches_type(Alert, alert, path=["response"])
 

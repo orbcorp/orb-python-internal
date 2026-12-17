@@ -13,6 +13,7 @@ from orb_sdk.types import (
     LicenseCreateResponse,
     LicenseRetrieveResponse,
     LicenseDeactivateResponse,
+    LicenseBulkSetStateResponse,
     LicenseRetrieveByExternalIDResponse,
 )
 from orb_sdk._utils import parse_date
@@ -28,7 +29,7 @@ class TestLicenses:
     @parametrize
     def test_method_create(self, client: Orb) -> None:
         license = client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -37,7 +38,7 @@ class TestLicenses:
     @parametrize
     def test_method_create_with_all_params(self, client: Orb) -> None:
         license = client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
             end_date=parse_date("2026-01-27"),
@@ -48,7 +49,7 @@ class TestLicenses:
     @parametrize
     def test_raw_response_create(self, client: Orb) -> None:
         response = client.licenses.with_raw_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -61,7 +62,7 @@ class TestLicenses:
     @parametrize
     def test_streaming_response_create(self, client: Orb) -> None:
         with client.licenses.with_streaming_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         ) as response:
@@ -151,6 +152,58 @@ class TestLicenses:
 
             license = response.parse()
             assert_matches_type(SyncPage[LicenseListResponse], license, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_bulk_set_state(self, client: Orb) -> None:
+        license = client.licenses.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        )
+        assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
+
+    @parametrize
+    def test_raw_response_bulk_set_state(self, client: Orb) -> None:
+        response = client.licenses.with_raw_response.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        license = response.parse()
+        assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
+
+    @parametrize
+    def test_streaming_response_bulk_set_state(self, client: Orb) -> None:
+        with client.licenses.with_streaming_response.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            license = response.parse()
+            assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -255,7 +308,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_method_create(self, async_client: AsyncOrb) -> None:
         license = await async_client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -264,7 +317,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncOrb) -> None:
         license = await async_client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
             end_date=parse_date("2026-01-27"),
@@ -275,7 +328,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncOrb) -> None:
         response = await async_client.licenses.with_raw_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -288,7 +341,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncOrb) -> None:
         async with async_client.licenses.with_streaming_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         ) as response:
@@ -378,6 +431,58 @@ class TestAsyncLicenses:
 
             license = await response.parse()
             assert_matches_type(AsyncPage[LicenseListResponse], license, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_bulk_set_state(self, async_client: AsyncOrb) -> None:
+        license = await async_client.licenses.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        )
+        assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
+
+    @parametrize
+    async def test_raw_response_bulk_set_state(self, async_client: AsyncOrb) -> None:
+        response = await async_client.licenses.with_raw_response.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        license = response.parse()
+        assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_bulk_set_state(self, async_client: AsyncOrb) -> None:
+        async with async_client.licenses.with_streaming_response.bulk_set_state(
+            operations=[
+                {
+                    "active": True,
+                    "external_license_id": "x",
+                    "license_type_id": "license_type_id",
+                }
+            ],
+            subscription_id="subscription_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            license = await response.parse()
+            assert_matches_type(LicenseBulkSetStateResponse, license, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

@@ -10,7 +10,7 @@ import httpx
 
 from ... import _legacy_response
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -23,6 +23,23 @@ __all__ = ["Costs", "AsyncCosts"]
 
 
 class Costs(SyncAPIResource):
+    """
+    A customer is a buyer of your products, and the other party to the billing relationship.
+
+    In Orb, customers are assigned system generated identifiers automatically, but it's often desirable to have these
+    match existing identifiers in your system. To avoid having to denormalize Orb ID information, you can pass in an
+    `external_customer_id` with your own identifier. See
+    [Customer ID Aliases](/events-and-metrics/customer-aliases) for further information about how these
+    aliases work in Orb.
+
+    In addition to having an identifier in your system, a customer may exist in a payment provider solution like
+    Stripe. Use the `payment_provider_id` and the `payment_provider` enum field to express this mapping.
+
+    A customer also has a timezone (from the standard [IANA timezone database](https://www.iana.org/time-zones)), which
+    defaults to your account's timezone. See [Timezone localization](/essentials/timezones) for
+    information on what this timezone parameter influences within Orb.
+    """
+
     @cached_property
     def with_raw_response(self) -> CostsWithRawResponse:
         """
@@ -176,6 +193,16 @@ class Costs(SyncAPIResource):
         `secondary_grouping_key` based on the matrix price definition, for each
         `grouping_value` and `secondary_grouping_value` available.
 
+        ## Trials
+
+        During a trial, usage prices carry a trial discount, capped at the plan's trial
+        maximum amount (or 100% when no maximum is set), and the trial period is billed
+        as a single invoice dated at the trial's end. In the costs response,
+        trial-period usage appears at full list price in `subtotal`, with the trial
+        discount reflected in `total`: `total` is \\$$0 as long as usage stays within the
+        trial maximum, and usage beyond the maximum bills normally. Fixed fees are not
+        charged during a trial.
+
         Args:
           currency: The currency or custom pricing unit to use.
 
@@ -199,7 +226,7 @@ class Costs(SyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return self._get(
-            f"/customers/{customer_id}/costs",
+            path_template("/customers/{customer_id}/costs", customer_id=customer_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -352,6 +379,16 @@ class Costs(SyncAPIResource):
         `secondary_grouping_key` based on the matrix price definition, for each
         `grouping_value` and `secondary_grouping_value` available.
 
+        ## Trials
+
+        During a trial, usage prices carry a trial discount, capped at the plan's trial
+        maximum amount (or 100% when no maximum is set), and the trial period is billed
+        as a single invoice dated at the trial's end. In the costs response,
+        trial-period usage appears at full list price in `subtotal`, with the trial
+        discount reflected in `total`: `total` is \\$$0 as long as usage stays within the
+        trial maximum, and usage beyond the maximum bills normally. Fixed fees are not
+        charged during a trial.
+
         Args:
           currency: The currency or custom pricing unit to use.
 
@@ -377,7 +414,10 @@ class Costs(SyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return self._get(
-            f"/customers/external_customer_id/{external_customer_id}/costs",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/costs",
+                external_customer_id=external_customer_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -398,6 +438,23 @@ class Costs(SyncAPIResource):
 
 
 class AsyncCosts(AsyncAPIResource):
+    """
+    A customer is a buyer of your products, and the other party to the billing relationship.
+
+    In Orb, customers are assigned system generated identifiers automatically, but it's often desirable to have these
+    match existing identifiers in your system. To avoid having to denormalize Orb ID information, you can pass in an
+    `external_customer_id` with your own identifier. See
+    [Customer ID Aliases](/events-and-metrics/customer-aliases) for further information about how these
+    aliases work in Orb.
+
+    In addition to having an identifier in your system, a customer may exist in a payment provider solution like
+    Stripe. Use the `payment_provider_id` and the `payment_provider` enum field to express this mapping.
+
+    A customer also has a timezone (from the standard [IANA timezone database](https://www.iana.org/time-zones)), which
+    defaults to your account's timezone. See [Timezone localization](/essentials/timezones) for
+    information on what this timezone parameter influences within Orb.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncCostsWithRawResponse:
         """
@@ -551,6 +608,16 @@ class AsyncCosts(AsyncAPIResource):
         `secondary_grouping_key` based on the matrix price definition, for each
         `grouping_value` and `secondary_grouping_value` available.
 
+        ## Trials
+
+        During a trial, usage prices carry a trial discount, capped at the plan's trial
+        maximum amount (or 100% when no maximum is set), and the trial period is billed
+        as a single invoice dated at the trial's end. In the costs response,
+        trial-period usage appears at full list price in `subtotal`, with the trial
+        discount reflected in `total`: `total` is \\$$0 as long as usage stays within the
+        trial maximum, and usage beyond the maximum bills normally. Fixed fees are not
+        charged during a trial.
+
         Args:
           currency: The currency or custom pricing unit to use.
 
@@ -574,7 +641,7 @@ class AsyncCosts(AsyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return await self._get(
-            f"/customers/{customer_id}/costs",
+            path_template("/customers/{customer_id}/costs", customer_id=customer_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -727,6 +794,16 @@ class AsyncCosts(AsyncAPIResource):
         `secondary_grouping_key` based on the matrix price definition, for each
         `grouping_value` and `secondary_grouping_value` available.
 
+        ## Trials
+
+        During a trial, usage prices carry a trial discount, capped at the plan's trial
+        maximum amount (or 100% when no maximum is set), and the trial period is billed
+        as a single invoice dated at the trial's end. In the costs response,
+        trial-period usage appears at full list price in `subtotal`, with the trial
+        discount reflected in `total`: `total` is \\$$0 as long as usage stays within the
+        trial maximum, and usage beyond the maximum bills normally. Fixed fees are not
+        charged during a trial.
+
         Args:
           currency: The currency or custom pricing unit to use.
 
@@ -752,7 +829,10 @@ class AsyncCosts(AsyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return await self._get(
-            f"/customers/external_customer_id/{external_customer_id}/costs",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/costs",
+                external_customer_id=external_customer_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,

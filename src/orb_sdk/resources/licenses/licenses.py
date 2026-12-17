@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import Union, Iterable, Optional
 from datetime import date
 from typing_extensions import Literal
 
@@ -21,10 +21,11 @@ from ...types import (
     license_list_params,
     license_create_params,
     license_deactivate_params,
+    license_bulk_set_state_params,
     license_retrieve_by_external_id_params,
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -42,6 +43,7 @@ from ...types.license_list_response import LicenseListResponse
 from ...types.license_create_response import LicenseCreateResponse
 from ...types.license_retrieve_response import LicenseRetrieveResponse
 from ...types.license_deactivate_response import LicenseDeactivateResponse
+from ...types.license_bulk_set_state_response import LicenseBulkSetStateResponse
 from ...types.license_retrieve_by_external_id_response import LicenseRetrieveByExternalIDResponse
 
 __all__ = ["Licenses", "AsyncLicenses"]
@@ -165,7 +167,7 @@ class Licenses(SyncAPIResource):
         if not license_id:
             raise ValueError(f"Expected a non-empty value for `license_id` but received {license_id!r}")
         return self._get(
-            f"/licenses/{license_id}",
+            path_template("/licenses/{license_id}", license_id=license_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -228,6 +230,65 @@ class Licenses(SyncAPIResource):
             model=LicenseListResponse,
         )
 
+    def bulk_set_state(
+        self,
+        *,
+        operations: Iterable[license_bulk_set_state_params.Operation],
+        subscription_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> LicenseBulkSetStateResponse:
+        """
+        This endpoint sets many licenses on a subscription active or inactive in one
+        request, 100 at most by default.
+
+        Each operation names a license and the state it should end up in. A license
+        already in that state is left `unchanged`, so a request can be repeated safely.
+        The request is all or nothing: if any operation is invalid, nothing is written
+        and the error lists every invalid operation.
+
+        Setting a license's state replaces what was scheduled for it. Activating cancels
+        later licenses scheduled for the same external id, and deactivating cancels the
+        ones that would start on or after the deactivation date.
+
+        Args:
+          operations: The licenses to set active or inactive, 100 at most by default. A license can
+              appear only once.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        return self._post(
+            "/licenses/bulk",
+            body=maybe_transform(
+                {
+                    "operations": operations,
+                    "subscription_id": subscription_id,
+                },
+                license_bulk_set_state_params.LicenseBulkSetStateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=LicenseBulkSetStateResponse,
+        )
+
     def deactivate(
         self,
         license_id: str,
@@ -265,7 +326,7 @@ class Licenses(SyncAPIResource):
         if not license_id:
             raise ValueError(f"Expected a non-empty value for `license_id` but received {license_id!r}")
         return self._post(
-            f"/licenses/{license_id}/deactivate",
+            path_template("/licenses/{license_id}/deactivate", license_id=license_id),
             body=maybe_transform({"end_date": end_date}, license_deactivate_params.LicenseDeactivateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -311,7 +372,9 @@ class Licenses(SyncAPIResource):
                 f"Expected a non-empty value for `external_license_id` but received {external_license_id!r}"
             )
         return self._get(
-            f"/licenses/external_license_id/{external_license_id}",
+            path_template(
+                "/licenses/external_license_id/{external_license_id}", external_license_id=external_license_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -447,7 +510,7 @@ class AsyncLicenses(AsyncAPIResource):
         if not license_id:
             raise ValueError(f"Expected a non-empty value for `license_id` but received {license_id!r}")
         return await self._get(
-            f"/licenses/{license_id}",
+            path_template("/licenses/{license_id}", license_id=license_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -510,6 +573,65 @@ class AsyncLicenses(AsyncAPIResource):
             model=LicenseListResponse,
         )
 
+    async def bulk_set_state(
+        self,
+        *,
+        operations: Iterable[license_bulk_set_state_params.Operation],
+        subscription_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> LicenseBulkSetStateResponse:
+        """
+        This endpoint sets many licenses on a subscription active or inactive in one
+        request, 100 at most by default.
+
+        Each operation names a license and the state it should end up in. A license
+        already in that state is left `unchanged`, so a request can be repeated safely.
+        The request is all or nothing: if any operation is invalid, nothing is written
+        and the error lists every invalid operation.
+
+        Setting a license's state replaces what was scheduled for it. Activating cancels
+        later licenses scheduled for the same external id, and deactivating cancels the
+        ones that would start on or after the deactivation date.
+
+        Args:
+          operations: The licenses to set active or inactive, 100 at most by default. A license can
+              appear only once.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        return await self._post(
+            "/licenses/bulk",
+            body=await async_maybe_transform(
+                {
+                    "operations": operations,
+                    "subscription_id": subscription_id,
+                },
+                license_bulk_set_state_params.LicenseBulkSetStateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=LicenseBulkSetStateResponse,
+        )
+
     async def deactivate(
         self,
         license_id: str,
@@ -547,7 +669,7 @@ class AsyncLicenses(AsyncAPIResource):
         if not license_id:
             raise ValueError(f"Expected a non-empty value for `license_id` but received {license_id!r}")
         return await self._post(
-            f"/licenses/{license_id}/deactivate",
+            path_template("/licenses/{license_id}/deactivate", license_id=license_id),
             body=await async_maybe_transform({"end_date": end_date}, license_deactivate_params.LicenseDeactivateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -593,7 +715,9 @@ class AsyncLicenses(AsyncAPIResource):
                 f"Expected a non-empty value for `external_license_id` but received {external_license_id!r}"
             )
         return await self._get(
-            f"/licenses/external_license_id/{external_license_id}",
+            path_template(
+                "/licenses/external_license_id/{external_license_id}", external_license_id=external_license_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -624,6 +748,9 @@ class LicensesWithRawResponse:
         self.list = _legacy_response.to_raw_response_wrapper(
             licenses.list,
         )
+        self.bulk_set_state = _legacy_response.to_raw_response_wrapper(
+            licenses.bulk_set_state,
+        )
         self.deactivate = _legacy_response.to_raw_response_wrapper(
             licenses.deactivate,
         )
@@ -652,6 +779,9 @@ class AsyncLicensesWithRawResponse:
         )
         self.list = _legacy_response.async_to_raw_response_wrapper(
             licenses.list,
+        )
+        self.bulk_set_state = _legacy_response.async_to_raw_response_wrapper(
+            licenses.bulk_set_state,
         )
         self.deactivate = _legacy_response.async_to_raw_response_wrapper(
             licenses.deactivate,
@@ -682,6 +812,9 @@ class LicensesWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             licenses.list,
         )
+        self.bulk_set_state = to_streamed_response_wrapper(
+            licenses.bulk_set_state,
+        )
         self.deactivate = to_streamed_response_wrapper(
             licenses.deactivate,
         )
@@ -710,6 +843,9 @@ class AsyncLicensesWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             licenses.list,
+        )
+        self.bulk_set_state = async_to_streamed_response_wrapper(
+            licenses.bulk_set_state,
         )
         self.deactivate = async_to_streamed_response_wrapper(
             licenses.deactivate,

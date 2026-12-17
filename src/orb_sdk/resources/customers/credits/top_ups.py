@@ -10,7 +10,7 @@ import httpx
 
 from .... import _legacy_response
 from ...._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from ...._utils import maybe_transform, async_maybe_transform
+from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -31,6 +31,10 @@ __all__ = ["TopUps", "AsyncTopUps"]
 
 
 class TopUps(SyncAPIResource):
+    """
+    The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid credits within Orb.
+    """
+
     @cached_property
     def with_raw_response(self) -> TopUpsWithRawResponse:
         """
@@ -113,7 +117,7 @@ class TopUps(SyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return self._post(
-            f"/customers/{customer_id}/credits/top_ups",
+            path_template("/customers/{customer_id}/credits/top_ups", customer_id=customer_id),
             body=maybe_transform(
                 {
                     "amount": amount,
@@ -142,6 +146,7 @@ class TopUps(SyncAPIResource):
         customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -150,13 +155,25 @@ class TopUps(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncPage[TopUpListResponse]:
-        """List top-ups
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
-
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -171,7 +188,7 @@ class TopUps(SyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return self._get_api_list(
-            f"/customers/{customer_id}/credits/top_ups",
+            path_template("/customers/{customer_id}/credits/top_ups", customer_id=customer_id),
             page=SyncPage[TopUpListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -181,6 +198,7 @@ class TopUps(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_params.TopUpListParams,
@@ -223,7 +241,9 @@ class TopUps(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `top_up_id` but received {top_up_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            f"/customers/{customer_id}/credits/top_ups/{top_up_id}",
+            path_template(
+                "/customers/{customer_id}/credits/top_ups/{top_up_id}", customer_id=customer_id, top_up_id=top_up_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -299,7 +319,10 @@ class TopUps(SyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return self._post(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+                external_customer_id=external_customer_id,
+            ),
             body=maybe_transform(
                 {
                     "amount": amount,
@@ -359,7 +382,11 @@ class TopUps(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `top_up_id` but received {top_up_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups/{top_up_id}",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups/{top_up_id}",
+                external_customer_id=external_customer_id,
+                top_up_id=top_up_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -375,6 +402,7 @@ class TopUps(SyncAPIResource):
         external_customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -383,13 +411,25 @@ class TopUps(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncPage[TopUpListByExternalIDResponse]:
-        """List top-ups by external ID
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
-
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -406,7 +446,10 @@ class TopUps(SyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return self._get_api_list(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+                external_customer_id=external_customer_id,
+            ),
             page=SyncPage[TopUpListByExternalIDResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -416,6 +459,7 @@ class TopUps(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_by_external_id_params.TopUpListByExternalIDParams,
@@ -426,6 +470,10 @@ class TopUps(SyncAPIResource):
 
 
 class AsyncTopUps(AsyncAPIResource):
+    """
+    The [Credit Ledger Entry resource](/product-catalog/prepurchase) models prepaid credits within Orb.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncTopUpsWithRawResponse:
         """
@@ -508,7 +556,7 @@ class AsyncTopUps(AsyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return await self._post(
-            f"/customers/{customer_id}/credits/top_ups",
+            path_template("/customers/{customer_id}/credits/top_ups", customer_id=customer_id),
             body=await async_maybe_transform(
                 {
                     "amount": amount,
@@ -537,6 +585,7 @@ class AsyncTopUps(AsyncAPIResource):
         customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -545,13 +594,25 @@ class AsyncTopUps(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[TopUpListResponse, AsyncPage[TopUpListResponse]]:
-        """List top-ups
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
-
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -566,7 +627,7 @@ class AsyncTopUps(AsyncAPIResource):
         if not customer_id:
             raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
         return self._get_api_list(
-            f"/customers/{customer_id}/credits/top_ups",
+            path_template("/customers/{customer_id}/credits/top_ups", customer_id=customer_id),
             page=AsyncPage[TopUpListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -576,6 +637,7 @@ class AsyncTopUps(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_params.TopUpListParams,
@@ -618,7 +680,9 @@ class AsyncTopUps(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `top_up_id` but received {top_up_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            f"/customers/{customer_id}/credits/top_ups/{top_up_id}",
+            path_template(
+                "/customers/{customer_id}/credits/top_ups/{top_up_id}", customer_id=customer_id, top_up_id=top_up_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -694,7 +758,10 @@ class AsyncTopUps(AsyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return await self._post(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+                external_customer_id=external_customer_id,
+            ),
             body=await async_maybe_transform(
                 {
                     "amount": amount,
@@ -754,7 +821,11 @@ class AsyncTopUps(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `top_up_id` but received {top_up_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups/{top_up_id}",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups/{top_up_id}",
+                external_customer_id=external_customer_id,
+                top_up_id=top_up_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -770,6 +841,7 @@ class AsyncTopUps(AsyncAPIResource):
         external_customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -778,13 +850,25 @@ class AsyncTopUps(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[TopUpListByExternalIDResponse, AsyncPage[TopUpListByExternalIDResponse]]:
-        """List top-ups by external ID
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
-
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -801,7 +885,10 @@ class AsyncTopUps(AsyncAPIResource):
                 f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
             )
         return self._get_api_list(
-            f"/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/credits/top_ups",
+                external_customer_id=external_customer_id,
+            ),
             page=AsyncPage[TopUpListByExternalIDResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -811,6 +898,7 @@ class AsyncTopUps(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_by_external_id_params.TopUpListByExternalIDParams,

@@ -2,17 +2,25 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import List, Union, Optional
 from datetime import datetime
-from typing_extensions import Literal, Annotated, TypedDict
+from typing_extensions import Annotated, TypedDict
 
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
+from .subscription_status_filter import SubscriptionStatusFilter
 
 __all__ = ["SubscriptionListParams"]
 
 
 class SubscriptionListParams(TypedDict, total=False):
+    billing_entity_id: Optional[str]
+    """Filters to objects issued by this billing entity.
+
+    Filtering on the account's default billing entity also matches objects created
+    before the account had billing entities.
+    """
+
     created_at_gt: Annotated[Union[str, datetime, None], PropertyInfo(alias="created_at[gt]", format="iso8601")]
 
     created_at_gte: Annotated[Union[str, datetime, None], PropertyInfo(alias="created_at[gte]", format="iso8601")]
@@ -28,9 +36,9 @@ class SubscriptionListParams(TypedDict, total=False):
     request.
     """
 
-    customer_id: Optional[SequenceNotStr[str]]
+    customer_id: Union[str, SequenceNotStr[str], None]
 
-    external_customer_id: Optional[SequenceNotStr[str]]
+    external_customer_id: Union[str, SequenceNotStr[str], None]
 
     external_plan_id: Optional[str]
 
@@ -39,4 +47,4 @@ class SubscriptionListParams(TypedDict, total=False):
 
     plan_id: Optional[str]
 
-    status: Optional[Literal["active", "ended", "upcoming"]]
+    status: Union[SubscriptionStatusFilter, List[SubscriptionStatusFilter], None]

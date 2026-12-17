@@ -11,7 +11,7 @@ import httpx
 from .. import _legacy_response
 from ..types import credit_note_list_params, credit_note_create_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import maybe_transform, async_maybe_transform
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -23,6 +23,11 @@ __all__ = ["CreditNotes", "AsyncCreditNotes"]
 
 
 class CreditNotes(SyncAPIResource):
+    """
+    The [Credit Note](/invoicing/credit-notes) resource represents a credit that has been applied to a
+    particular invoice.
+    """
+
     @cached_property
     def with_raw_response(self) -> CreditNotesWithRawResponse:
         """
@@ -137,6 +142,7 @@ class CreditNotes(SyncAPIResource):
     def list(
         self,
         *,
+        billing_entity_id: Optional[str] | Omit = omit,
         created_at_gt: Union[str, datetime, None] | Omit = omit,
         created_at_gte: Union[str, datetime, None] | Omit = omit,
         created_at_lt: Union[str, datetime, None] | Omit = omit,
@@ -152,11 +158,14 @@ class CreditNotes(SyncAPIResource):
     ) -> SyncPage[CreditNote]:
         """Get a paginated list of CreditNotes.
 
-        Users can also filter by customer_id,
-        subscription_id, or external_customer_id. The credit notes will be returned in
+        The credit notes will be returned in
         reverse chronological order by `creation_time`.
 
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -180,6 +189,7 @@ class CreditNotes(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billing_entity_id": billing_entity_id,
                         "created_at_gt": created_at_gt,
                         "created_at_gte": created_at_gte,
                         "created_at_lt": created_at_lt,
@@ -220,7 +230,7 @@ class CreditNotes(SyncAPIResource):
         if not credit_note_id:
             raise ValueError(f"Expected a non-empty value for `credit_note_id` but received {credit_note_id!r}")
         return self._get(
-            f"/credit_notes/{credit_note_id}",
+            path_template("/credit_notes/{credit_note_id}", credit_note_id=credit_note_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -229,6 +239,11 @@ class CreditNotes(SyncAPIResource):
 
 
 class AsyncCreditNotes(AsyncAPIResource):
+    """
+    The [Credit Note](/invoicing/credit-notes) resource represents a credit that has been applied to a
+    particular invoice.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncCreditNotesWithRawResponse:
         """
@@ -343,6 +358,7 @@ class AsyncCreditNotes(AsyncAPIResource):
     def list(
         self,
         *,
+        billing_entity_id: Optional[str] | Omit = omit,
         created_at_gt: Union[str, datetime, None] | Omit = omit,
         created_at_gte: Union[str, datetime, None] | Omit = omit,
         created_at_lt: Union[str, datetime, None] | Omit = omit,
@@ -358,11 +374,14 @@ class AsyncCreditNotes(AsyncAPIResource):
     ) -> AsyncPaginator[CreditNote, AsyncPage[CreditNote]]:
         """Get a paginated list of CreditNotes.
 
-        Users can also filter by customer_id,
-        subscription_id, or external_customer_id. The credit notes will be returned in
+        The credit notes will be returned in
         reverse chronological order by `creation_time`.
 
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -386,6 +405,7 @@ class AsyncCreditNotes(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billing_entity_id": billing_entity_id,
                         "created_at_gt": created_at_gt,
                         "created_at_gte": created_at_gte,
                         "created_at_lt": created_at_lt,
@@ -426,7 +446,7 @@ class AsyncCreditNotes(AsyncAPIResource):
         if not credit_note_id:
             raise ValueError(f"Expected a non-empty value for `credit_note_id` but received {credit_note_id!r}")
         return await self._get(
-            f"/credit_notes/{credit_note_id}",
+            path_template("/credit_notes/{credit_note_id}", credit_note_id=credit_note_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

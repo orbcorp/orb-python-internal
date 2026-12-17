@@ -1,5 +1,543 @@
 # Changelog
 
+## [4.112.0](https://github.com/orbcorp/orb-python/compare/v4.111.0...v4.112.0) (2026-12-16)
+
+
+### Features
+
+* **api:** Reword SCIM prerequisites and add a limitations section ([#3106](https://github.com/orbcorp/orb-python/issues/3106)) ([c6ae077](https://github.com/orbcorp/orb-python/commit/c6ae0774b5ffbd367c18b230d7f5655e73ad2e95))
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([9cf1f3b](https://github.com/orbcorp/orb-python/commit/9cf1f3b3daf254dd8cf3ed60e8649ec1294856f2))
+
+## [4.111.0](https://github.com/orbcorp/orb-python/compare/v4.110.0...v4.111.0) (2026-12-15)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([9ce5018](https://github.com/orbcorp/orb-python/commit/9ce5018405a4c3a19d537add72fce48f075be737))
+* **api:** api update ([9ce5018](https://github.com/orbcorp/orb-python/commit/9ce5018405a4c3a19d537add72fce48f075be737))
+* **api:** api update ([d8588a9](https://github.com/orbcorp/orb-python/commit/d8588a939a1f7a44a093e340b761e1810b508f97))
+
+## [4.110.0](https://github.com/orbcorp/orb-python/compare/v4.109.0...v4.110.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([9565d58](https://github.com/orbcorp/orb-python/commit/9565d58e3dd10319c68a33e77e70c0d0cf358672))
+* **api:** Merge pull request [#2853](https://github.com/orbcorp/orb-python/issues/2853) from orbcorp/eric/inspect-contracts-docs-draft-9bb0 ([0fe2d07](https://github.com/orbcorp/orb-python/commit/0fe2d07dd4e7057193302c5626344c7f18ba74db))
+
+## [4.109.0](https://github.com/orbcorp/orb-python/compare/v4.108.0...v4.109.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([09651cc](https://github.com/orbcorp/orb-python/commit/09651cc805ce3511aae844b6da9c07d4d86a8fcb))
+
+## [4.108.0](https://github.com/orbcorp/orb-python/compare/v4.107.0...v4.108.0) (2026-12-10)
+
+
+### Features
+
+* **api:** Add prorated option to minimum adjustments ([9104ef5](https://github.com/orbcorp/orb-python/commit/9104ef5a18795e1f03c1ff07e7fa2c17987addf0))
+
+## [4.107.0](https://github.com/orbcorp/orb-python/compare/v4.106.0...v4.107.0) (2026-12-09)
+
+
+### Features
+
+* **api:** api update ([7dd406b](https://github.com/orbcorp/orb-python/commit/7dd406ba88926fc3c07ce51e93bd43be8d802deb))
+* **api:** api update ([7dd406b](https://github.com/orbcorp/orb-python/commit/7dd406ba88926fc3c07ce51e93bd43be8d802deb))
+
+## [4.106.0](https://github.com/orbcorp/orb-python/compare/v4.105.0...v4.106.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([bbdb771](https://github.com/orbcorp/orb-python/commit/bbdb771a7e300c255b3dbf7b8adf6268213f2470))
+* **api:** api update ([bbdb771](https://github.com/orbcorp/orb-python/commit/bbdb771a7e300c255b3dbf7b8adf6268213f2470))
+
+## [4.105.0](https://github.com/orbcorp/orb-python/compare/v4.104.0...v4.105.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([f3ecd07](https://github.com/orbcorp/orb-python/commit/f3ecd07b718190d28510b8f3b2c68b9d9531c8f6))
+
+## [4.104.0](https://github.com/orbcorp/orb-python/compare/v4.103.0...v4.104.0) (2026-11-26)
+
+
+### Features
+
+* **api:** api update ([89e1d06](https://github.com/orbcorp/orb-python/commit/89e1d064ee906e7a8b17aa86ee894d6df87e78d5))
+
+## [4.103.0](https://github.com/orbcorp/orb-python/compare/v4.102.0...v4.103.0) (2026-11-25)
+
+
+### Features
+
+* **api:** api update ([df9960c](https://github.com/orbcorp/orb-python/commit/df9960c4e07ac70192e0c52b2bb8f95e7ebba47f))
+
+## [4.102.0](https://github.com/orbcorp/orb-python/compare/v4.101.0...v4.102.0) (2026-11-24)
+
+
+### Features
+
+* **api:** api update ([601ac23](https://github.com/orbcorp/orb-python/commit/601ac23f7e64f88bbeb7d5f3a40644aaf6cc495a))
+
+## [4.101.0](https://github.com/orbcorp/orb-python/compare/v4.100.0...v4.101.0) (2026-11-21)
+
+
+### Features
+
+* **api:** api update ([bedac87](https://github.com/orbcorp/orb-python/commit/bedac87101a09a429e98c1c55d9f912d59df180a))
+* **api:** api update ([ef7bfcd](https://github.com/orbcorp/orb-python/commit/ef7bfcd9b7860be468af217505a141dd1738ecc0))
+* **api:** clarify net_terms day counting, with start date as day 1 ([ef7bfcd](https://github.com/orbcorp/orb-python/commit/ef7bfcd9b7860be468af217505a141dd1738ecc0))
+* **api:** Remove unsupported filters from list credit notes description ([6f7efb8](https://github.com/orbcorp/orb-python/commit/6f7efb807819299871eafa6e73a26dd8e0097089))
+
+## [4.100.0](https://github.com/orbcorp/orb-python/compare/v4.99.0...v4.100.0) (2026-11-18)
+
+
+### Features
+
+* **api:** api update ([36da32c](https://github.com/orbcorp/orb-python/commit/36da32c34fb1a396823a425e78f7db1b2198a8f8))
+* **api:** document currency handling and void examples for ledger entries ([3fabc14](https://github.com/orbcorp/orb-python/commit/3fabc14bbd98e4cf350c3677ccc6429133d7bedf))
+
+## [4.99.0](https://github.com/orbcorp/orb-python/compare/v4.98.0...v4.99.0) (2026-11-17)
+
+
+### Features
+
+* **api:** add plan.migration_scheduled webhook when a plan migration is created ([18e7f53](https://github.com/orbcorp/orb-python/commit/18e7f53ed4598595dcdf192d7d2a723d58839ab2))
+* **api:** add skip_grace_period option to plan version migrations ([18e7f53](https://github.com/orbcorp/orb-python/commit/18e7f53ed4598595dcdf192d7d2a723d58839ab2))
+
+## [4.98.0](https://github.com/orbcorp/orb-python/compare/v4.97.0...v4.98.0) (2026-11-14)
+
+
+### Features
+
+* **api:** api update ([c1c3934](https://github.com/orbcorp/orb-python/commit/c1c393434a47c7653f4bf3d91a0f795a28afe5c9))
+
+## [4.97.0](https://github.com/orbcorp/orb-python/compare/v4.96.0...v4.97.0) (2026-11-13)
+
+
+### Features
+
+* **api:** allow changing item_id on active metrics ([a611213](https://github.com/orbcorp/orb-python/commit/a6112135562d19816e733bb734d36de32bd68b41))
+* **api:** api update ([03a4f31](https://github.com/orbcorp/orb-python/commit/03a4f31dc94485760d08a0b8d1890cf3155d5df1))
+* **api:** api update ([f93f5bc](https://github.com/orbcorp/orb-python/commit/f93f5bc257084425cebda0f369e36b55e6e74843))
+
+## [4.96.0](https://github.com/orbcorp/orb-python/compare/v4.95.0...v4.96.0) (2026-11-07)
+
+
+### Features
+
+* **api:** api update ([b2bcdb5](https://github.com/orbcorp/orb-python/commit/b2bcdb5a2dc9cfa24a3e0b8f6dae56e3a9fbad3d))
+* **api:** credit block status `void` renamed to `deleted` for deleted blocks ([b2bcdb5](https://github.com/orbcorp/orb-python/commit/b2bcdb5a2dc9cfa24a3e0b8f6dae56e3a9fbad3d))
+
+## [4.95.0](https://github.com/orbcorp/orb-python/compare/v4.94.0...v4.95.0) (2026-11-06)
+
+
+### Features
+
+* **api:** add plan migration started, completed, and canceled webhooks ([5192f76](https://github.com/orbcorp/orb-python/commit/5192f76efe3cec8f821e22e06ab51a6c4d50009e))
+* **api:** add started_at and ended_at to plan migration resource ([5192f76](https://github.com/orbcorp/orb-python/commit/5192f76efe3cec8f821e22e06ab51a6c4d50009e))
+* **api:** api update ([5192f76](https://github.com/orbcorp/orb-python/commit/5192f76efe3cec8f821e22e06ab51a6c4d50009e))
+
+## [4.94.0](https://github.com/orbcorp/orb-python/compare/v4.93.0...v4.94.0) (2026-11-04)
+
+
+### Features
+
+* **api:** add price_ids to plan phases in plan responses ([8d7f015](https://github.com/orbcorp/orb-python/commit/8d7f0152f3925f92e5346766aa1e8bc882f1fc63))
+* **api:** support draft billable metrics with SQL/item edits and publish ([db3b4e6](https://github.com/orbcorp/orb-python/commit/db3b4e6212274541335bea29342800c30485ebee))
+
+
+### Chores
+
+* sync Mintlify edits from prod-docs ([4050926](https://github.com/orbcorp/orb-python/commit/40509260f4420180a88400ab616a87111e309676))
+
+## [4.93.0](https://github.com/orbcorp/orb-python/compare/v4.92.0...v4.93.0) (2026-10-31)
+
+
+### Features
+
+* **api:** add void status for deleted credit blocks in CreditBlock schema ([8cfb9d3](https://github.com/orbcorp/orb-python/commit/8cfb9d381bfa2afe920b3b0ce29a88d8b1b846d4))
+
+## [4.92.0](https://github.com/orbcorp/orb-python/compare/v4.91.0...v4.92.0) (2026-10-30)
+
+
+### Features
+
+* **api:** api update ([9cdbc30](https://github.com/orbcorp/orb-python/commit/9cdbc30d734f5a7ff1677e4b74d721a1d9876436))
+
+## [4.91.0](https://github.com/orbcorp/orb-python/compare/v4.90.0...v4.91.0) (2026-10-29)
+
+
+### Features
+
+* **api:** api update ([b60c86b](https://github.com/orbcorp/orb-python/commit/b60c86b9d133e78e704a7a7b5907f6429149fad8))
+
+## [4.90.0](https://github.com/orbcorp/orb-python/compare/v4.89.0...v4.90.0) (2026-10-27)
+
+
+### Features
+
+* **api:** allow up to 50 spend_exceeded alerts per plan or subscription ([488cf2a](https://github.com/orbcorp/orb-python/commit/488cf2a8bf70ff0c9e6328bc78297beef07c0438))
+
+## [4.89.0](https://github.com/orbcorp/orb-python/compare/v4.88.0...v4.89.0) (2026-10-24)
+
+
+### Features
+
+* **api:** add list endpoint for lightweight subscription summaries ([b17522c](https://github.com/orbcorp/orb-python/commit/b17522c8f879e89fc7123b58676cb63b496772eb))
+
+## [4.88.0](https://github.com/orbcorp/orb-python/compare/v4.87.0...v4.88.0) (2026-10-23)
+
+
+### Features
+
+* **api:** Add customer credit balance summary endpoints ([2c0c4ba](https://github.com/orbcorp/orb-python/commit/2c0c4baf8f772cbc7dd999cf3b5d38c46652ca57))
+* **api:** Add endpoint to update credit block metadata ([6de7be5](https://github.com/orbcorp/orb-python/commit/6de7be5ef7fefd5bac3a726604f133bc467cfc9f))
+* **api:** api update ([6de7be5](https://github.com/orbcorp/orb-python/commit/6de7be5ef7fefd5bac3a726604f133bc467cfc9f))
+* **api:** api update ([6de7be5](https://github.com/orbcorp/orb-python/commit/6de7be5ef7fefd5bac3a726604f133bc467cfc9f))
+* **api:** api update ([6de7be5](https://github.com/orbcorp/orb-python/commit/6de7be5ef7fefd5bac3a726604f133bc467cfc9f))
+
+
+### Chores
+
+* correct the standard webhook unwrap changelog entry ([#5](https://github.com/orbcorp/orb-python/issues/5)) ([cea6b4c](https://github.com/orbcorp/orb-python/commit/cea6b4c38a8422f9657443e94df4754627703747))
+
+## [4.87.0](https://github.com/orbcorp/orb-python/compare/v4.86.0...v4.87.0) (2026-10-22)
+
+
+### Features
+
+* **api:** add `webhooks.standard.unwrap_standard`, aliased as `webhooks.unwrap_standard`, which verifies and parses standard webhook payloads; `webhooks.unwrap` raises on a standard payload ([04f3ecc](https://github.com/orbcorp/orb-python/commit/04f3eccafeba7f35dd2194801a29ce000188da14))
+
+
+### Bug Fixes
+
+* **tests:** add payload_style to webhook test fixture ([ff4a045](https://github.com/orbcorp/orb-python/commit/ff4a0455f2a28e9328dba5142ebed9675f6b4080))
+* **tests:** add payload_style to webhook test fixture and recompute signature ([b81e7b6](https://github.com/orbcorp/orb-python/commit/b81e7b642c8c72ba9afdcb0ccbda942a53fbe149))
+
+
+### Chores
+
+* correct the payload styles changelog entry ([#4](https://github.com/orbcorp/orb-python/issues/4)) ([abc3f88](https://github.com/orbcorp/orb-python/commit/abc3f8895629a9a12c8cb36f8feec239bf5f58ba))
+
+## [4.86.0](https://github.com/orbcorp/orb-python/compare/v4.85.0...v4.86.0) (2026-10-21)
+
+
+### Features
+
+* **api:** add `payload_style` to webhook payloads, and publish standard payload types and the `UnwrapWebhookEventStandard` union ([9e85109](https://github.com/orbcorp/orb-python/commit/9e851096ce38cc7e7bffc5a585bce8ffe7c77489))
+
+## [4.85.0](https://github.com/orbcorp/orb-python/compare/v4.84.0...v4.85.0) (2026-10-20)
+
+
+### Features
+
+* **api:** add `plan.created` and `plan.edited` webhook events ([ac40bd3](https://github.com/orbcorp/orb-python/commit/ac40bd3bfb91ee73766a58b175674219034ac8ce))
+* **api:** add `tax_reason` field to tax amount entries ([c0bd3a5](https://github.com/orbcorp/orb-python/commit/c0bd3a5299a1d4331ff61bdefc42bfb434e82aae))
+
+## [4.84.0](https://github.com/orbcorp/orb-python/compare/v4.83.0...v4.84.0) (2026-10-16)
+
+
+### Features
+
+* **api:** api update ([55e9c25](https://github.com/orbcorp/orb-python/commit/55e9c259e55d3337ada8c7364cc414a590fad818))
+
+
+### Bug Fixes
+
+* **tests:** cap max test Python below 3.15 ([6d33eb0](https://github.com/orbcorp/orb-python/commit/6d33eb0c9204675cf84a306b098c4ca6d15bbd73))
+* **tests:** cap max test Python below 3.15 ([0717890](https://github.com/orbcorp/orb-python/commit/07178906d2a4cec37f37aae3a675de3c7f795f12))
+
+## [4.83.0](https://github.com/orbcorp/orb-python/compare/v4.82.0...v4.83.0) (2026-10-09)
+
+
+### Features
+
+* **api:** api update ([54a0237](https://github.com/orbcorp/orb-python/commit/54a0237c8dbfb3c688cfcab560b69f5729d24fa2))
+* **api:** support listing pricebook prices and filtering by product_id in GET /v1/prices ([54a0237](https://github.com/orbcorp/orb-python/commit/54a0237c8dbfb3c688cfcab560b69f5729d24fa2))
+
+
+### Bug Fixes
+
+* **api:** make shared_payment_token_id optional when paying an invoice ([54a0237](https://github.com/orbcorp/orb-python/commit/54a0237c8dbfb3c688cfcab560b69f5729d24fa2))
+
+## [4.82.0](https://github.com/orbcorp/orb-python/compare/v4.81.0...v4.82.0) (2026-10-08)
+
+
+### Features
+
+* **api:** add endpoint to bulk create dimensional price group prices ([864b12e](https://github.com/orbcorp/orb-python/commit/864b12ef36e86b5ac4bcc5b574e507e02e215246))
+
+
+### Bug Fixes
+
+* **api:** clarify grouped subscription usage returns all groups in one response, no pagination ([864b12e](https://github.com/orbcorp/orb-python/commit/864b12ef36e86b5ac4bcc5b574e507e02e215246))
+
+## [4.81.0](https://github.com/orbcorp/orb-python/compare/v4.80.1...v4.81.0) (2026-10-07)
+
+
+### Features
+
+* **api:** add billable_metric_id filter, price_count, and prices list endpoint for dimensional price groups ([00791a1](https://github.com/orbcorp/orb-python/commit/00791a13e20ea897392e801db30d3ca5d471bc03))
+
+## [4.80.1](https://github.com/orbcorp/orb-python/compare/v4.80.0...v4.80.1) (2026-10-02)
+
+
+### Bug Fixes
+
+* **client:** drop duplicate webhooks properties ([90bc3d1](https://github.com/orbcorp/orb-python/commit/90bc3d1b5b32584557b72ec63258dfeb50c254ed))
+* repair lint after typed webhook events ([845e0ea](https://github.com/orbcorp/orb-python/commit/845e0ea2d8de1f639eea10bc79b79b271a5ccad3))
+* **webhooks:** sort imports in webhooks resource ([380c33e](https://github.com/orbcorp/orb-python/commit/380c33eeed17f41752e97aa55f826bceb861d681))
+
+## [4.80.0](https://github.com/orbcorp/orb-python/compare/v4.79.0...v4.80.0) (2026-10-01)
+
+
+### Features
+
+* **api:** add `customer_id` and `status` filters to list backfills endpoint ([2d00f8f](https://github.com/orbcorp/orb-python/commit/2d00f8fed6ea4a03a743a7f0d0bb93878ff0fae5))
+* **api:** add `payment_received_at` field to invoice responses ([2f62942](https://github.com/orbcorp/orb-python/commit/2f62942aefd00235b7f41709b679aab62c5aa2bc))
+
+
+### Bug Fixes
+
+* **api:** correct webhook doc page titles and remove inapplicable auth section ([2f62942](https://github.com/orbcorp/orb-python/commit/2f62942aefd00235b7f41709b679aab62c5aa2bc))
+
+## [4.79.0](https://github.com/orbcorp/orb-python/compare/v4.78.0...v4.79.0) (2026-09-25)
+
+
+### Features
+
+* **api:** api update ([b7e7040](https://github.com/orbcorp/orb-python/commit/b7e7040fbcedba38e350743a1862c41d160720c8))
+* **api:** label webhook event operations by event name and category tag ([b7e7040](https://github.com/orbcorp/orb-python/commit/b7e7040fbcedba38e350743a1862c41d160720c8))
+
+## [4.78.0](https://github.com/orbcorp/orb-python/compare/v4.77.0...v4.78.0) (2026-09-24)
+
+
+### Features
+
+* **api:** api update ([f7c9fb6](https://github.com/orbcorp/orb-python/commit/f7c9fb6fad46e4f4b730dba87e67065ba035d3ef))
+* **api:** api update ([f7c9fb6](https://github.com/orbcorp/orb-python/commit/f7c9fb6fad46e4f4b730dba87e67065ba035d3ef))
+* **api:** api update ([f7c9fb6](https://github.com/orbcorp/orb-python/commit/f7c9fb6fad46e4f4b730dba87e67065ba035d3ef))
+* **api:** api update ([d3fb2ca](https://github.com/orbcorp/orb-python/commit/d3fb2ca058edd7048f36b77b2971725df6dd4702))
+* **api:** api update ([d3fb2ca](https://github.com/orbcorp/orb-python/commit/d3fb2ca058edd7048f36b77b2971725df6dd4702))
+* **api:** api update ([d3fb2ca](https://github.com/orbcorp/orb-python/commit/d3fb2ca058edd7048f36b77b2971725df6dd4702))
+* **api:** api update ([5acfbff](https://github.com/orbcorp/orb-python/commit/5acfbff138711c5ab929e62d3ade418c81a15ebc))
+* **api:** api update ([5acfbff](https://github.com/orbcorp/orb-python/commit/5acfbff138711c5ab929e62d3ade418c81a15ebc))
+* **api:** api update ([5acfbff](https://github.com/orbcorp/orb-python/commit/5acfbff138711c5ab929e62d3ade418c81a15ebc))
+* **api:** api update ([5acfbff](https://github.com/orbcorp/orb-python/commit/5acfbff138711c5ab929e62d3ade418c81a15ebc))
+* **api:** hide internal webapp-api endpoints from public API reference ([985685f](https://github.com/orbcorp/orb-python/commit/985685f536a530222a30bec8de3f21cdec85c7b4))
+
+
+### Bug Fixes
+
+* **api:** allow exact one-year timeframes for subscription usage/costs endpoints ([985685f](https://github.com/orbcorp/orb-python/commit/985685f536a530222a30bec8de3f21cdec85c7b4))
+* **api:** correctly apply plan name when updating a draft plan ([d3fb2ca](https://github.com/orbcorp/orb-python/commit/d3fb2ca058edd7048f36b77b2971725df6dd4702))
+* **api:** fix Java SDK build error caused by empty webhook event properties marker ([985685f](https://github.com/orbcorp/orb-python/commit/985685f536a530222a30bec8de3f21cdec85c7b4))
+* **api:** no functional change, only schema ordering reshuffled ([985685f](https://github.com/orbcorp/orb-python/commit/985685f536a530222a30bec8de3f21cdec85c7b4))
+
+## [4.77.0](https://github.com/orbcorp/orb-python/compare/v4.76.0...v4.77.0) (2026-09-21)
+
+
+### Features
+
+* **api:** api update ([0f6af58](https://github.com/orbcorp/orb-python/commit/0f6af586b40fc81da6349facd874dac553786dae))
+
+## [4.76.0](https://github.com/orbcorp/orb-python/compare/v4.75.0...v4.76.0) (2026-09-13)
+
+
+### Features
+
+* **api:** add `include_zero_quantity_line_items` param and `hidden_line_item_count` to invoice endpoints ([c33396c](https://github.com/orbcorp/orb-python/commit/c33396c6058994256f89461d3f330d73bb3844ad))
+
+## [4.75.0](https://github.com/orbcorp/orb-python/compare/v4.74.0...v4.75.0) (2026-09-12)
+
+
+### Features
+
+* **api:** remove deprecated debug parameter and response details from ingestion ([94aad33](https://github.com/orbcorp/orb-python/commit/94aad3378776b5ea4939b7a9ff366ad7775cea0f))
+
+## [4.74.0](https://github.com/orbcorp/orb-python/compare/v4.73.0...v4.74.0) (2026-09-10)
+
+
+### Features
+
+* **api:** api update ([8100da8](https://github.com/orbcorp/orb-python/commit/8100da8101e2bafa47f2270bfc33438b6883cf91))
+
+## [4.73.0](https://github.com/orbcorp/orb-python/compare/v4.72.0...v4.73.0) (2026-09-07)
+
+
+### Features
+
+* **api:** add `tiered_matrix_with_allocation` price model ([04bcca9](https://github.com/orbcorp/orb-python/commit/04bcca9cedb6f2bfc69800b027c95e03b7f4f955))
+
+## [4.72.0](https://github.com/orbcorp/orb-python/compare/v4.71.0...v4.72.0) (2026-09-04)
+
+
+### Features
+
+* **api:** api update ([a0cf67d](https://github.com/orbcorp/orb-python/commit/a0cf67dcd732595d9e704b066e23a72d63d5e5ac))
+
+## [4.71.0](https://github.com/orbcorp/orb-python/compare/v4.70.1...v4.71.0) (2026-09-03)
+
+
+### Features
+
+* **api:** support partial grouping key targeting in alert threshold overrides ([4a09627](https://github.com/orbcorp/orb-python/commit/4a096275154aece52dcd9b30b559280ba24d8009))
+
+## [4.70.1](https://github.com/orbcorp/orb-python/compare/v4.70.0...v4.70.1) (2026-08-28)
+
+
+### Bug Fixes
+
+* **api:** require non-empty `country` in customer address input ([e04a00c](https://github.com/orbcorp/orb-python/commit/e04a00c0a195e8da500fb5e9ce43d80d5ca51fdc))
+
+## [4.70.0](https://github.com/orbcorp/orb-python/compare/v4.69.0...v4.70.0) (2026-08-25)
+
+
+### Features
+
+* **api:** restore deprecated `scaling_factor` field on unit and matrix price configs ([f994b1c](https://github.com/orbcorp/orb-python/commit/f994b1c536e5c2f8dc8a4e928202b03b3cc2ba98))
+
+
+### Bug Fixes
+
+* **api:** reject empty or missing dimension values in dimensional price configuration ([f994b1c](https://github.com/orbcorp/orb-python/commit/f994b1c536e5c2f8dc8a4e928202b03b3cc2ba98))
+
+## [4.69.0](https://github.com/orbcorp/orb-python/compare/v4.68.0...v4.69.0) (2026-08-19)
+
+
+### Features
+
+* **api:** api update ([050010a](https://github.com/orbcorp/orb-python/commit/050010a4b87b68d91de63ebc793c64c1e2e82c06))
+
+## [4.68.0](https://github.com/orbcorp/orb-python/compare/v4.67.0...v4.68.0) (2026-08-07)
+
+
+### Features
+
+* **api:** api update ([09add25](https://github.com/orbcorp/orb-python/commit/09add256375a0a521cb1a3fea60eafbcee39b28d))
+
+## [4.67.0](https://github.com/orbcorp/orb-python/compare/v4.66.0...v4.67.0) (2026-08-05)
+
+
+### Features
+
+* **api:** add `grouped_tiered_matrix` price model for per-dimension tiered rates ([ac4f5cc](https://github.com/orbcorp/orb-python/commit/ac4f5cced8db65a9390839334a9cdee45b3446d0))
+
+## [4.66.0](https://github.com/orbcorp/orb-python/compare/v4.65.0...v4.66.0) (2026-08-04)
+
+
+### Features
+
+* **api:** api update ([e776a3e](https://github.com/orbcorp/orb-python/commit/e776a3e820f9b8e343b8d3a84873c5958cde2e46))
+* **api:** api update ([e776a3e](https://github.com/orbcorp/orb-python/commit/e776a3e820f9b8e343b8d3a84873c5958cde2e46))
+* **api:** api update ([e776a3e](https://github.com/orbcorp/orb-python/commit/e776a3e820f9b8e343b8d3a84873c5958cde2e46))
+
+
+### Bug Fixes
+
+* **api:** correct next_attempt_at accuracy in invoice auto-collection response ([e776a3e](https://github.com/orbcorp/orb-python/commit/e776a3e820f9b8e343b8d3a84873c5958cde2e46))
+
+## [4.65.0](https://github.com/orbcorp/orb-python/compare/v4.64.0...v4.65.0) (2026-08-01)
+
+
+### Features
+
+* **api:** api update ([e8351fd](https://github.com/orbcorp/orb-python/commit/e8351fdc732d3e6a3e6d388146b3d196f550c1a3))
+
+## [4.64.0](https://github.com/orbcorp/orb-python/compare/v4.63.0...v4.64.0) (2026-07-31)
+
+
+### Features
+
+* **api:** add endpoint to create plan-level alerts ([3e0f2eb](https://github.com/orbcorp/orb-python/commit/3e0f2eb626f5f242988806e5570e3cc8067ec797))
+* **api:** add endpoint to create plan-level alerts and allow PUT updates for plan usage alert thresholds ([3e0f2eb](https://github.com/orbcorp/orb-python/commit/3e0f2eb626f5f242988806e5570e3cc8067ec797))
+
+## [4.63.0](https://github.com/orbcorp/orb-python/compare/v4.62.0...v4.63.0) (2026-07-26)
+
+
+### Features
+
+* **api:** add `spend_exceeded` alert type for subscription-level alerts ([6feb67f](https://github.com/orbcorp/orb-python/commit/6feb67f68fc55be6b56d14b7fc0552dff53b573c))
+
+## [4.62.0](https://github.com/orbcorp/orb-python/compare/v4.61.0...v4.62.0) (2026-07-25)
+
+
+### Features
+
+* **api:** rename "trash alert" endpoint to "delete alert" ([75f9bd2](https://github.com/orbcorp/orb-python/commit/75f9bd29e48f6e38dd8580d28975102cabae4838))
+
+
+### Bug Fixes
+
+* **api:** rename "trash alert" endpoint to "delete alert" ([75f9bd2](https://github.com/orbcorp/orb-python/commit/75f9bd29e48f6e38dd8580d28975102cabae4838))
+
+## [4.61.0](https://github.com/orbcorp/orb-python/compare/v4.60.0...v4.61.0) (2026-07-24)
+
+
+### Features
+
+* **api:** increase max page limit for credit ledger endpoints from 500 to 1000 ([f4d07c0](https://github.com/orbcorp/orb-python/commit/f4d07c0d1c99667da0f54346e26581fbee00ce1d))
+* **api:** support decimal quantities for fixed fee quantity transitions ([f4df44e](https://github.com/orbcorp/orb-python/commit/f4df44e4115f56830b3e8134bb5738b74fc8ffd3))
+
+## [4.60.0](https://github.com/orbcorp/orb-python/compare/v4.59.0...v4.60.0) (2026-07-22)
+
+
+### Features
+
+* **api:** support `end_of_invoice` effective time for plan version migrations ([997ffe7](https://github.com/orbcorp/orb-python/commit/997ffe7da3cd03e7199c71291cb04486a2eb9974))
+
+## [4.59.0](https://github.com/orbcorp/orb-python/compare/v4.58.0...v4.59.0) (2026-07-17)
+
+
+### Features
+
+* **api:** allow future invoice dates (up to one year) for one-off invoice creation ([7c6a9d3](https://github.com/orbcorp/orb-python/commit/7c6a9d3c2b9c59829fd1e116ee251a95c9409f72))
+
+## [4.58.0](https://github.com/orbcorp/orb-python/compare/v4.57.0...v4.58.0) (2026-07-16)
+
+
+### Features
+
+* **api:** add alert deletion, customer portal session, and invoice PDF regeneration endpoints ([b393eb5](https://github.com/orbcorp/orb-python/commit/b393eb50c4fb023a8e1763473ad124e429eda6b9))
+* **api:** remove deprecated debug field from events backfill endpoints ([e6a877d](https://github.com/orbcorp/orb-python/commit/e6a877d34f30d55034fc691c0787b2188d09fb3e))
+* **api:** remove deprecated debug parameter and field from backfill endpoints ([e6a877d](https://github.com/orbcorp/orb-python/commit/e6a877d34f30d55034fc691c0787b2188d09fb3e))
+* **api:** remove deprecated debug query parameter and field from events API ([e6a877d](https://github.com/orbcorp/orb-python/commit/e6a877d34f30d55034fc691c0787b2188d09fb3e))
+
+## [4.57.0](https://github.com/orbcorp/orb-python/compare/v4.56.0...v4.57.0) (2026-07-15)
+
+
+### Features
+
+* **api:** deprecate debug mode ingestion response field ([fb8748d](https://github.com/orbcorp/orb-python/commit/fb8748df3f00f9272523db693c64850336d7c3d2))
+
+## [4.56.0](https://github.com/orbcorp/orb-python/compare/v4.55.2...v4.56.0) (2026-07-14)
+
+
+### Features
+
+* **api:** add `commitment` credit block source and `credit_commitment` field ([a438b80](https://github.com/orbcorp/orb-python/commit/a438b804292f8bb227d2d65a5e896100d0c9ce9a))
+* **api:** api update ([3f00a8f](https://github.com/orbcorp/orb-python/commit/3f00a8f95312ba543f2b280720b467113faecdaf))
+
+## 4.55.2 (2026-07-10)
+
+Full Changelog: [v4.55.1...v4.55.2](https://github.com/orbcorp/orb-python/compare/v4.55.1...v4.55.2)
+
+## [4.55.1](https://github.com/orbcorp/orb-python/compare/v4.55.0...v4.55.1) (2026-07-10)
+
+
+### Chores
+
+* sort imports in custom-code touched files ([dc978ff](https://github.com/orbcorp/orb-python/commit/dc978ff8d4037251afdd477ff8272e64160fc5e9))
+
 ## 4.55.0 (2026-02-12)
 
 Full Changelog: [v4.54.0...v4.55.0](https://github.com/orbcorp/orb-python/compare/v4.54.0...v4.55.0)

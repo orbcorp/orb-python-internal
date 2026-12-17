@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Union, Iterable, Optional, cast
+from typing import Any, Dict, List, Union, Iterable, Optional, cast
 from datetime import date, datetime
 from typing_extensions import Literal
 
@@ -16,6 +16,7 @@ from ..types import (
     subscription_update_params,
     subscription_fetch_costs_params,
     subscription_fetch_usage_params,
+    subscription_list_summary_params,
     subscription_update_trial_params,
     subscription_redeem_coupon_params,
     subscription_trigger_phase_params,
@@ -26,7 +27,7 @@ from ..types import (
     subscription_unschedule_fixed_fee_quantity_updates_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from .._utils import maybe_transform, async_maybe_transform
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -35,7 +36,9 @@ from .._base_client import AsyncPaginator, make_request_options
 from ..types.subscription import Subscription
 from ..types.subscription_usage import SubscriptionUsage
 from ..types.mutated_subscription import MutatedSubscription
+from ..types.subscription_status_filter import SubscriptionStatusFilter
 from ..types.subscription_fetch_costs_response import SubscriptionFetchCostsResponse
+from ..types.subscription_list_summary_response import SubscriptionListSummaryResponse
 from ..types.subscription_fetch_schedule_response import SubscriptionFetchScheduleResponse
 from ..types.shared_params.billing_cycle_anchor_configuration import BillingCycleAnchorConfiguration
 
@@ -69,14 +72,17 @@ class Subscriptions(SyncAPIResource):
         add_prices: Optional[Iterable[subscription_create_params.AddPrice]] | Omit = omit,
         align_billing_with_subscription_start_date: bool | Omit = omit,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         aws_region: Optional[str] | Omit = omit,
         billing_cycle_anchor_configuration: Optional[BillingCycleAnchorConfiguration] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         coupon_redemption_code: Optional[str] | Omit = omit,
         credits_overage_rate: Optional[float] | Omit = omit,
         currency: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         default_invoice_memo: Optional[str] | Omit = omit,
         end_date: Union[str, datetime, None] | Omit = omit,
+        external_billing_entity_id: Optional[str] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         external_marketplace: Optional[Literal["google", "aws", "azure"]] | Omit = omit,
         external_marketplace_reporting_id: Optional[str] | Omit = omit,
@@ -380,6 +386,15 @@ class Subscriptions(SyncAPIResource):
               charged with the saved payment method on the due date. If not specified, this
               defaults to the behavior configured for this customer.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
+          billing_entity_id: The id of the active billing entity that issues this subscription's invoices. If
+              not specified, falls back to the customer's billing entity, then the plan's,
+              then the account's default. This cannot be changed after creation.
+
           coupon_redemption_code: Redemption code to be used for this subscription. If the coupon cannot be found
               by its redemption code, or cannot be redeemed, an error response will be
               returned and the subscription creation or plan change will not be scheduled.
@@ -389,6 +404,9 @@ class Subscriptions(SyncAPIResource):
 
           default_invoice_memo: Determines the default memo on this subscription's invoices. Note that if this
               is not provided, it is determined by the plan configuration.
+
+          external_billing_entity_id: The external id of the active billing entity that issues this subscription's
+              invoices.
 
           external_plan_id: The external_plan_id of the plan that the given subscription should be switched
               to. Note that either this property or `plan_id` must be specified.
@@ -411,9 +429,12 @@ class Subscriptions(SyncAPIResource):
           name: The name to use for the subscription. If not specified, the plan name will be
               used.
 
-          net_terms: The net terms determines the difference between the invoice date and the issue
-              date for the invoice. If you intend the invoice to be due on issue, set this
-              to 0. If not provided, this defaults to the value specified in the plan.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. If you
+              intend the invoice to be due on issue, set this to 0. If not provided, this
+              defaults to the value specified in the plan.
 
           plan_id: The plan that the given subscription should be switched to. Note that either
               this property or `external_plan_id` must be specified.
@@ -465,14 +486,17 @@ class Subscriptions(SyncAPIResource):
                     "add_prices": add_prices,
                     "align_billing_with_subscription_start_date": align_billing_with_subscription_start_date,
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "aws_region": aws_region,
                     "billing_cycle_anchor_configuration": billing_cycle_anchor_configuration,
+                    "billing_entity_id": billing_entity_id,
                     "coupon_redemption_code": coupon_redemption_code,
                     "credits_overage_rate": credits_overage_rate,
                     "currency": currency,
                     "customer_id": customer_id,
                     "default_invoice_memo": default_invoice_memo,
                     "end_date": end_date,
+                    "external_billing_entity_id": external_billing_entity_id,
                     "external_customer_id": external_customer_id,
                     "external_marketplace": external_marketplace,
                     "external_marketplace_reporting_id": external_marketplace_reporting_id,
@@ -512,6 +536,7 @@ class Subscriptions(SyncAPIResource):
         subscription_id: str,
         *,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         default_invoice_memo: Optional[str] | Omit = omit,
         invoicing_threshold: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -534,6 +559,11 @@ class Subscriptions(SyncAPIResource):
               charged with the saved payment method on the due date. This property defaults to
               the plan's behavior.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
           default_invoice_memo: Determines the default memo on this subscription's invoices. Note that if this
               is not provided, it is determined by the plan configuration.
 
@@ -545,10 +575,12 @@ class Subscriptions(SyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: Determines the difference between the invoice issue date for subscription
-              invoices as the date that they are due. A value of `0` here represents that the
-              invoice is due on issue, whereas a value of `30` represents that the customer
-              has a month to pay the invoice.
+          net_terms: The number of days until subscription invoices are due, counting the start date
+              set by the account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              as day 1. A value of `0` here represents that the invoice is due on issue,
+              whereas a value of `30` represents that the customer has a month to pay the
+              invoice.
 
           extra_headers: Send extra headers
 
@@ -563,10 +595,11 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._put(
-            f"/subscriptions/{subscription_id}",
+            path_template("/subscriptions/{subscription_id}", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "default_invoice_memo": default_invoice_memo,
                     "invoicing_threshold": invoicing_threshold,
                     "metadata": metadata,
@@ -587,17 +620,18 @@ class Subscriptions(SyncAPIResource):
     def list(
         self,
         *,
+        billing_entity_id: Optional[str] | Omit = omit,
         created_at_gt: Union[str, datetime, None] | Omit = omit,
         created_at_gte: Union[str, datetime, None] | Omit = omit,
         created_at_lt: Union[str, datetime, None] | Omit = omit,
         created_at_lte: Union[str, datetime, None] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
-        customer_id: Optional[SequenceNotStr[str]] | Omit = omit,
-        external_customer_id: Optional[SequenceNotStr[str]] | Omit = omit,
+        customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
         external_plan_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         plan_id: Optional[str] | Omit = omit,
-        status: Optional[Literal["active", "ended", "upcoming"]] | Omit = omit,
+        status: Union[SubscriptionStatusFilter, List[SubscriptionStatusFilter], None] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -616,7 +650,16 @@ class Subscriptions(SyncAPIResource):
         for multiple customers, use the customer_id[] or external_customer_id[] query
         parameters.
 
+        Subscriptions can be filtered by status using the status query parameter (one of
+        `active`, `ended`, or `upcoming`). To filter for multiple statuses in a single
+        request, use the status[] query parameter, e.g.
+        `status[]=active&status[]=ended`.
+
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -640,6 +683,7 @@ class Subscriptions(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billing_entity_id": billing_entity_id,
                         "created_at_gt": created_at_gt,
                         "created_at_gte": created_at_gte,
                         "created_at_lt": created_at_lt,
@@ -760,7 +804,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/cancel",
+            path_template("/subscriptions/{subscription_id}/cancel", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "cancel_option": cancel_option,
@@ -806,7 +850,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._get(
-            f"/subscriptions/{subscription_id}",
+            path_template("/subscriptions/{subscription_id}", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -835,10 +879,10 @@ class Subscriptions(SyncAPIResource):
         metric, in usage units rather than a currency).
 
         The semantics of this endpoint exactly mirror those of
-        [fetching a customer's costs](fetch-customer-costs). Use this endpoint to limit
-        your analysis of costs to a specific subscription for the customer (e.g. to
-        de-aggregate costs when a customer's subscription has started and stopped on the
-        same day).
+        [fetching a customer's costs](/api-reference/customer/fetch-customer-costs). Use
+        this endpoint to limit your analysis of costs to a specific subscription for the
+        customer (e.g. to de-aggregate costs when a customer's subscription has started
+        and stopped on the same day).
 
         Args:
           currency: The currency or custom pricing unit to use.
@@ -863,7 +907,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._get(
-            f"/subscriptions/{subscription_id}/costs",
+            path_template("/subscriptions/{subscription_id}/costs", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -922,7 +966,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._get_api_list(
-            f"/subscriptions/{subscription_id}/schedule",
+            path_template("/subscriptions/{subscription_id}/schedule", subscription_id=subscription_id),
             page=SyncPage[SubscriptionFetchScheduleResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -1028,9 +1072,9 @@ class Subscriptions(SyncAPIResource):
         but do not have the key set). Currently, it is only possible to view usage
         grouped by a single attribute at a time.
 
-        When viewing grouped usage, Orb uses pagination to limit the response size to
-        1000 groups by default. If there are more groups for a given subscription,
-        pagination metadata in the response can be used to fetch all of the data.
+        When viewing grouped usage, all groups are returned in a single response. For
+        metrics with a large number of groups, Orb recommends using a shorter timeframe
+        to keep response size and latency manageable.
 
         The following example shows usage for an "API Requests" billable metric grouped
         by `region`. Note the extra `metric_group` dictionary in the response, which
@@ -1193,7 +1237,7 @@ class Subscriptions(SyncAPIResource):
         return cast(
             SubscriptionUsage,
             self._get(
-                f"/subscriptions/{subscription_id}/usage",
+                path_template("/subscriptions/{subscription_id}/usage", subscription_id=subscription_id),
                 options=make_request_options(
                     extra_headers=extra_headers,
                     extra_query=extra_query,
@@ -1217,6 +1261,86 @@ class Subscriptions(SyncAPIResource):
                 ),
                 cast_to=cast(Any, SubscriptionUsage),  # Union types cannot be passed in as arguments in the type system
             ),
+        )
+
+    def list_summary(
+        self,
+        *,
+        billing_entity_id: Optional[str] | Omit = omit,
+        created_at_gt: Union[str, datetime, None] | Omit = omit,
+        created_at_gte: Union[str, datetime, None] | Omit = omit,
+        created_at_lt: Union[str, datetime, None] | Omit = omit,
+        created_at_lte: Union[str, datetime, None] | Omit = omit,
+        cursor: Optional[str] | Omit = omit,
+        customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_plan_id: Optional[str] | Omit = omit,
+        limit: int | Omit = omit,
+        plan_id: Optional[str] | Omit = omit,
+        status: Union[SubscriptionStatusFilter, List[SubscriptionStatusFilter], None] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SyncPage[SubscriptionListSummaryResponse]:
+        """
+        This is a lighter-weight version of
+        [List subscriptions](/api-reference/subscription/list-subscriptions), with the
+        same filters, pagination and order. It returns each subscription's own fields,
+        with its plan and customer as references, and leaves out price intervals,
+        billing periods, plan phases and other derived fields, making it faster to
+        respond. Fetch a subscription for those.
+
+        This is the same summary of a subscription that standard
+        [webhook payloads](/integrations-and-exports/webhook-payload-styles) carry.
+
+        Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
+              from the initial request.
+
+          limit: The number of items to fetch. Defaults to 20.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/subscriptions/summary",
+            page=SyncPage[SubscriptionListSummaryResponse],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "billing_entity_id": billing_entity_id,
+                        "created_at_gt": created_at_gt,
+                        "created_at_gte": created_at_gte,
+                        "created_at_lt": created_at_lt,
+                        "created_at_lte": created_at_lte,
+                        "cursor": cursor,
+                        "customer_id": customer_id,
+                        "external_customer_id": external_customer_id,
+                        "external_plan_id": external_plan_id,
+                        "limit": limit,
+                        "plan_id": plan_id,
+                        "status": status,
+                    },
+                    subscription_list_summary_params.SubscriptionListSummaryParams,
+                ),
+            ),
+            model=SubscriptionListSummaryResponse,
         )
 
     def price_intervals(
@@ -1291,6 +1415,19 @@ class Subscriptions(SyncAPIResource):
         on the price interval. To remove a price interval entirely from a subscription,
         set the `end_date` to be equivalent to the `start_date`.
 
+        ## Trials
+
+        Price intervals inside a subscription's trial period cannot be modified through
+        this endpoint. The restriction applies to the whole price interval, not only to
+        its dates, so a request that edits `filter` or `usage_customer_ids` and leaves
+        the dates unset is rejected in the same way. Trial boundaries are moved with the
+        [update trial](/api-reference/subscription/update-trial) endpoint. A price also
+        cannot be added with a `start_date` that falls before the trial ends.
+
+        Each usage price in the trial has a second price interval that begins when the
+        trial ends and is not subject to these restrictions. Editing that interval
+        applies the change to all usage from the trial end onward.
+
         ## Fixed fee quantity transitions
 
         The fixed fee quantity transitions for a fixed fee price interval can also be
@@ -1340,7 +1477,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/price_intervals",
+            path_template("/subscriptions/{subscription_id}/price_intervals", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "add": add,
@@ -1407,7 +1544,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/redeem_coupon",
+            path_template("/subscriptions/{subscription_id}/redeem_coupon", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "change_option": change_option,
@@ -1437,6 +1574,7 @@ class Subscriptions(SyncAPIResource):
         add_prices: Optional[Iterable[subscription_schedule_plan_change_params.AddPrice]] | Omit = omit,
         align_billing_with_plan_change_date: Optional[bool] | Omit = omit,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         billing_cycle_alignment: Optional[Literal["unchanged", "plan_change_date", "start_of_month"]] | Omit = omit,
         billing_cycle_anchor_configuration: Optional[BillingCycleAnchorConfiguration] | Omit = omit,
         change_date: Union[str, datetime, None] | Omit = omit,
@@ -1506,6 +1644,17 @@ class Subscriptions(SyncAPIResource):
 
         Note that one of `plan_id` or `external_plan_id` is required in the request body
         for this operation.
+
+        ## Interaction with scheduled cancellations
+
+        Scheduling a plan change also unschedules a pending cancellation, as long as the
+        cancellation date is on or after the plan change date: Orb honors the plan
+        change over the scheduled cancellation, and the subscription continues on the
+        new plan. Scheduling a plan change after the subscription's end date returns a
+        validation error instead.
+
+        Any plan changes already scheduled at or after the new plan change's date are
+        unscheduled and replaced by it.
 
         ## Customize your customer's subscriptions
 
@@ -1667,6 +1816,11 @@ class Subscriptions(SyncAPIResource):
               charged with the saved payment method on the due date. If not specified, this
               defaults to the behavior configured for this customer.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
           billing_cycle_alignment: Reset billing periods to be aligned with the plan change's effective date or
               start of the month. Defaults to `unchanged` which keeps subscription's existing
               billing cycle alignment.
@@ -1696,9 +1850,12 @@ class Subscriptions(SyncAPIResource):
               be issued for the subscription. If not specified, invoices will only be issued
               at the end of the billing period.
 
-          net_terms: The net terms determines the difference between the invoice date and the issue
-              date for the invoice. If you intend the invoice to be due on issue, set this
-              to 0. If not provided, this defaults to the value specified in the plan.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. If you
+              intend the invoice to be due on issue, set this to 0. If not provided, this
+              defaults to the value specified in the plan.
 
           plan_id: The plan that the given subscription should be switched to. Note that either
               this property or `external_plan_id` must be specified.
@@ -1745,7 +1902,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/schedule_plan_change",
+            path_template("/subscriptions/{subscription_id}/schedule_plan_change", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "change_option": change_option,
@@ -1753,6 +1910,7 @@ class Subscriptions(SyncAPIResource):
                     "add_prices": add_prices,
                     "align_billing_with_plan_change_date": align_billing_with_plan_change_date,
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "billing_cycle_alignment": billing_cycle_alignment,
                     "billing_cycle_anchor_configuration": billing_cycle_anchor_configuration,
                     "change_date": change_date,
@@ -1826,7 +1984,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/trigger_phase",
+            path_template("/subscriptions/{subscription_id}/trigger_phase", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "allow_invoice_credit_or_void": allow_invoice_credit_or_void,
@@ -1864,6 +2022,20 @@ class Subscriptions(SyncAPIResource):
         cancellation. This operation will turn on auto-renew, ensuring that the
         subscription does not end at the currently scheduled cancellation time.
 
+        A cancellation that has already taken effect cannot be unscheduled. This
+        includes backdated cancellations: once the subscription's end date is in the
+        past, this endpoint returns a validation error.
+
+        Note: uncancellation is a lossy operation. Price and adjustment intervals that
+        were cut short by the cancellation are extended to infinity (original end dates
+        are lost), and future intervals or phases scheduled after the cancellation time
+        are permanently deleted. For complex subscriptions with phases or scheduled plan
+        changes, consider creating a new plan change instead of uncancelling.
+
+        If the scheduled cancellation already produced invoices or credit notes (for
+        example, a proration refund credit note for an in-advance fee), uncancelling
+        voids and reissues them as needed to match the subscription's new state.
+
         Args:
           extra_headers: Send extra headers
 
@@ -1878,7 +2050,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/unschedule_cancellation",
+            path_template("/subscriptions/{subscription_id}/unschedule_cancellation", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1925,7 +2097,10 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/unschedule_fixed_fee_quantity_updates",
+            path_template(
+                "/subscriptions/{subscription_id}/unschedule_fixed_fee_quantity_updates",
+                subscription_id=subscription_id,
+            ),
             body=maybe_transform(
                 {"price_id": price_id},
                 subscription_unschedule_fixed_fee_quantity_updates_params.SubscriptionUnscheduleFixedFeeQuantityUpdatesParams,
@@ -1954,7 +2129,21 @@ class Subscriptions(SyncAPIResource):
     ) -> MutatedSubscription:
         """
         This endpoint can be used to unschedule any pending plan changes on an existing
-        subscription. When called, all upcoming plan changes will be unscheduled.
+        subscription. When called, all upcoming plan changes will be unscheduled; it is
+        not possible to unschedule a single plan change if multiple are scheduled.
+
+        Note: unscheduling a plan change is a lossy operation, with the same semantics
+        as
+        [unscheduling a cancellation](/api-reference/subscription/unschedule-subscription-cancellation).
+        Prices and adjustments on the current plan that were scheduled to end at the
+        plan change time are extended to infinity (original end dates are lost), and
+        anything scheduled to start after the plan change time is permanently deleted.
+        Coupons redeemed as part of an unscheduled plan change are released and can be
+        redeemed again.
+
+        A scheduled cancellation is not affected by this operation: if the subscription
+        has both a pending plan change and a scheduled cancellation, unscheduling the
+        plan change leaves the cancellation in place.
 
         Args:
           extra_headers: Send extra headers
@@ -1970,7 +2159,9 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/unschedule_pending_plan_changes",
+            path_template(
+                "/subscriptions/{subscription_id}/unschedule_pending_plan_changes", subscription_id=subscription_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -2042,7 +2233,9 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/update_fixed_fee_quantity",
+            path_template(
+                "/subscriptions/{subscription_id}/update_fixed_fee_quantity", subscription_id=subscription_id
+            ),
             body=maybe_transform(
                 {
                     "price_id": price_id,
@@ -2118,7 +2311,7 @@ class Subscriptions(SyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._post(
-            f"/subscriptions/{subscription_id}/update_trial",
+            path_template("/subscriptions/{subscription_id}/update_trial", subscription_id=subscription_id),
             body=maybe_transform(
                 {
                     "trial_end_date": trial_end_date,
@@ -2164,14 +2357,17 @@ class AsyncSubscriptions(AsyncAPIResource):
         add_prices: Optional[Iterable[subscription_create_params.AddPrice]] | Omit = omit,
         align_billing_with_subscription_start_date: bool | Omit = omit,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         aws_region: Optional[str] | Omit = omit,
         billing_cycle_anchor_configuration: Optional[BillingCycleAnchorConfiguration] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         coupon_redemption_code: Optional[str] | Omit = omit,
         credits_overage_rate: Optional[float] | Omit = omit,
         currency: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         default_invoice_memo: Optional[str] | Omit = omit,
         end_date: Union[str, datetime, None] | Omit = omit,
+        external_billing_entity_id: Optional[str] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         external_marketplace: Optional[Literal["google", "aws", "azure"]] | Omit = omit,
         external_marketplace_reporting_id: Optional[str] | Omit = omit,
@@ -2475,6 +2671,15 @@ class AsyncSubscriptions(AsyncAPIResource):
               charged with the saved payment method on the due date. If not specified, this
               defaults to the behavior configured for this customer.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
+          billing_entity_id: The id of the active billing entity that issues this subscription's invoices. If
+              not specified, falls back to the customer's billing entity, then the plan's,
+              then the account's default. This cannot be changed after creation.
+
           coupon_redemption_code: Redemption code to be used for this subscription. If the coupon cannot be found
               by its redemption code, or cannot be redeemed, an error response will be
               returned and the subscription creation or plan change will not be scheduled.
@@ -2484,6 +2689,9 @@ class AsyncSubscriptions(AsyncAPIResource):
 
           default_invoice_memo: Determines the default memo on this subscription's invoices. Note that if this
               is not provided, it is determined by the plan configuration.
+
+          external_billing_entity_id: The external id of the active billing entity that issues this subscription's
+              invoices.
 
           external_plan_id: The external_plan_id of the plan that the given subscription should be switched
               to. Note that either this property or `plan_id` must be specified.
@@ -2506,9 +2714,12 @@ class AsyncSubscriptions(AsyncAPIResource):
           name: The name to use for the subscription. If not specified, the plan name will be
               used.
 
-          net_terms: The net terms determines the difference between the invoice date and the issue
-              date for the invoice. If you intend the invoice to be due on issue, set this
-              to 0. If not provided, this defaults to the value specified in the plan.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. If you
+              intend the invoice to be due on issue, set this to 0. If not provided, this
+              defaults to the value specified in the plan.
 
           plan_id: The plan that the given subscription should be switched to. Note that either
               this property or `external_plan_id` must be specified.
@@ -2560,14 +2771,17 @@ class AsyncSubscriptions(AsyncAPIResource):
                     "add_prices": add_prices,
                     "align_billing_with_subscription_start_date": align_billing_with_subscription_start_date,
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "aws_region": aws_region,
                     "billing_cycle_anchor_configuration": billing_cycle_anchor_configuration,
+                    "billing_entity_id": billing_entity_id,
                     "coupon_redemption_code": coupon_redemption_code,
                     "credits_overage_rate": credits_overage_rate,
                     "currency": currency,
                     "customer_id": customer_id,
                     "default_invoice_memo": default_invoice_memo,
                     "end_date": end_date,
+                    "external_billing_entity_id": external_billing_entity_id,
                     "external_customer_id": external_customer_id,
                     "external_marketplace": external_marketplace,
                     "external_marketplace_reporting_id": external_marketplace_reporting_id,
@@ -2607,6 +2821,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         subscription_id: str,
         *,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         default_invoice_memo: Optional[str] | Omit = omit,
         invoicing_threshold: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -2629,6 +2844,11 @@ class AsyncSubscriptions(AsyncAPIResource):
               charged with the saved payment method on the due date. This property defaults to
               the plan's behavior.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
           default_invoice_memo: Determines the default memo on this subscription's invoices. Note that if this
               is not provided, it is determined by the plan configuration.
 
@@ -2640,10 +2860,12 @@ class AsyncSubscriptions(AsyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: Determines the difference between the invoice issue date for subscription
-              invoices as the date that they are due. A value of `0` here represents that the
-              invoice is due on issue, whereas a value of `30` represents that the customer
-              has a month to pay the invoice.
+          net_terms: The number of days until subscription invoices are due, counting the start date
+              set by the account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              as day 1. A value of `0` here represents that the invoice is due on issue,
+              whereas a value of `30` represents that the customer has a month to pay the
+              invoice.
 
           extra_headers: Send extra headers
 
@@ -2658,10 +2880,11 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._put(
-            f"/subscriptions/{subscription_id}",
+            path_template("/subscriptions/{subscription_id}", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "default_invoice_memo": default_invoice_memo,
                     "invoicing_threshold": invoicing_threshold,
                     "metadata": metadata,
@@ -2682,17 +2905,18 @@ class AsyncSubscriptions(AsyncAPIResource):
     def list(
         self,
         *,
+        billing_entity_id: Optional[str] | Omit = omit,
         created_at_gt: Union[str, datetime, None] | Omit = omit,
         created_at_gte: Union[str, datetime, None] | Omit = omit,
         created_at_lt: Union[str, datetime, None] | Omit = omit,
         created_at_lte: Union[str, datetime, None] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
-        customer_id: Optional[SequenceNotStr[str]] | Omit = omit,
-        external_customer_id: Optional[SequenceNotStr[str]] | Omit = omit,
+        customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
         external_plan_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         plan_id: Optional[str] | Omit = omit,
-        status: Optional[Literal["active", "ended", "upcoming"]] | Omit = omit,
+        status: Union[SubscriptionStatusFilter, List[SubscriptionStatusFilter], None] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2711,7 +2935,16 @@ class AsyncSubscriptions(AsyncAPIResource):
         for multiple customers, use the customer_id[] or external_customer_id[] query
         parameters.
 
+        Subscriptions can be filtered by status using the status query parameter (one of
+        `active`, `ended`, or `upcoming`). To filter for multiple statuses in a single
+        request, use the status[] query parameter, e.g.
+        `status[]=active&status[]=ended`.
+
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -2735,6 +2968,7 @@ class AsyncSubscriptions(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billing_entity_id": billing_entity_id,
                         "created_at_gt": created_at_gt,
                         "created_at_gte": created_at_gte,
                         "created_at_lt": created_at_lt,
@@ -2855,7 +3089,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/cancel",
+            path_template("/subscriptions/{subscription_id}/cancel", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "cancel_option": cancel_option,
@@ -2901,7 +3135,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._get(
-            f"/subscriptions/{subscription_id}",
+            path_template("/subscriptions/{subscription_id}", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -2930,10 +3164,10 @@ class AsyncSubscriptions(AsyncAPIResource):
         metric, in usage units rather than a currency).
 
         The semantics of this endpoint exactly mirror those of
-        [fetching a customer's costs](fetch-customer-costs). Use this endpoint to limit
-        your analysis of costs to a specific subscription for the customer (e.g. to
-        de-aggregate costs when a customer's subscription has started and stopped on the
-        same day).
+        [fetching a customer's costs](/api-reference/customer/fetch-customer-costs). Use
+        this endpoint to limit your analysis of costs to a specific subscription for the
+        customer (e.g. to de-aggregate costs when a customer's subscription has started
+        and stopped on the same day).
 
         Args:
           currency: The currency or custom pricing unit to use.
@@ -2958,7 +3192,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._get(
-            f"/subscriptions/{subscription_id}/costs",
+            path_template("/subscriptions/{subscription_id}/costs", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -3017,7 +3251,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return self._get_api_list(
-            f"/subscriptions/{subscription_id}/schedule",
+            path_template("/subscriptions/{subscription_id}/schedule", subscription_id=subscription_id),
             page=AsyncPage[SubscriptionFetchScheduleResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -3123,9 +3357,9 @@ class AsyncSubscriptions(AsyncAPIResource):
         but do not have the key set). Currently, it is only possible to view usage
         grouped by a single attribute at a time.
 
-        When viewing grouped usage, Orb uses pagination to limit the response size to
-        1000 groups by default. If there are more groups for a given subscription,
-        pagination metadata in the response can be used to fetch all of the data.
+        When viewing grouped usage, all groups are returned in a single response. For
+        metrics with a large number of groups, Orb recommends using a shorter timeframe
+        to keep response size and latency manageable.
 
         The following example shows usage for an "API Requests" billable metric grouped
         by `region`. Note the extra `metric_group` dictionary in the response, which
@@ -3288,7 +3522,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         return cast(
             SubscriptionUsage,
             await self._get(
-                f"/subscriptions/{subscription_id}/usage",
+                path_template("/subscriptions/{subscription_id}/usage", subscription_id=subscription_id),
                 options=make_request_options(
                     extra_headers=extra_headers,
                     extra_query=extra_query,
@@ -3312,6 +3546,86 @@ class AsyncSubscriptions(AsyncAPIResource):
                 ),
                 cast_to=cast(Any, SubscriptionUsage),  # Union types cannot be passed in as arguments in the type system
             ),
+        )
+
+    def list_summary(
+        self,
+        *,
+        billing_entity_id: Optional[str] | Omit = omit,
+        created_at_gt: Union[str, datetime, None] | Omit = omit,
+        created_at_gte: Union[str, datetime, None] | Omit = omit,
+        created_at_lt: Union[str, datetime, None] | Omit = omit,
+        created_at_lte: Union[str, datetime, None] | Omit = omit,
+        cursor: Optional[str] | Omit = omit,
+        customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_customer_id: Union[str, SequenceNotStr[str], None] | Omit = omit,
+        external_plan_id: Optional[str] | Omit = omit,
+        limit: int | Omit = omit,
+        plan_id: Optional[str] | Omit = omit,
+        status: Union[SubscriptionStatusFilter, List[SubscriptionStatusFilter], None] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncPaginator[SubscriptionListSummaryResponse, AsyncPage[SubscriptionListSummaryResponse]]:
+        """
+        This is a lighter-weight version of
+        [List subscriptions](/api-reference/subscription/list-subscriptions), with the
+        same filters, pagination and order. It returns each subscription's own fields,
+        with its plan and customer as references, and leaves out price intervals,
+        billing periods, plan phases and other derived fields, making it faster to
+        respond. Fetch a subscription for those.
+
+        This is the same summary of a subscription that standard
+        [webhook payloads](/integrations-and-exports/webhook-payload-styles) carry.
+
+        Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
+              from the initial request.
+
+          limit: The number of items to fetch. Defaults to 20.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get_api_list(
+            "/subscriptions/summary",
+            page=AsyncPage[SubscriptionListSummaryResponse],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "billing_entity_id": billing_entity_id,
+                        "created_at_gt": created_at_gt,
+                        "created_at_gte": created_at_gte,
+                        "created_at_lt": created_at_lt,
+                        "created_at_lte": created_at_lte,
+                        "cursor": cursor,
+                        "customer_id": customer_id,
+                        "external_customer_id": external_customer_id,
+                        "external_plan_id": external_plan_id,
+                        "limit": limit,
+                        "plan_id": plan_id,
+                        "status": status,
+                    },
+                    subscription_list_summary_params.SubscriptionListSummaryParams,
+                ),
+            ),
+            model=SubscriptionListSummaryResponse,
         )
 
     async def price_intervals(
@@ -3386,6 +3700,19 @@ class AsyncSubscriptions(AsyncAPIResource):
         on the price interval. To remove a price interval entirely from a subscription,
         set the `end_date` to be equivalent to the `start_date`.
 
+        ## Trials
+
+        Price intervals inside a subscription's trial period cannot be modified through
+        this endpoint. The restriction applies to the whole price interval, not only to
+        its dates, so a request that edits `filter` or `usage_customer_ids` and leaves
+        the dates unset is rejected in the same way. Trial boundaries are moved with the
+        [update trial](/api-reference/subscription/update-trial) endpoint. A price also
+        cannot be added with a `start_date` that falls before the trial ends.
+
+        Each usage price in the trial has a second price interval that begins when the
+        trial ends and is not subject to these restrictions. Editing that interval
+        applies the change to all usage from the trial end onward.
+
         ## Fixed fee quantity transitions
 
         The fixed fee quantity transitions for a fixed fee price interval can also be
@@ -3435,7 +3762,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/price_intervals",
+            path_template("/subscriptions/{subscription_id}/price_intervals", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "add": add,
@@ -3502,7 +3829,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/redeem_coupon",
+            path_template("/subscriptions/{subscription_id}/redeem_coupon", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "change_option": change_option,
@@ -3532,6 +3859,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         add_prices: Optional[Iterable[subscription_schedule_plan_change_params.AddPrice]] | Omit = omit,
         align_billing_with_plan_change_date: Optional[bool] | Omit = omit,
         auto_collection: Optional[bool] | Omit = omit,
+        auto_issuance: Optional[bool] | Omit = omit,
         billing_cycle_alignment: Optional[Literal["unchanged", "plan_change_date", "start_of_month"]] | Omit = omit,
         billing_cycle_anchor_configuration: Optional[BillingCycleAnchorConfiguration] | Omit = omit,
         change_date: Union[str, datetime, None] | Omit = omit,
@@ -3601,6 +3929,17 @@ class AsyncSubscriptions(AsyncAPIResource):
 
         Note that one of `plan_id` or `external_plan_id` is required in the request body
         for this operation.
+
+        ## Interaction with scheduled cancellations
+
+        Scheduling a plan change also unschedules a pending cancellation, as long as the
+        cancellation date is on or after the plan change date: Orb honors the plan
+        change over the scheduled cancellation, and the subscription continues on the
+        new plan. Scheduling a plan change after the subscription's end date returns a
+        validation error instead.
+
+        Any plan changes already scheduled at or after the new plan change's date are
+        unscheduled and replaced by it.
 
         ## Customize your customer's subscriptions
 
@@ -3762,6 +4101,11 @@ class AsyncSubscriptions(AsyncAPIResource):
               charged with the saved payment method on the due date. If not specified, this
               defaults to the behavior configured for this customer.
 
+          auto_issuance: Used to determine if invoices for this subscription will be automatically
+              issued. If true, invoices will be automatically issued. If false, invoices will
+              require manual approval. If `null` is specified, this defaults to the behavior
+              configured for this customer.
+
           billing_cycle_alignment: Reset billing periods to be aligned with the plan change's effective date or
               start of the month. Defaults to `unchanged` which keeps subscription's existing
               billing cycle alignment.
@@ -3791,9 +4135,12 @@ class AsyncSubscriptions(AsyncAPIResource):
               be issued for the subscription. If not specified, invoices will only be issued
               at the end of the billing period.
 
-          net_terms: The net terms determines the difference between the invoice date and the issue
-              date for the invoice. If you intend the invoice to be due on issue, set this
-              to 0. If not provided, this defaults to the value specified in the plan.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. If you
+              intend the invoice to be due on issue, set this to 0. If not provided, this
+              defaults to the value specified in the plan.
 
           plan_id: The plan that the given subscription should be switched to. Note that either
               this property or `external_plan_id` must be specified.
@@ -3840,7 +4187,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/schedule_plan_change",
+            path_template("/subscriptions/{subscription_id}/schedule_plan_change", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "change_option": change_option,
@@ -3848,6 +4195,7 @@ class AsyncSubscriptions(AsyncAPIResource):
                     "add_prices": add_prices,
                     "align_billing_with_plan_change_date": align_billing_with_plan_change_date,
                     "auto_collection": auto_collection,
+                    "auto_issuance": auto_issuance,
                     "billing_cycle_alignment": billing_cycle_alignment,
                     "billing_cycle_anchor_configuration": billing_cycle_anchor_configuration,
                     "change_date": change_date,
@@ -3921,7 +4269,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/trigger_phase",
+            path_template("/subscriptions/{subscription_id}/trigger_phase", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "allow_invoice_credit_or_void": allow_invoice_credit_or_void,
@@ -3959,6 +4307,20 @@ class AsyncSubscriptions(AsyncAPIResource):
         cancellation. This operation will turn on auto-renew, ensuring that the
         subscription does not end at the currently scheduled cancellation time.
 
+        A cancellation that has already taken effect cannot be unscheduled. This
+        includes backdated cancellations: once the subscription's end date is in the
+        past, this endpoint returns a validation error.
+
+        Note: uncancellation is a lossy operation. Price and adjustment intervals that
+        were cut short by the cancellation are extended to infinity (original end dates
+        are lost), and future intervals or phases scheduled after the cancellation time
+        are permanently deleted. For complex subscriptions with phases or scheduled plan
+        changes, consider creating a new plan change instead of uncancelling.
+
+        If the scheduled cancellation already produced invoices or credit notes (for
+        example, a proration refund credit note for an in-advance fee), uncancelling
+        voids and reissues them as needed to match the subscription's new state.
+
         Args:
           extra_headers: Send extra headers
 
@@ -3973,7 +4335,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/unschedule_cancellation",
+            path_template("/subscriptions/{subscription_id}/unschedule_cancellation", subscription_id=subscription_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -4020,7 +4382,10 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/unschedule_fixed_fee_quantity_updates",
+            path_template(
+                "/subscriptions/{subscription_id}/unschedule_fixed_fee_quantity_updates",
+                subscription_id=subscription_id,
+            ),
             body=await async_maybe_transform(
                 {"price_id": price_id},
                 subscription_unschedule_fixed_fee_quantity_updates_params.SubscriptionUnscheduleFixedFeeQuantityUpdatesParams,
@@ -4049,7 +4414,21 @@ class AsyncSubscriptions(AsyncAPIResource):
     ) -> MutatedSubscription:
         """
         This endpoint can be used to unschedule any pending plan changes on an existing
-        subscription. When called, all upcoming plan changes will be unscheduled.
+        subscription. When called, all upcoming plan changes will be unscheduled; it is
+        not possible to unschedule a single plan change if multiple are scheduled.
+
+        Note: unscheduling a plan change is a lossy operation, with the same semantics
+        as
+        [unscheduling a cancellation](/api-reference/subscription/unschedule-subscription-cancellation).
+        Prices and adjustments on the current plan that were scheduled to end at the
+        plan change time are extended to infinity (original end dates are lost), and
+        anything scheduled to start after the plan change time is permanently deleted.
+        Coupons redeemed as part of an unscheduled plan change are released and can be
+        redeemed again.
+
+        A scheduled cancellation is not affected by this operation: if the subscription
+        has both a pending plan change and a scheduled cancellation, unscheduling the
+        plan change leaves the cancellation in place.
 
         Args:
           extra_headers: Send extra headers
@@ -4065,7 +4444,9 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/unschedule_pending_plan_changes",
+            path_template(
+                "/subscriptions/{subscription_id}/unschedule_pending_plan_changes", subscription_id=subscription_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -4137,7 +4518,9 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/update_fixed_fee_quantity",
+            path_template(
+                "/subscriptions/{subscription_id}/update_fixed_fee_quantity", subscription_id=subscription_id
+            ),
             body=await async_maybe_transform(
                 {
                     "price_id": price_id,
@@ -4213,7 +4596,7 @@ class AsyncSubscriptions(AsyncAPIResource):
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
         return await self._post(
-            f"/subscriptions/{subscription_id}/update_trial",
+            path_template("/subscriptions/{subscription_id}/update_trial", subscription_id=subscription_id),
             body=await async_maybe_transform(
                 {
                     "trial_end_date": trial_end_date,
@@ -4259,6 +4642,9 @@ class SubscriptionsWithRawResponse:
         )
         self.fetch_usage = _legacy_response.to_raw_response_wrapper(
             subscriptions.fetch_usage,
+        )
+        self.list_summary = _legacy_response.to_raw_response_wrapper(
+            subscriptions.list_summary,
         )
         self.price_intervals = _legacy_response.to_raw_response_wrapper(
             subscriptions.price_intervals,
@@ -4317,6 +4703,9 @@ class AsyncSubscriptionsWithRawResponse:
         self.fetch_usage = _legacy_response.async_to_raw_response_wrapper(
             subscriptions.fetch_usage,
         )
+        self.list_summary = _legacy_response.async_to_raw_response_wrapper(
+            subscriptions.list_summary,
+        )
         self.price_intervals = _legacy_response.async_to_raw_response_wrapper(
             subscriptions.price_intervals,
         )
@@ -4374,6 +4763,9 @@ class SubscriptionsWithStreamingResponse:
         self.fetch_usage = to_streamed_response_wrapper(
             subscriptions.fetch_usage,
         )
+        self.list_summary = to_streamed_response_wrapper(
+            subscriptions.list_summary,
+        )
         self.price_intervals = to_streamed_response_wrapper(
             subscriptions.price_intervals,
         )
@@ -4430,6 +4822,9 @@ class AsyncSubscriptionsWithStreamingResponse:
         )
         self.fetch_usage = async_to_streamed_response_wrapper(
             subscriptions.fetch_usage,
+        )
+        self.list_summary = async_to_streamed_response_wrapper(
+            subscriptions.list_summary,
         )
         self.price_intervals = async_to_streamed_response_wrapper(
             subscriptions.price_intervals,

@@ -58,6 +58,9 @@ __all__ = [
     "SubscriptionCreateParams",
     "AddAdjustment",
     "AddAdjustmentAdjustment",
+    "AddAdjustmentAdjustmentNewTieredPercentageDiscount",
+    "AddAdjustmentAdjustmentNewTieredPercentageDiscountTier",
+    "AddAdjustmentAdjustmentNewTieredPercentageDiscountFilter",
     "AddPrice",
     "AddPricePrice",
     "AddPricePriceNewSubscriptionBulkWithFiltersPrice",
@@ -65,6 +68,19 @@ __all__ = [
     "AddPricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfigFilter",
     "AddPricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfigTier",
     "AddPricePriceNewSubscriptionBulkWithFiltersPriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionGroupedTieredMatrixPrice",
+    "AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig",
+    "AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier",
+    "AddPricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionTieredMatrixWithAllocationPrice",
+    "AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig",
+    "AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier",
+    "AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice",
+    "AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig",
+    "AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue",
+    "AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup",
+    "AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig",
     "AddPricePriceNewSubscriptionTieredWithProrationPrice",
     "AddPricePriceNewSubscriptionTieredWithProrationPriceTieredWithProrationConfig",
     "AddPricePriceNewSubscriptionTieredWithProrationPriceTieredWithProrationConfigTier",
@@ -75,16 +91,29 @@ __all__ = [
     "AddPricePriceNewSubscriptionCumulativeGroupedAllocationPrice",
     "AddPricePriceNewSubscriptionCumulativeGroupedAllocationPriceCumulativeGroupedAllocationConfig",
     "AddPricePriceNewSubscriptionCumulativeGroupedAllocationPriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionDailyCreditAllowancePrice",
+    "AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig",
+    "AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue",
+    "AddPricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionMeteredAllowancePrice",
+    "AddPricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig",
+    "AddPricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig",
     "AddPricePriceNewSubscriptionPercentCompositePrice",
     "AddPricePriceNewSubscriptionPercentCompositePricePercentConfig",
     "AddPricePriceNewSubscriptionPercentCompositePriceConversionRateConfig",
     "AddPricePriceNewSubscriptionEventOutputPrice",
     "AddPricePriceNewSubscriptionEventOutputPriceEventOutputConfig",
     "AddPricePriceNewSubscriptionEventOutputPriceConversionRateConfig",
+    "AddPricePriceNewSubscriptionUnitWithMultiplierPrice",
+    "AddPricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig",
+    "AddPricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig",
     "RemoveAdjustment",
     "RemovePrice",
     "ReplaceAdjustment",
     "ReplaceAdjustmentAdjustment",
+    "ReplaceAdjustmentAdjustmentNewTieredPercentageDiscount",
+    "ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountTier",
+    "ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountFilter",
     "ReplacePrice",
     "ReplacePricePrice",
     "ReplacePricePriceNewSubscriptionBulkWithFiltersPrice",
@@ -92,6 +121,19 @@ __all__ = [
     "ReplacePricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfigFilter",
     "ReplacePricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfigTier",
     "ReplacePricePriceNewSubscriptionBulkWithFiltersPriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionGroupedTieredMatrixPrice",
+    "ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig",
+    "ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier",
+    "ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPrice",
+    "ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig",
+    "ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier",
+    "ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice",
+    "ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig",
+    "ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue",
+    "ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup",
+    "ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig",
     "ReplacePricePriceNewSubscriptionTieredWithProrationPrice",
     "ReplacePricePriceNewSubscriptionTieredWithProrationPriceTieredWithProrationConfig",
     "ReplacePricePriceNewSubscriptionTieredWithProrationPriceTieredWithProrationConfigTier",
@@ -102,12 +144,22 @@ __all__ = [
     "ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPrice",
     "ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPriceCumulativeGroupedAllocationConfig",
     "ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionDailyCreditAllowancePrice",
+    "ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig",
+    "ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue",
+    "ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionMeteredAllowancePrice",
+    "ReplacePricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig",
+    "ReplacePricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig",
     "ReplacePricePriceNewSubscriptionPercentCompositePrice",
     "ReplacePricePriceNewSubscriptionPercentCompositePricePercentConfig",
     "ReplacePricePriceNewSubscriptionPercentCompositePriceConversionRateConfig",
     "ReplacePricePriceNewSubscriptionEventOutputPrice",
     "ReplacePricePriceNewSubscriptionEventOutputPriceEventOutputConfig",
     "ReplacePricePriceNewSubscriptionEventOutputPriceConversionRateConfig",
+    "ReplacePricePriceNewSubscriptionUnitWithMultiplierPrice",
+    "ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig",
+    "ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig",
 ]
 
 
@@ -135,9 +187,25 @@ class SubscriptionCreateParams(TypedDict, total=False):
     defaults to the behavior configured for this customer.
     """
 
+    auto_issuance: Optional[bool]
+    """Used to determine if invoices for this subscription will be automatically
+    issued.
+
+    If true, invoices will be automatically issued. If false, invoices will require
+    manual approval. If `null` is specified, this defaults to the behavior
+    configured for this customer.
+    """
+
     aws_region: Optional[str]
 
     billing_cycle_anchor_configuration: Optional[BillingCycleAnchorConfiguration]
+
+    billing_entity_id: Optional[str]
+    """The id of the active billing entity that issues this subscription's invoices.
+
+    If not specified, falls back to the customer's billing entity, then the plan's,
+    then the account's default. This cannot be changed after creation.
+    """
 
     coupon_redemption_code: Optional[str]
     """Redemption code to be used for this subscription.
@@ -164,6 +232,12 @@ class SubscriptionCreateParams(TypedDict, total=False):
     """
 
     end_date: Annotated[Union[str, datetime, None], PropertyInfo(format="iso8601")]
+
+    external_billing_entity_id: Optional[str]
+    """
+    The external id of the active billing entity that issues this subscription's
+    invoices.
+    """
 
     external_customer_id: Optional[str]
 
@@ -210,9 +284,12 @@ class SubscriptionCreateParams(TypedDict, total=False):
 
     net_terms: Optional[int]
     """
-    The net terms determines the difference between the invoice date and the issue
-    date for the invoice. If you intend the invoice to be due on issue, set this
-    to 0. If not provided, this defaults to the value specified in the plan.
+    The number of days until the invoice is due, counting the start date as day 1,
+    so net 30 from October 1 is due October 30. The account's
+    [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+    sets whether the start date is the invoice date or the issuance date. If you
+    intend the invoice to be due on issue, set this to 0. If not provided, this
+    defaults to the value specified in the plan.
     """
 
     per_credit_overage_amount: Optional[float]
@@ -280,8 +357,65 @@ class SubscriptionCreateParams(TypedDict, total=False):
     """
 
 
+class AddAdjustmentAdjustmentNewTieredPercentageDiscountTier(TypedDict, total=False):
+    lower_bound: Required[float]
+    """Exclusive lower bound of cumulative spend for this tier."""
+
+    percentage: Required[float]
+    """The percentage (0-1) discounted from spend in this tier."""
+
+    upper_bound: Optional[float]
+    """Inclusive upper bound of cumulative spend; null for the final open-ended tier."""
+
+
+class AddAdjustmentAdjustmentNewTieredPercentageDiscountFilter(TypedDict, total=False):
+    field: Required[Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]]
+    """The property of the price to filter on."""
+
+    operator: Required[Literal["includes", "excludes"]]
+    """Should prices that match the filter be included or excluded."""
+
+    values: Required[SequenceNotStr[str]]
+    """The IDs or values that match this filter."""
+
+
+class AddAdjustmentAdjustmentNewTieredPercentageDiscount(TypedDict, total=False):
+    adjustment_type: Required[Literal["tiered_percentage_discount"]]
+
+    tiers: Required[Iterable[AddAdjustmentAdjustmentNewTieredPercentageDiscountTier]]
+
+    applies_to_all: Optional[Literal[True]]
+    """If set, the adjustment will apply to every price on the subscription."""
+
+    applies_to_item_ids: Optional[SequenceNotStr[str]]
+    """The set of item IDs to which this adjustment applies."""
+
+    applies_to_price_ids: Optional[SequenceNotStr[str]]
+    """The set of price IDs to which this adjustment applies."""
+
+    currency: Optional[str]
+    """If set, only prices in the specified currency will have the adjustment applied."""
+
+    filters: Optional[Iterable[AddAdjustmentAdjustmentNewTieredPercentageDiscountFilter]]
+    """A list of filters that determine which prices this adjustment will apply to."""
+
+    is_invoice_level: bool
+    """When false, this adjustment will be applied to a single price.
+
+    Otherwise, it will be applied at the invoice level, possibly to multiple prices.
+    """
+
+    price_type: Optional[Literal["usage", "fixed_in_advance", "fixed_in_arrears", "fixed", "in_arrears"]]
+    """If set, only prices of the specified type will have the adjustment applied."""
+
+
 AddAdjustmentAdjustment: TypeAlias = Union[
-    NewPercentageDiscount, NewUsageDiscount, NewAmountDiscount, NewMinimum, NewMaximum
+    NewPercentageDiscount,
+    NewUsageDiscount,
+    NewAmountDiscount,
+    NewMinimum,
+    NewMaximum,
+    AddAdjustmentAdjustmentNewTieredPercentageDiscount,
 ]
 
 
@@ -347,7 +481,7 @@ class AddPricePriceNewSubscriptionBulkWithFiltersPrice(TypedDict, total=False):
     bulk_with_filters_config: Required[AddPricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfig]
     """Configuration for bulk_with_filters pricing"""
 
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -411,7 +545,434 @@ class AddPricePriceNewSubscriptionBulkWithFiltersPrice(TypedDict, total=False):
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier(TypedDict, total=False):
+    """Configuration for a single tier scoped to a dimension value"""
+
+    dimension_value: Required[str]
+    """The dimension value this tier applies to"""
+
+    tier_lower_bound: Required[str]
+
+    unit_amount: Required[str]
+    """Per unit amount"""
+
+
+class AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig(TypedDict, total=False):
+    """Configuration for grouped_tiered_matrix pricing"""
+
+    default_unit_amount: Required[str]
+    """Per unit rate for usage whose dimension value has no configured tiers"""
+
+    dimension: Required[str]
+    """The billable metric property used to group usage before tiering"""
+
+    tiers: Required[Iterable[AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier]]
+    """
+    Graduated tiers keyed by dimension value; usage for a value is tiered only
+    against its own rows
+    """
+
+
+AddPricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionGroupedTieredMatrixPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    grouped_tiered_matrix_config: Required[
+        AddPricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig
+    ]
+    """Configuration for grouped_tiered_matrix pricing"""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["grouped_tiered_matrix"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier(
+    TypedDict, total=False
+):
+    """Configuration for a single tier scoped to one matrix cell"""
+
+    dimension_values: Required[SequenceNotStr[str]]
+    """The matrix cell this tier applies to, as one or two dimension values"""
+
+    tier_lower_bound: Required[str]
+    """Exclusive tier starting value.
+
+    The tier runs up to and including the next bound configured for the same matrix
+    cell.
+    """
+
+    unit_amount: Required[str]
+    """Per unit amount"""
+
+
+class AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig(
+    TypedDict, total=False
+):
+    """Configuration for tiered_matrix_with_allocation pricing"""
+
+    allocation: Required[str]
+    """Usage allocation, pooled across all matrix cells"""
+
+    default_unit_amount: Required[str]
+    """Per unit rate for usage whose matrix cell has no configured tiers"""
+
+    dimensions: Required[SequenceNotStr[str]]
+    """One or two event property values to evaluate matrix cells by"""
+
+    tiers: Required[
+        Iterable[AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier]
+    ]
+    """
+    Graduated tiers keyed by matrix cell; usage in a cell is tiered only against its
+    own rows
+    """
+
+
+AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionTieredMatrixWithAllocationPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["tiered_matrix_with_allocation"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    tiered_matrix_with_allocation_config: Required[
+        AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig
+    ]
+    """Configuration for tiered_matrix_with_allocation pricing"""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue(
+    TypedDict, total=False
+):
+    first_dimension_value: Required[str]
+
+    unit_amount: Required[str]
+
+    second_dimension_value: Optional[str]
+
+
+class AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup(
+    TypedDict, total=False
+):
+    above_threshold_discount_percentage: Required[str]
+    """Discount rate applied to spend above the threshold."""
+
+    below_threshold_discount_percentage: Required[str]
+    """Discount rate applied to spend at or below the threshold.
+
+    Set to 0 for no baseline discount.
+    """
+
+    cell_coordinates: Required[str]
+    """Semicolon-separated list of matrix cell coordinates targeted by this group.
+
+    Each coordinate is `first,second` when the matrix has two dimensions, or just
+    `first` for a single-dimension matrix. Example: `blue,circle;green,triangle`.
+    """
+
+    threshold_amount: Required[str]
+
+    description: Optional[str]
+
+
+class AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig(
+    TypedDict, total=False
+):
+    """Configuration for matrix_with_threshold_discounts pricing"""
+
+    default_unit_amount: Required[str]
+    """Unit price used for usage that does not match any defined matrix cell."""
+
+    first_dimension: Required[str]
+    """First matrix dimension key."""
+
+    matrix_values: Required[
+        Iterable[
+            AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue
+        ]
+    ]
+    """Per-cell unit prices."""
+
+    second_dimension: Optional[str]
+    """Optional second matrix dimension key."""
+
+    threshold_discount_groups: Iterable[
+        AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+    ]
+
+
+AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    matrix_with_threshold_discounts_config: Required[
+        AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig
+    ]
+    """Configuration for matrix_with_threshold_discounts pricing"""
+
+    model_type: Required[Literal["matrix_with_threshold_discounts"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -453,7 +1014,7 @@ AddPricePriceNewSubscriptionTieredWithProrationPriceConversionRateConfig: TypeAl
 
 
 class AddPricePriceNewSubscriptionTieredWithProrationPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -522,7 +1083,13 @@ class AddPricePriceNewSubscriptionTieredWithProrationPrice(TypedDict, total=Fals
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -562,7 +1129,7 @@ AddPricePriceNewSubscriptionGroupedWithMinMaxThresholdsPriceConversionRateConfig
 
 
 class AddPricePriceNewSubscriptionGroupedWithMinMaxThresholdsPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     grouped_with_min_max_thresholds_config: Required[
@@ -631,7 +1198,13 @@ class AddPricePriceNewSubscriptionGroupedWithMinMaxThresholdsPrice(TypedDict, to
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -671,7 +1244,7 @@ AddPricePriceNewSubscriptionCumulativeGroupedAllocationPriceConversionRateConfig
 
 
 class AddPricePriceNewSubscriptionCumulativeGroupedAllocationPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     cumulative_grouped_allocation_config: Required[
@@ -740,7 +1313,282 @@ class AddPricePriceNewSubscriptionCumulativeGroupedAllocationPrice(TypedDict, to
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue(
+    TypedDict, total=False
+):
+    """Per-dimension credit price for the daily credit allowance model."""
+
+    dimension_values: Required[SequenceNotStr[Optional[str]]]
+    """One or two matrix keys to filter usage to this value by.
+
+    For example, ["model"] could be used to apply a different credit rate to each AI
+    model.
+    """
+
+    unit_amount: Required[str]
+    """Credits charged per unit of usage matching the specified dimension_values"""
+
+
+class AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig(TypedDict, total=False):
+    """Configuration for daily_credit_allowance pricing"""
+
+    daily_allowance: Required[str]
+    """Credits granted per day. Lose-it-or-use-it; does not roll over."""
+
+    default_unit_amount: Required[str]
+    """
+    Default per-unit credit rate for any usage not bucketed into a specified
+    matrix_value
+    """
+
+    dimensions: Required[SequenceNotStr[Optional[str]]]
+    """One or two event property values to evaluate matrix groups by"""
+
+    event_day_property: Required[str]
+    """Event property whose value identifies the day bucket the event belongs to (e.g.
+
+    'event_day' set to an ISO date string in the customer's timezone). The allowance
+    resets per distinct value of this property.
+    """
+
+    matrix_values: Required[
+        Iterable[AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue]
+    ]
+    """Per-dimension credit rates"""
+
+
+AddPricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionDailyCreditAllowancePrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    daily_credit_allowance_config: Required[
+        AddPricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig
+    ]
+    """Configuration for daily_credit_allowance pricing"""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["daily_credit_allowance"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig(TypedDict, total=False):
+    """Configuration for metered_allowance pricing"""
+
+    allowance_grouping_value: Required[str]
+    """
+    The grouping_key value whose summed quantity represents the allowance for this
+    period (e.g. 'storage_snapshot' emitting 3 × avg storage). Capped at consumption
+    — credit can never exceed actual usage.
+    """
+
+    consumption_grouping_value: Required[str]
+    """The grouping_key value whose summed quantity represents consumption (e.g.
+
+    'download'). Charged at unit_amount.
+    """
+
+    grouping_key: Required[str]
+    """
+    Event property used to partition the metric into consumption and allowance
+    quantities (e.g. 'event_name'). The metric is queried with this key and the two
+    values below select which partition is which.
+    """
+
+    unit_amount: Required[str]
+    """Per-unit price applied to gross consumption and to the allowance credit."""
+
+    allowance_display_name: str
+    """Sub-line label for the credit row (e.g. 'Up to 3x free egress')."""
+
+    consumption_display_name: str
+    """Sub-line label for the gross consumption row (e.g. 'bytes gotten')."""
+
+
+AddPricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionMeteredAllowancePrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    metered_allowance_config: Required[AddPricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig]
+    """Configuration for metered_allowance pricing"""
+
+    model_type: Required[Literal["metered_allowance"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -760,7 +1608,20 @@ class AddPricePriceNewSubscriptionPercentCompositePricePercentConfig(TypedDict, 
     """Configuration for percent pricing"""
 
     percent: Required[float]
-    """What percent of the component subtotals to charge"""
+    """Fraction of the component subtotals to charge (0 < percent <= 1)."""
+
+    maximum_amount: Optional[str]
+    """Maximum amount to charge. If unset, the fee has no upper bound."""
+
+    minimum_amount: Optional[str]
+    """Minimum amount to charge. If unset, the fee is bounded below by 0."""
+
+    prorated: bool
+    """If true, the minimum_amount is prorated based on the service period.
+
+    The maximum_amount is an absolute cap (never prorated), and the percent applied
+    to upstream subtotals is never prorated either.
+    """
 
 
 AddPricePriceNewSubscriptionPercentCompositePriceConversionRateConfig: TypeAlias = Union[
@@ -769,7 +1630,7 @@ AddPricePriceNewSubscriptionPercentCompositePriceConversionRateConfig: TypeAlias
 
 
 class AddPricePriceNewSubscriptionPercentCompositePrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -836,7 +1697,13 @@ class AddPricePriceNewSubscriptionPercentCompositePrice(TypedDict, total=False):
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -878,7 +1745,7 @@ AddPricePriceNewSubscriptionEventOutputPriceConversionRateConfig: TypeAlias = Un
 
 
 class AddPricePriceNewSubscriptionEventOutputPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     event_output_config: Required[AddPricePriceNewSubscriptionEventOutputPriceEventOutputConfig]
@@ -945,7 +1812,135 @@ class AddPricePriceNewSubscriptionEventOutputPrice(TypedDict, total=False):
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class AddPricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig(TypedDict, total=False):
+    """Configuration for unit_with_multiplier pricing"""
+
+    default_display_name: Required[str]
+    """Sub-line label for list-price events that don't set display_name_key.
+
+    Unlabeled events with another multiplier are labeled by their multiplier (e.g.
+    '0.8× rate').
+    """
+
+    display_name_key: Required[str]
+    """Event property holding the sub-line label for the event's rate (e.g.
+
+    'Off-peak').
+    """
+
+    multiplier_key: Required[str]
+    """Event property holding the multiplier applied to unit_amount (e.g.
+
+    0.8 for a 20% discount). Events without a number between 0 and 1000 with at most
+    12 decimal places are charged at unit_amount.
+    """
+
+    unit_amount: Required[str]
+    """List price per unit, before the event's multiplier is applied."""
+
+
+AddPricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class AddPricePriceNewSubscriptionUnitWithMultiplierPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["unit_with_multiplier"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    unit_with_multiplier_config: Required[AddPricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig]
+    """Configuration for unit_with_multiplier pricing"""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[AddPricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -972,10 +1967,13 @@ AddPricePrice: TypeAlias = Union[
     NewSubscriptionTieredPackagePriceParam,
     NewSubscriptionTieredWithMinimumPriceParam,
     NewSubscriptionGroupedTieredPriceParam,
+    AddPricePriceNewSubscriptionGroupedTieredMatrixPrice,
     NewSubscriptionTieredPackageWithMinimumPriceParam,
     NewSubscriptionPackageWithAllocationPriceParam,
     NewSubscriptionUnitWithPercentPriceParam,
     NewSubscriptionMatrixWithAllocationPriceParam,
+    AddPricePriceNewSubscriptionTieredMatrixWithAllocationPrice,
+    AddPricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice,
     AddPricePriceNewSubscriptionTieredWithProrationPrice,
     NewSubscriptionUnitWithProrationPriceParam,
     NewSubscriptionGroupedAllocationPriceParam,
@@ -990,9 +1988,12 @@ AddPricePrice: TypeAlias = Union[
     NewSubscriptionScalableMatrixWithTieredPricingPriceParam,
     NewSubscriptionCumulativeGroupedBulkPriceParam,
     AddPricePriceNewSubscriptionCumulativeGroupedAllocationPrice,
+    AddPricePriceNewSubscriptionDailyCreditAllowancePrice,
+    AddPricePriceNewSubscriptionMeteredAllowancePrice,
     NewSubscriptionMinimumCompositePriceParam,
     AddPricePriceNewSubscriptionPercentCompositePrice,
     AddPricePriceNewSubscriptionEventOutputPrice,
+    AddPricePriceNewSubscriptionUnitWithMultiplierPrice,
 ]
 
 
@@ -1020,6 +2021,12 @@ class AddPrice(TypedDict, total=False):
     """[DEPRECATED] Use add_adjustments instead.
 
     The subscription's maximum amount for this price.
+    """
+
+    metric_parameter_overrides: Optional[Dict[str, object]]
+    """Override values for parameterized billable metric variables.
+
+    Keys are parameter names, values are the override values.
     """
 
     minimum_amount: Optional[str]
@@ -1054,12 +2061,72 @@ class RemovePrice(TypedDict, total=False):
     external_price_id: Optional[str]
     """The external price id of the price to remove on the subscription."""
 
+    plan_phase_order: Optional[int]
+    """The phase to remove this price from."""
+
     price_id: Optional[str]
     """The id of the price to remove on the subscription."""
 
 
+class ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountTier(TypedDict, total=False):
+    lower_bound: Required[float]
+    """Exclusive lower bound of cumulative spend for this tier."""
+
+    percentage: Required[float]
+    """The percentage (0-1) discounted from spend in this tier."""
+
+    upper_bound: Optional[float]
+    """Inclusive upper bound of cumulative spend; null for the final open-ended tier."""
+
+
+class ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountFilter(TypedDict, total=False):
+    field: Required[Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]]
+    """The property of the price to filter on."""
+
+    operator: Required[Literal["includes", "excludes"]]
+    """Should prices that match the filter be included or excluded."""
+
+    values: Required[SequenceNotStr[str]]
+    """The IDs or values that match this filter."""
+
+
+class ReplaceAdjustmentAdjustmentNewTieredPercentageDiscount(TypedDict, total=False):
+    adjustment_type: Required[Literal["tiered_percentage_discount"]]
+
+    tiers: Required[Iterable[ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountTier]]
+
+    applies_to_all: Optional[Literal[True]]
+    """If set, the adjustment will apply to every price on the subscription."""
+
+    applies_to_item_ids: Optional[SequenceNotStr[str]]
+    """The set of item IDs to which this adjustment applies."""
+
+    applies_to_price_ids: Optional[SequenceNotStr[str]]
+    """The set of price IDs to which this adjustment applies."""
+
+    currency: Optional[str]
+    """If set, only prices in the specified currency will have the adjustment applied."""
+
+    filters: Optional[Iterable[ReplaceAdjustmentAdjustmentNewTieredPercentageDiscountFilter]]
+    """A list of filters that determine which prices this adjustment will apply to."""
+
+    is_invoice_level: bool
+    """When false, this adjustment will be applied to a single price.
+
+    Otherwise, it will be applied at the invoice level, possibly to multiple prices.
+    """
+
+    price_type: Optional[Literal["usage", "fixed_in_advance", "fixed_in_arrears", "fixed", "in_arrears"]]
+    """If set, only prices of the specified type will have the adjustment applied."""
+
+
 ReplaceAdjustmentAdjustment: TypeAlias = Union[
-    NewPercentageDiscount, NewUsageDiscount, NewAmountDiscount, NewMinimum, NewMaximum
+    NewPercentageDiscount,
+    NewUsageDiscount,
+    NewAmountDiscount,
+    NewMinimum,
+    NewMaximum,
+    ReplaceAdjustmentAdjustmentNewTieredPercentageDiscount,
 ]
 
 
@@ -1110,7 +2177,7 @@ class ReplacePricePriceNewSubscriptionBulkWithFiltersPrice(TypedDict, total=Fals
     bulk_with_filters_config: Required[ReplacePricePriceNewSubscriptionBulkWithFiltersPriceBulkWithFiltersConfig]
     """Configuration for bulk_with_filters pricing"""
 
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -1174,7 +2241,438 @@ class ReplacePricePriceNewSubscriptionBulkWithFiltersPrice(TypedDict, total=Fals
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier(TypedDict, total=False):
+    """Configuration for a single tier scoped to a dimension value"""
+
+    dimension_value: Required[str]
+    """The dimension value this tier applies to"""
+
+    tier_lower_bound: Required[str]
+
+    unit_amount: Required[str]
+    """Per unit amount"""
+
+
+class ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig(TypedDict, total=False):
+    """Configuration for grouped_tiered_matrix pricing"""
+
+    default_unit_amount: Required[str]
+    """Per unit rate for usage whose dimension value has no configured tiers"""
+
+    dimension: Required[str]
+    """The billable metric property used to group usage before tiering"""
+
+    tiers: Required[Iterable[ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfigTier]]
+    """
+    Graduated tiers keyed by dimension value; usage for a value is tiered only
+    against its own rows
+    """
+
+
+ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionGroupedTieredMatrixPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    grouped_tiered_matrix_config: Required[
+        ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceGroupedTieredMatrixConfig
+    ]
+    """Configuration for grouped_tiered_matrix pricing"""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["grouped_tiered_matrix"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[ReplacePricePriceNewSubscriptionGroupedTieredMatrixPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier(
+    TypedDict, total=False
+):
+    """Configuration for a single tier scoped to one matrix cell"""
+
+    dimension_values: Required[SequenceNotStr[str]]
+    """The matrix cell this tier applies to, as one or two dimension values"""
+
+    tier_lower_bound: Required[str]
+    """Exclusive tier starting value.
+
+    The tier runs up to and including the next bound configured for the same matrix
+    cell.
+    """
+
+    unit_amount: Required[str]
+    """Per unit amount"""
+
+
+class ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig(
+    TypedDict, total=False
+):
+    """Configuration for tiered_matrix_with_allocation pricing"""
+
+    allocation: Required[str]
+    """Usage allocation, pooled across all matrix cells"""
+
+    default_unit_amount: Required[str]
+    """Per unit rate for usage whose matrix cell has no configured tiers"""
+
+    dimensions: Required[SequenceNotStr[str]]
+    """One or two event property values to evaluate matrix cells by"""
+
+    tiers: Required[
+        Iterable[ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfigTier]
+    ]
+    """
+    Graduated tiers keyed by matrix cell; usage in a cell is tiered only against its
+    own rows
+    """
+
+
+ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["tiered_matrix_with_allocation"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    tiered_matrix_with_allocation_config: Required[
+        ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceTieredMatrixWithAllocationConfig
+    ]
+    """Configuration for tiered_matrix_with_allocation pricing"""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[
+        ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPriceConversionRateConfig
+    ]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue(
+    TypedDict, total=False
+):
+    first_dimension_value: Required[str]
+
+    unit_amount: Required[str]
+
+    second_dimension_value: Optional[str]
+
+
+class ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup(
+    TypedDict, total=False
+):
+    above_threshold_discount_percentage: Required[str]
+    """Discount rate applied to spend above the threshold."""
+
+    below_threshold_discount_percentage: Required[str]
+    """Discount rate applied to spend at or below the threshold.
+
+    Set to 0 for no baseline discount.
+    """
+
+    cell_coordinates: Required[str]
+    """Semicolon-separated list of matrix cell coordinates targeted by this group.
+
+    Each coordinate is `first,second` when the matrix has two dimensions, or just
+    `first` for a single-dimension matrix. Example: `blue,circle;green,triangle`.
+    """
+
+    threshold_amount: Required[str]
+
+    description: Optional[str]
+
+
+class ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig(
+    TypedDict, total=False
+):
+    """Configuration for matrix_with_threshold_discounts pricing"""
+
+    default_unit_amount: Required[str]
+    """Unit price used for usage that does not match any defined matrix cell."""
+
+    first_dimension: Required[str]
+    """First matrix dimension key."""
+
+    matrix_values: Required[
+        Iterable[
+            ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigMatrixValue
+        ]
+    ]
+    """Per-cell unit prices."""
+
+    second_dimension: Optional[str]
+    """Optional second matrix dimension key."""
+
+    threshold_discount_groups: Iterable[
+        ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfigThresholdDiscountGroup
+    ]
+
+
+ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    matrix_with_threshold_discounts_config: Required[
+        ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceMatrixWithThresholdDiscountsConfig
+    ]
+    """Configuration for matrix_with_threshold_discounts pricing"""
+
+    model_type: Required[Literal["matrix_with_threshold_discounts"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[
+        ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPriceConversionRateConfig
+    ]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1216,7 +2714,7 @@ ReplacePricePriceNewSubscriptionTieredWithProrationPriceConversionRateConfig: Ty
 
 
 class ReplacePricePriceNewSubscriptionTieredWithProrationPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -1285,7 +2783,13 @@ class ReplacePricePriceNewSubscriptionTieredWithProrationPrice(TypedDict, total=
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1325,7 +2829,7 @@ ReplacePricePriceNewSubscriptionGroupedWithMinMaxThresholdsPriceConversionRateCo
 
 
 class ReplacePricePriceNewSubscriptionGroupedWithMinMaxThresholdsPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     grouped_with_min_max_thresholds_config: Required[
@@ -1396,7 +2900,13 @@ class ReplacePricePriceNewSubscriptionGroupedWithMinMaxThresholdsPrice(TypedDict
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1436,7 +2946,7 @@ ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPriceConversionRateCo
 
 
 class ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     cumulative_grouped_allocation_config: Required[
@@ -1507,7 +3017,282 @@ class ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPrice(TypedDict
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue(
+    TypedDict, total=False
+):
+    """Per-dimension credit price for the daily credit allowance model."""
+
+    dimension_values: Required[SequenceNotStr[Optional[str]]]
+    """One or two matrix keys to filter usage to this value by.
+
+    For example, ["model"] could be used to apply a different credit rate to each AI
+    model.
+    """
+
+    unit_amount: Required[str]
+    """Credits charged per unit of usage matching the specified dimension_values"""
+
+
+class ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig(TypedDict, total=False):
+    """Configuration for daily_credit_allowance pricing"""
+
+    daily_allowance: Required[str]
+    """Credits granted per day. Lose-it-or-use-it; does not roll over."""
+
+    default_unit_amount: Required[str]
+    """
+    Default per-unit credit rate for any usage not bucketed into a specified
+    matrix_value
+    """
+
+    dimensions: Required[SequenceNotStr[Optional[str]]]
+    """One or two event property values to evaluate matrix groups by"""
+
+    event_day_property: Required[str]
+    """Event property whose value identifies the day bucket the event belongs to (e.g.
+
+    'event_day' set to an ISO date string in the customer's timezone). The allowance
+    resets per distinct value of this property.
+    """
+
+    matrix_values: Required[
+        Iterable[ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfigMatrixValue]
+    ]
+    """Per-dimension credit rates"""
+
+
+ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionDailyCreditAllowancePrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    daily_credit_allowance_config: Required[
+        ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceDailyCreditAllowanceConfig
+    ]
+    """Configuration for daily_credit_allowance pricing"""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["daily_credit_allowance"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[ReplacePricePriceNewSubscriptionDailyCreditAllowancePriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig(TypedDict, total=False):
+    """Configuration for metered_allowance pricing"""
+
+    allowance_grouping_value: Required[str]
+    """
+    The grouping_key value whose summed quantity represents the allowance for this
+    period (e.g. 'storage_snapshot' emitting 3 × avg storage). Capped at consumption
+    — credit can never exceed actual usage.
+    """
+
+    consumption_grouping_value: Required[str]
+    """The grouping_key value whose summed quantity represents consumption (e.g.
+
+    'download'). Charged at unit_amount.
+    """
+
+    grouping_key: Required[str]
+    """
+    Event property used to partition the metric into consumption and allowance
+    quantities (e.g. 'event_name'). The metric is queried with this key and the two
+    values below select which partition is which.
+    """
+
+    unit_amount: Required[str]
+    """Per-unit price applied to gross consumption and to the allowance credit."""
+
+    allowance_display_name: str
+    """Sub-line label for the credit row (e.g. 'Up to 3x free egress')."""
+
+    consumption_display_name: str
+    """Sub-line label for the gross consumption row (e.g. 'bytes gotten')."""
+
+
+ReplacePricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionMeteredAllowancePrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    metered_allowance_config: Required[ReplacePricePriceNewSubscriptionMeteredAllowancePriceMeteredAllowanceConfig]
+    """Configuration for metered_allowance pricing"""
+
+    model_type: Required[Literal["metered_allowance"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[ReplacePricePriceNewSubscriptionMeteredAllowancePriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1527,7 +3312,20 @@ class ReplacePricePriceNewSubscriptionPercentCompositePricePercentConfig(TypedDi
     """Configuration for percent pricing"""
 
     percent: Required[float]
-    """What percent of the component subtotals to charge"""
+    """Fraction of the component subtotals to charge (0 < percent <= 1)."""
+
+    maximum_amount: Optional[str]
+    """Maximum amount to charge. If unset, the fee has no upper bound."""
+
+    minimum_amount: Optional[str]
+    """Minimum amount to charge. If unset, the fee is bounded below by 0."""
+
+    prorated: bool
+    """If true, the minimum_amount is prorated based on the service period.
+
+    The maximum_amount is an absolute cap (never prorated), and the percent applied
+    to upstream subtotals is never prorated either.
+    """
 
 
 ReplacePricePriceNewSubscriptionPercentCompositePriceConversionRateConfig: TypeAlias = Union[
@@ -1536,7 +3334,7 @@ ReplacePricePriceNewSubscriptionPercentCompositePriceConversionRateConfig: TypeA
 
 
 class ReplacePricePriceNewSubscriptionPercentCompositePrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     item_id: Required[str]
@@ -1603,7 +3401,13 @@ class ReplacePricePriceNewSubscriptionPercentCompositePrice(TypedDict, total=Fal
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1645,7 +3449,7 @@ ReplacePricePriceNewSubscriptionEventOutputPriceConversionRateConfig: TypeAlias 
 
 
 class ReplacePricePriceNewSubscriptionEventOutputPrice(TypedDict, total=False):
-    cadence: Required[Literal["annual", "semi_annual", "monthly", "quarterly", "one_time", "custom"]]
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
     """The cadence to bill for this price on."""
 
     event_output_config: Required[ReplacePricePriceNewSubscriptionEventOutputPriceEventOutputConfig]
@@ -1712,7 +3516,137 @@ class ReplacePricePriceNewSubscriptionEventOutputPrice(TypedDict, total=False):
     """
 
     license_type_id: Optional[str]
-    """The ID of the license type to associate with this price."""
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
+
+    metadata: Optional[Dict[str, Optional[str]]]
+    """User-specified key/value pairs for the resource.
+
+    Individual keys can be removed by setting the value to `null`, and the entire
+    metadata mapping can be cleared by setting `metadata` to `null`.
+    """
+
+    reference_id: Optional[str]
+    """
+    A transient ID that can be used to reference this price when adding adjustments
+    in the same API call.
+    """
+
+
+class ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig(TypedDict, total=False):
+    """Configuration for unit_with_multiplier pricing"""
+
+    default_display_name: Required[str]
+    """Sub-line label for list-price events that don't set display_name_key.
+
+    Unlabeled events with another multiplier are labeled by their multiplier (e.g.
+    '0.8× rate').
+    """
+
+    display_name_key: Required[str]
+    """Event property holding the sub-line label for the event's rate (e.g.
+
+    'Off-peak').
+    """
+
+    multiplier_key: Required[str]
+    """Event property holding the multiplier applied to unit_amount (e.g.
+
+    0.8 for a 20% discount). Events without a number between 0 and 1000 with at most
+    12 decimal places are charged at unit_amount.
+    """
+
+    unit_amount: Required[str]
+    """List price per unit, before the event's multiplier is applied."""
+
+
+ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig: TypeAlias = Union[
+    UnitConversionRateConfig, TieredConversionRateConfig
+]
+
+
+class ReplacePricePriceNewSubscriptionUnitWithMultiplierPrice(TypedDict, total=False):
+    cadence: Required[Literal["one_time", "monthly", "quarterly", "semi_annual", "annual", "custom"]]
+    """The cadence to bill for this price on."""
+
+    item_id: Required[str]
+    """The id of the item the price will be associated with."""
+
+    model_type: Required[Literal["unit_with_multiplier"]]
+    """The pricing model type"""
+
+    name: Required[str]
+    """The name of the price."""
+
+    unit_with_multiplier_config: Required[
+        ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceUnitWithMultiplierConfig
+    ]
+    """Configuration for unit_with_multiplier pricing"""
+
+    billable_metric_id: Optional[str]
+    """The id of the billable metric for the price.
+
+    Only needed if the price is usage-based.
+    """
+
+    billed_in_advance: Optional[bool]
+    """
+    If the Price represents a fixed cost, the price will be billed in-advance if
+    this is true, and in-arrears if this is false.
+    """
+
+    billing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """
+    For custom cadence: specifies the duration of the billing period in days or
+    months.
+    """
+
+    conversion_rate: Optional[float]
+    """The per unit conversion rate of the price currency to the invoicing currency."""
+
+    conversion_rate_config: Optional[ReplacePricePriceNewSubscriptionUnitWithMultiplierPriceConversionRateConfig]
+    """The configuration for the rate of the price currency to the invoicing currency."""
+
+    currency: Optional[str]
+    """
+    An ISO 4217 currency string, or custom pricing unit identifier, in which this
+    price is billed.
+    """
+
+    dimensional_price_configuration: Optional[NewDimensionalPriceConfiguration]
+    """For dimensional price: specifies a price group and dimension values"""
+
+    external_price_id: Optional[str]
+    """An alias for the price."""
+
+    fixed_price_quantity: Optional[float]
+    """
+    If the Price represents a fixed cost, this represents the quantity of units
+    applied.
+    """
+
+    invoice_grouping_key: Optional[str]
+    """The property used to group this price on an invoice"""
+
+    invoicing_cycle_configuration: Optional[NewBillingCycleConfiguration]
+    """Within each billing cycle, specifies the cadence at which invoices are produced.
+
+    If unspecified, a single invoice is produced per billing cycle.
+    """
+
+    license_type_id: Optional[str]
+    """The ID of the license type to associate with this price.
+
+    On a usage price this also marks the price as eligible to draw down from that
+    license type's allocation; a usage price created without it is billed normally.
+    Usage prices with a license type must use the `unit` model, and only draw down
+    when their currency matches the allocation's.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -1739,10 +3673,13 @@ ReplacePricePrice: TypeAlias = Union[
     NewSubscriptionTieredPackagePriceParam,
     NewSubscriptionTieredWithMinimumPriceParam,
     NewSubscriptionGroupedTieredPriceParam,
+    ReplacePricePriceNewSubscriptionGroupedTieredMatrixPrice,
     NewSubscriptionTieredPackageWithMinimumPriceParam,
     NewSubscriptionPackageWithAllocationPriceParam,
     NewSubscriptionUnitWithPercentPriceParam,
     NewSubscriptionMatrixWithAllocationPriceParam,
+    ReplacePricePriceNewSubscriptionTieredMatrixWithAllocationPrice,
+    ReplacePricePriceNewSubscriptionMatrixWithThresholdDiscountsPrice,
     ReplacePricePriceNewSubscriptionTieredWithProrationPrice,
     NewSubscriptionUnitWithProrationPriceParam,
     NewSubscriptionGroupedAllocationPriceParam,
@@ -1757,9 +3694,12 @@ ReplacePricePrice: TypeAlias = Union[
     NewSubscriptionScalableMatrixWithTieredPricingPriceParam,
     NewSubscriptionCumulativeGroupedBulkPriceParam,
     ReplacePricePriceNewSubscriptionCumulativeGroupedAllocationPrice,
+    ReplacePricePriceNewSubscriptionDailyCreditAllowancePrice,
+    ReplacePricePriceNewSubscriptionMeteredAllowancePrice,
     NewSubscriptionMinimumCompositePriceParam,
     ReplacePricePriceNewSubscriptionPercentCompositePrice,
     ReplacePricePriceNewSubscriptionEventOutputPrice,
+    ReplacePricePriceNewSubscriptionUnitWithMultiplierPrice,
 ]
 
 
@@ -1788,11 +3728,20 @@ class ReplacePrice(TypedDict, total=False):
     The subscription's maximum amount for the replacement price.
     """
 
+    metric_parameter_overrides: Optional[Dict[str, object]]
+    """Override values for parameterized billable metric variables.
+
+    Keys are parameter names, values are the override values.
+    """
+
     minimum_amount: Optional[str]
     """[DEPRECATED] Use add_adjustments instead.
 
     The subscription's minimum amount for the replacement price.
     """
+
+    plan_phase_order: Optional[int]
+    """The phase to replace this price in."""
 
     price: Optional[ReplacePricePrice]
     """New subscription price request body params."""

@@ -8,7 +8,7 @@ import httpx
 
 from ... import _legacy_response
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform
+from ..._utils import path_template, maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -23,6 +23,12 @@ __all__ = ["Migrations", "AsyncMigrations"]
 
 
 class Migrations(SyncAPIResource):
+    """
+    The [Plan](/core-concepts#plan-and-price) resource represents a plan that can be subscribed to by a
+    customer. Plans define the billing behavior of the subscription. You can see more about how to configure prices
+    in the [Price resource](/reference/price).
+    """
+
     @cached_property
     def with_raw_response(self) -> MigrationsWithRawResponse:
         """
@@ -54,8 +60,11 @@ class Migrations(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MigrationRetrieveResponse:
-        """
-        Fetch migration
+        """This endpoint returns a migration for a plan, identified by its ID.
+
+        A migration
+        moves a plan's subscriptions onto a new version of that plan; the response
+        reports the effective time it is scheduled for and its current status.
 
         Args:
           extra_headers: Send extra headers
@@ -71,7 +80,7 @@ class Migrations(SyncAPIResource):
         if not migration_id:
             raise ValueError(f"Expected a non-empty value for `migration_id` but received {migration_id!r}")
         return self._get(
-            f"/plans/{plan_id}/migrations/{migration_id}",
+            path_template("/plans/{plan_id}/migrations/{migration_id}", plan_id=plan_id, migration_id=migration_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -115,7 +124,7 @@ class Migrations(SyncAPIResource):
         if not plan_id:
             raise ValueError(f"Expected a non-empty value for `plan_id` but received {plan_id!r}")
         return self._get_api_list(
-            f"/plans/{plan_id}/migrations",
+            path_template("/plans/{plan_id}/migrations", plan_id=plan_id),
             page=SyncPage[MigrationListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -165,7 +174,9 @@ class Migrations(SyncAPIResource):
         if not migration_id:
             raise ValueError(f"Expected a non-empty value for `migration_id` but received {migration_id!r}")
         return self._post(
-            f"/plans/{plan_id}/migrations/{migration_id}/cancel",
+            path_template(
+                "/plans/{plan_id}/migrations/{migration_id}/cancel", plan_id=plan_id, migration_id=migration_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -178,6 +189,12 @@ class Migrations(SyncAPIResource):
 
 
 class AsyncMigrations(AsyncAPIResource):
+    """
+    The [Plan](/core-concepts#plan-and-price) resource represents a plan that can be subscribed to by a
+    customer. Plans define the billing behavior of the subscription. You can see more about how to configure prices
+    in the [Price resource](/reference/price).
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncMigrationsWithRawResponse:
         """
@@ -209,8 +226,11 @@ class AsyncMigrations(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MigrationRetrieveResponse:
-        """
-        Fetch migration
+        """This endpoint returns a migration for a plan, identified by its ID.
+
+        A migration
+        moves a plan's subscriptions onto a new version of that plan; the response
+        reports the effective time it is scheduled for and its current status.
 
         Args:
           extra_headers: Send extra headers
@@ -226,7 +246,7 @@ class AsyncMigrations(AsyncAPIResource):
         if not migration_id:
             raise ValueError(f"Expected a non-empty value for `migration_id` but received {migration_id!r}")
         return await self._get(
-            f"/plans/{plan_id}/migrations/{migration_id}",
+            path_template("/plans/{plan_id}/migrations/{migration_id}", plan_id=plan_id, migration_id=migration_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -270,7 +290,7 @@ class AsyncMigrations(AsyncAPIResource):
         if not plan_id:
             raise ValueError(f"Expected a non-empty value for `plan_id` but received {plan_id!r}")
         return self._get_api_list(
-            f"/plans/{plan_id}/migrations",
+            path_template("/plans/{plan_id}/migrations", plan_id=plan_id),
             page=AsyncPage[MigrationListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -320,7 +340,9 @@ class AsyncMigrations(AsyncAPIResource):
         if not migration_id:
             raise ValueError(f"Expected a non-empty value for `migration_id` but received {migration_id!r}")
         return await self._post(
-            f"/plans/{plan_id}/migrations/{migration_id}/cancel",
+            path_template(
+                "/plans/{plan_id}/migrations/{migration_id}/cancel", plan_id=plan_id, migration_id=migration_id
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,

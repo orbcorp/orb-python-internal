@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from typing import Union, Optional
 from datetime import datetime
+from typing_extensions import Literal
 
 import httpx
 
 from ... import _legacy_response
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -26,6 +27,12 @@ __all__ = ["Backfills", "AsyncBackfills"]
 
 
 class Backfills(SyncAPIResource):
+    """
+    The [Event](/core-concepts#event) resource represents a usage event that has been created for a
+    customer. Events are the core of Orb's usage-based billing model, and are used to calculate the usage charges for
+    a given billing period.
+    """
+
     @cached_property
     def with_raw_response(self) -> BackfillsWithRawResponse:
         """
@@ -69,8 +76,8 @@ class Backfills(SyncAPIResource):
         3 steps:
 
         1. Create the backfill, specifying its parameters.
-        2. [Ingest](ingest) usage events, referencing the backfill (query parameter
-           `backfill_id`).
+        2. [Ingest](/api-reference/event/ingest-events) usage events, referencing the
+           backfill (query parameter `backfill_id`).
         3. [Close](close-backfill) the backfill, propagating the update in past usage
            throughout Orb.
 
@@ -100,9 +107,14 @@ class Backfills(SyncAPIResource):
         enables filtering using
         [computed properties](/extensibility/advanced-metrics#computed-properties). The
         expressiveness of computed properties allows you to deprecate existing events
-        based on both a period of time and specific property values.
+        based on both a period of time and specific property values. When
+        `deprecation_filter` is provided, the timeframe may extend to `now` rather than
+        the event reporting grace boundary. Matching events that arrive later with
+        timestamps inside the timeframe will also be deprecated.
 
-        You may not have multiple backfills in a pending or pending_revert state with
+        A backfill may not overlap in timeframe with another backfill in a pending or
+        pending_revert state for the same customer, or with any account-wide backfill in
+        one of those states. Backfills scoped to different customers may have
         overlapping timeframes.
 
         Args:
@@ -169,7 +181,9 @@ class Backfills(SyncAPIResource):
         self,
         *,
         cursor: Optional[str] | Omit = omit,
+        customer_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
+        status: Optional[Literal["pending", "reflected", "pending_revert", "reverted"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -183,14 +197,17 @@ class Backfills(SyncAPIResource):
         The list of backfills is ordered starting from the most recently created
         backfill. The response also includes
         [`pagination_metadata`](/api-reference/pagination), which lets the caller
-        retrieve the next page of results if they exist. More information about
-        pagination can be found in the [Pagination-metadata schema](pagination).
+        retrieve the next page of results if they exist.
+
+        Use `customer_id` and `status` to filter the results.
 
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
           limit: The number of items to fetch. Defaults to 20.
+
+          status: The status of the backfill.
 
           extra_headers: Send extra headers
 
@@ -211,7 +228,9 @@ class Backfills(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "customer_id": customer_id,
                         "limit": limit,
+                        "status": status,
                     },
                     backfill_list_params.BackfillListParams,
                 ),
@@ -252,7 +271,7 @@ class Backfills(SyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return self._post(
-            f"/events/backfills/{backfill_id}/close",
+            path_template("/events/backfills/{backfill_id}/close", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -289,7 +308,7 @@ class Backfills(SyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return self._get(
-            f"/events/backfills/{backfill_id}",
+            path_template("/events/backfills/{backfill_id}", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -332,7 +351,7 @@ class Backfills(SyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return self._post(
-            f"/events/backfills/{backfill_id}/revert",
+            path_template("/events/backfills/{backfill_id}/revert", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -345,6 +364,12 @@ class Backfills(SyncAPIResource):
 
 
 class AsyncBackfills(AsyncAPIResource):
+    """
+    The [Event](/core-concepts#event) resource represents a usage event that has been created for a
+    customer. Events are the core of Orb's usage-based billing model, and are used to calculate the usage charges for
+    a given billing period.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncBackfillsWithRawResponse:
         """
@@ -388,8 +413,8 @@ class AsyncBackfills(AsyncAPIResource):
         3 steps:
 
         1. Create the backfill, specifying its parameters.
-        2. [Ingest](ingest) usage events, referencing the backfill (query parameter
-           `backfill_id`).
+        2. [Ingest](/api-reference/event/ingest-events) usage events, referencing the
+           backfill (query parameter `backfill_id`).
         3. [Close](close-backfill) the backfill, propagating the update in past usage
            throughout Orb.
 
@@ -419,9 +444,14 @@ class AsyncBackfills(AsyncAPIResource):
         enables filtering using
         [computed properties](/extensibility/advanced-metrics#computed-properties). The
         expressiveness of computed properties allows you to deprecate existing events
-        based on both a period of time and specific property values.
+        based on both a period of time and specific property values. When
+        `deprecation_filter` is provided, the timeframe may extend to `now` rather than
+        the event reporting grace boundary. Matching events that arrive later with
+        timestamps inside the timeframe will also be deprecated.
 
-        You may not have multiple backfills in a pending or pending_revert state with
+        A backfill may not overlap in timeframe with another backfill in a pending or
+        pending_revert state for the same customer, or with any account-wide backfill in
+        one of those states. Backfills scoped to different customers may have
         overlapping timeframes.
 
         Args:
@@ -488,7 +518,9 @@ class AsyncBackfills(AsyncAPIResource):
         self,
         *,
         cursor: Optional[str] | Omit = omit,
+        customer_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
+        status: Optional[Literal["pending", "reflected", "pending_revert", "reverted"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -502,14 +534,17 @@ class AsyncBackfills(AsyncAPIResource):
         The list of backfills is ordered starting from the most recently created
         backfill. The response also includes
         [`pagination_metadata`](/api-reference/pagination), which lets the caller
-        retrieve the next page of results if they exist. More information about
-        pagination can be found in the [Pagination-metadata schema](pagination).
+        retrieve the next page of results if they exist.
+
+        Use `customer_id` and `status` to filter the results.
 
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
           limit: The number of items to fetch. Defaults to 20.
+
+          status: The status of the backfill.
 
           extra_headers: Send extra headers
 
@@ -530,7 +565,9 @@ class AsyncBackfills(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "customer_id": customer_id,
                         "limit": limit,
+                        "status": status,
                     },
                     backfill_list_params.BackfillListParams,
                 ),
@@ -571,7 +608,7 @@ class AsyncBackfills(AsyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return await self._post(
-            f"/events/backfills/{backfill_id}/close",
+            path_template("/events/backfills/{backfill_id}/close", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -608,7 +645,7 @@ class AsyncBackfills(AsyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return await self._get(
-            f"/events/backfills/{backfill_id}",
+            path_template("/events/backfills/{backfill_id}", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -651,7 +688,7 @@ class AsyncBackfills(AsyncAPIResource):
         if not backfill_id:
             raise ValueError(f"Expected a non-empty value for `backfill_id` but received {backfill_id!r}")
         return await self._post(
-            f"/events/backfills/{backfill_id}/revert",
+            path_template("/events/backfills/{backfill_id}/revert", backfill_id=backfill_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,

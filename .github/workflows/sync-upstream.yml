@@ -5,6 +5,10 @@ on:
     - cron: '0 9 * * *'  # Daily at 9am UTC
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   check-and-sync:
     runs-on: ubuntu-latest
@@ -21,71 +25,81 @@ jobs:
 
       - name: Check for new upstream release
         id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          LATEST=$(curl -s https://api.github.com/repos/orbcorp/orb-python/releases/latest | jq -r .tag_name)
-          CURRENT=$(git describe --tags --abbrev=0 2>/dev/null || echo "none")
+          LATEST=$(gh api repos/orbcorp/orb-python/releases/latest --jq .tag_name)
+          CURRENT="v$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"
+          BRANCH="sync-upstream-${LATEST}"
 
           echo "Latest upstream: $LATEST"
           echo "Current: $CURRENT"
 
-          if [ "$LATEST" != "$CURRENT" ]; then
+          if [ -z "$LATEST" ] || [ "$LATEST" = "$CURRENT" ]; then
+            echo "new_release=false" >> $GITHUB_OUTPUT
+          elif git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "Branch $BRANCH already exists; skipping"
+            echo "new_release=false" >> $GITHUB_OUTPUT
+          else
             echo "new_release=true" >> $GITHUB_OUTPUT
             echo "version=$LATEST" >> $GITHUB_OUTPUT
-          else
-            echo "new_release=false" >> $GITHUB_OUTPUT
+            echo "branch=$BRANCH" >> $GITHUB_OUTPUT
           fi
 
-      - name: Sync upstream changes
+      - name: Install uv
         if: steps.check.outputs.new_release == 'true'
+        uses: astral-sh/setup-uv@v6
+
+      # Upstream edits src/orb while this fork renamed it to src/orb_sdk, so a
+      # plain merge conflicts on nearly every file. Record a real merge of the
+      # upstream tag (so the next sync merges from it), resolve it by taking the
+      # upstream tree wholesale, then re-apply the fork's customizations.
+      - name: Merge upstream and re-apply customizations
+        if: steps.check.outputs.new_release == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.version }}
+          BRANCH: ${{ steps.check.outputs.branch }}
         run: |
-          git remote add upstream https://github.com/orbcorp/orb-python.git || true
-          git fetch upstream --tags
+          set -euo pipefail
+          git remote add upstream https://github.com/orbcorp/orb-python.git
+          git fetch upstream "refs/tags/$TAG:refs/tags/$TAG" --no-tags
 
-          # Create branch for the sync
-          git checkout -b sync-upstream-${{ steps.check.outputs.version }}
+          git checkout -b "$BRANCH"
 
-          # Merge upstream tag
-          git merge ${{ steps.check.outputs.version }} -m "Merge upstream ${{ steps.check.outputs.version }}" || true
+          # Conflicts are expected; anything else (e.g. unknown tag) must fail
+          git merge --no-commit --no-ff "$TAG" || true
+          git rev-parse -q --verify MERGE_HEAD >/dev/null
 
-      - name: Re-apply customizations
-        if: steps.check.outputs.new_release == 'true'
-        run: |
-          chmod +x ./scripts/apply-customizations.sh
-          ./scripts/apply-customizations.sh
+          git checkout "$TAG" -- .
+          git rm -rqf --ignore-unmatch src/orb_sdk tests
+          git checkout "$TAG" -- tests
+          git checkout origin/main -- scripts/apply-customizations.sh .github/workflows/sync-upstream.yml .python-version
+          bash scripts/apply-customizations.sh
+          git add -A
 
-      - name: Set up Python
-        if: steps.check.outputs.new_release == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+          if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+            echo "Unresolved paths remain:" >&2
+            git diff --name-only --diff-filter=U >&2
+            exit 1
+          fi
+
+          git commit --no-edit -m "Merge upstream orb-python $TAG"
 
       - name: Install and test
         if: steps.check.outputs.new_release == 'true'
         run: |
-          pip install uv
-          uv pip install -e ".[dev]" --system
-          pytest tests/ -x -q
-
-      - name: Commit customizations
-        if: steps.check.outputs.new_release == 'true'
-        run: |
-          git add -A
-          git commit -m "Apply orb_sdk customizations" || true
+          ./scripts/bootstrap
+          ./scripts/test -x -q
 
       - name: Push and create PR
         if: steps.check.outputs.new_release == 'true'
         run: |
-          git push -u origin sync-upstream-${{ steps.check.outputs.version }}
+          git push -u origin "$BRANCH"
           gh pr create \
-            --title "Sync upstream ${{ steps.check.outputs.version }}" \
-            --body "Automated sync from orbcorp/orb-python ${{ steps.check.outputs.version }}" \
+            --title "Sync upstream orb-python $TAG" \
+            --body "Automated sync from orbcorp/orb-python $TAG. Merge with a merge commit (not squash) so the next sync merges from this tag." \
             --base main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Enable auto-merge
-        if: steps.check.outputs.new_release == 'true'
-        run: |
-          gh pr merge --auto --squash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.check.outputs.version }}
+          BRANCH: ${{ steps.check.outputs.branch }}

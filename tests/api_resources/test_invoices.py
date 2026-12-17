@@ -59,9 +59,12 @@ class TestInvoices:
                     "unit_config": {
                         "unit_amount": "unit_amount",
                         "prorated": True,
+                        "scaling_factor": 0,
                     },
                 }
             ],
+            auto_collection=True,
+            billing_entity_id="billing_entity_id",
             customer_id="4khy3nwzktxv7",
             discount={
                 "discount_type": "percentage",
@@ -76,7 +79,8 @@ class TestInvoices:
                 ],
                 "reason": "reason",
             },
-            due_date=parse_date("2023-09-22"),
+            due_date=parse_date("2025-09-22"),
+            external_billing_entity_id="external_billing_entity_id",
             external_customer_id="external-customer-id",
             memo="An optional memo for my invoice.",
             metadata={"foo": "string"},
@@ -144,6 +148,7 @@ class TestInvoices:
     def test_method_update_with_all_params(self, client: Orb) -> None:
         invoice = client.invoices.update(
             invoice_id="invoice_id",
+            auto_collection=True,
             due_date=parse_date("2023-09-22"),
             invoice_date=parse_date("2023-09-22"),
             metadata={"foo": "string"},
@@ -193,6 +198,7 @@ class TestInvoices:
             amount="amount",
             amount_gt="amount[gt]",
             amount_lt="amount[lt]",
+            billing_entity_id="billing_entity_id",
             cursor="cursor",
             customer_id="customer_id",
             date_type="due_date",
@@ -201,13 +207,14 @@ class TestInvoices:
             due_date_gt=parse_date("2019-12-27"),
             due_date_lt=parse_date("2019-12-27"),
             external_customer_id="external_customer_id",
+            include_zero_quantity_line_items=True,
             invoice_date_gt=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_lt=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             is_recurring=True,
             limit=1,
-            status=["draft"],
+            status="draft",
             subscription_id="subscription_id",
         )
         assert_matches_type(SyncPage[Invoice], invoice, path=["response"])
@@ -283,14 +290,22 @@ class TestInvoices:
     @parametrize
     def test_method_fetch(self, client: Orb) -> None:
         invoice = client.invoices.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_method_fetch_with_all_params(self, client: Orb) -> None:
+        invoice = client.invoices.fetch(
+            invoice_id="invoice_id",
+            include_zero_quantity_line_items=True,
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
     @parametrize
     def test_raw_response_fetch(self, client: Orb) -> None:
         response = client.invoices.with_raw_response.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
         )
 
         assert response.is_closed is True
@@ -301,7 +316,7 @@ class TestInvoices:
     @parametrize
     def test_streaming_response_fetch(self, client: Orb) -> None:
         with client.invoices.with_streaming_response.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -315,13 +330,21 @@ class TestInvoices:
     def test_path_params_fetch(self, client: Orb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
             client.invoices.with_raw_response.fetch(
-                "",
+                invoice_id="",
             )
 
     @parametrize
     def test_method_fetch_upcoming(self, client: Orb) -> None:
         invoice = client.invoices.fetch_upcoming(
             subscription_id="subscription_id",
+        )
+        assert_matches_type(InvoiceFetchUpcomingResponse, invoice, path=["response"])
+
+    @parametrize
+    def test_method_fetch_upcoming_with_all_params(self, client: Orb) -> None:
+        invoice = client.invoices.fetch_upcoming(
+            subscription_id="subscription_id",
+            include_zero_quantity_line_items=True,
         )
         assert_matches_type(InvoiceFetchUpcomingResponse, invoice, path=["response"])
 
@@ -452,6 +475,7 @@ class TestInvoices:
             amount="amount",
             amount_gt="amount[gt]",
             amount_lt="amount[lt]",
+            billing_entity_id="billing_entity_id",
             cursor="cursor",
             customer_id="customer_id",
             date_type="due_date",
@@ -546,14 +570,22 @@ class TestInvoices:
     @parametrize
     def test_method_pay(self, client: Orb) -> None:
         invoice = client.invoices.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_method_pay_with_all_params(self, client: Orb) -> None:
+        invoice = client.invoices.pay(
+            invoice_id="invoice_id",
+            shared_payment_token_id="shared_payment_token_id",
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
     @parametrize
     def test_raw_response_pay(self, client: Orb) -> None:
         response = client.invoices.with_raw_response.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
         )
 
         assert response.is_closed is True
@@ -564,7 +596,7 @@ class TestInvoices:
     @parametrize
     def test_streaming_response_pay(self, client: Orb) -> None:
         with client.invoices.with_streaming_response.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -578,6 +610,120 @@ class TestInvoices:
     def test_path_params_pay(self, client: Orb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
             client.invoices.with_raw_response.pay(
+                invoice_id="",
+            )
+
+    @parametrize
+    def test_method_regenerate_invoice_pdf(self, client: Orb) -> None:
+        invoice = client.invoices.regenerate_invoice_pdf(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_raw_response_regenerate_invoice_pdf(self, client: Orb) -> None:
+        response = client.invoices.with_raw_response.regenerate_invoice_pdf(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_streaming_response_regenerate_invoice_pdf(self, client: Orb) -> None:
+        with client.invoices.with_streaming_response.regenerate_invoice_pdf(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_regenerate_invoice_pdf(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            client.invoices.with_raw_response.regenerate_invoice_pdf(
+                "",
+            )
+
+    @parametrize
+    def test_method_regenerate_receipt_pdf(self, client: Orb) -> None:
+        invoice = client.invoices.regenerate_receipt_pdf(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_raw_response_regenerate_receipt_pdf(self, client: Orb) -> None:
+        response = client.invoices.with_raw_response.regenerate_receipt_pdf(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_streaming_response_regenerate_receipt_pdf(self, client: Orb) -> None:
+        with client.invoices.with_streaming_response.regenerate_receipt_pdf(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_regenerate_receipt_pdf(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            client.invoices.with_raw_response.regenerate_receipt_pdf(
+                "",
+            )
+
+    @parametrize
+    def test_method_reset_hosted_invoice_url(self, client: Orb) -> None:
+        invoice = client.invoices.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_raw_response_reset_hosted_invoice_url(self, client: Orb) -> None:
+        response = client.invoices.with_raw_response.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_streaming_response_reset_hosted_invoice_url(self, client: Orb) -> None:
+        with client.invoices.with_streaming_response.reset_hosted_invoice_url(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_reset_hosted_invoice_url(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            client.invoices.with_raw_response.reset_hosted_invoice_url(
                 "",
             )
 
@@ -660,9 +806,12 @@ class TestAsyncInvoices:
                     "unit_config": {
                         "unit_amount": "unit_amount",
                         "prorated": True,
+                        "scaling_factor": 0,
                     },
                 }
             ],
+            auto_collection=True,
+            billing_entity_id="billing_entity_id",
             customer_id="4khy3nwzktxv7",
             discount={
                 "discount_type": "percentage",
@@ -677,7 +826,8 @@ class TestAsyncInvoices:
                 ],
                 "reason": "reason",
             },
-            due_date=parse_date("2023-09-22"),
+            due_date=parse_date("2025-09-22"),
+            external_billing_entity_id="external_billing_entity_id",
             external_customer_id="external-customer-id",
             memo="An optional memo for my invoice.",
             metadata={"foo": "string"},
@@ -745,6 +895,7 @@ class TestAsyncInvoices:
     async def test_method_update_with_all_params(self, async_client: AsyncOrb) -> None:
         invoice = await async_client.invoices.update(
             invoice_id="invoice_id",
+            auto_collection=True,
             due_date=parse_date("2023-09-22"),
             invoice_date=parse_date("2023-09-22"),
             metadata={"foo": "string"},
@@ -794,6 +945,7 @@ class TestAsyncInvoices:
             amount="amount",
             amount_gt="amount[gt]",
             amount_lt="amount[lt]",
+            billing_entity_id="billing_entity_id",
             cursor="cursor",
             customer_id="customer_id",
             date_type="due_date",
@@ -802,13 +954,14 @@ class TestAsyncInvoices:
             due_date_gt=parse_date("2019-12-27"),
             due_date_lt=parse_date("2019-12-27"),
             external_customer_id="external_customer_id",
+            include_zero_quantity_line_items=True,
             invoice_date_gt=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_gte=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_lt=parse_datetime("2019-12-27T18:11:19.117Z"),
             invoice_date_lte=parse_datetime("2019-12-27T18:11:19.117Z"),
             is_recurring=True,
             limit=1,
-            status=["draft"],
+            status="draft",
             subscription_id="subscription_id",
         )
         assert_matches_type(AsyncPage[Invoice], invoice, path=["response"])
@@ -884,14 +1037,22 @@ class TestAsyncInvoices:
     @parametrize
     async def test_method_fetch(self, async_client: AsyncOrb) -> None:
         invoice = await async_client.invoices.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_method_fetch_with_all_params(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.fetch(
+            invoice_id="invoice_id",
+            include_zero_quantity_line_items=True,
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
     @parametrize
     async def test_raw_response_fetch(self, async_client: AsyncOrb) -> None:
         response = await async_client.invoices.with_raw_response.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
         )
 
         assert response.is_closed is True
@@ -902,7 +1063,7 @@ class TestAsyncInvoices:
     @parametrize
     async def test_streaming_response_fetch(self, async_client: AsyncOrb) -> None:
         async with async_client.invoices.with_streaming_response.fetch(
-            "invoice_id",
+            invoice_id="invoice_id",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -916,13 +1077,21 @@ class TestAsyncInvoices:
     async def test_path_params_fetch(self, async_client: AsyncOrb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
             await async_client.invoices.with_raw_response.fetch(
-                "",
+                invoice_id="",
             )
 
     @parametrize
     async def test_method_fetch_upcoming(self, async_client: AsyncOrb) -> None:
         invoice = await async_client.invoices.fetch_upcoming(
             subscription_id="subscription_id",
+        )
+        assert_matches_type(InvoiceFetchUpcomingResponse, invoice, path=["response"])
+
+    @parametrize
+    async def test_method_fetch_upcoming_with_all_params(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.fetch_upcoming(
+            subscription_id="subscription_id",
+            include_zero_quantity_line_items=True,
         )
         assert_matches_type(InvoiceFetchUpcomingResponse, invoice, path=["response"])
 
@@ -1053,6 +1222,7 @@ class TestAsyncInvoices:
             amount="amount",
             amount_gt="amount[gt]",
             amount_lt="amount[lt]",
+            billing_entity_id="billing_entity_id",
             cursor="cursor",
             customer_id="customer_id",
             date_type="due_date",
@@ -1147,14 +1317,22 @@ class TestAsyncInvoices:
     @parametrize
     async def test_method_pay(self, async_client: AsyncOrb) -> None:
         invoice = await async_client.invoices.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_method_pay_with_all_params(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.pay(
+            invoice_id="invoice_id",
+            shared_payment_token_id="shared_payment_token_id",
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
     @parametrize
     async def test_raw_response_pay(self, async_client: AsyncOrb) -> None:
         response = await async_client.invoices.with_raw_response.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
         )
 
         assert response.is_closed is True
@@ -1165,7 +1343,7 @@ class TestAsyncInvoices:
     @parametrize
     async def test_streaming_response_pay(self, async_client: AsyncOrb) -> None:
         async with async_client.invoices.with_streaming_response.pay(
-            "invoice_id",
+            invoice_id="invoice_id",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1179,6 +1357,120 @@ class TestAsyncInvoices:
     async def test_path_params_pay(self, async_client: AsyncOrb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
             await async_client.invoices.with_raw_response.pay(
+                invoice_id="",
+            )
+
+    @parametrize
+    async def test_method_regenerate_invoice_pdf(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.regenerate_invoice_pdf(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_raw_response_regenerate_invoice_pdf(self, async_client: AsyncOrb) -> None:
+        response = await async_client.invoices.with_raw_response.regenerate_invoice_pdf(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_regenerate_invoice_pdf(self, async_client: AsyncOrb) -> None:
+        async with async_client.invoices.with_streaming_response.regenerate_invoice_pdf(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = await response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_regenerate_invoice_pdf(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            await async_client.invoices.with_raw_response.regenerate_invoice_pdf(
+                "",
+            )
+
+    @parametrize
+    async def test_method_regenerate_receipt_pdf(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.regenerate_receipt_pdf(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_raw_response_regenerate_receipt_pdf(self, async_client: AsyncOrb) -> None:
+        response = await async_client.invoices.with_raw_response.regenerate_receipt_pdf(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_regenerate_receipt_pdf(self, async_client: AsyncOrb) -> None:
+        async with async_client.invoices.with_streaming_response.regenerate_receipt_pdf(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = await response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_regenerate_receipt_pdf(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            await async_client.invoices.with_raw_response.regenerate_receipt_pdf(
+                "",
+            )
+
+    @parametrize
+    async def test_method_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_raw_response_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        response = await async_client.invoices.with_raw_response.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        async with async_client.invoices.with_streaming_response.reset_hosted_invoice_url(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = await response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            await async_client.invoices.with_raw_response.reset_hosted_invoice_url(
                 "",
             )
 

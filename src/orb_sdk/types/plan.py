@@ -16,13 +16,98 @@ from .shared.plan_phase_usage_discount_adjustment import PlanPhaseUsageDiscountA
 from .shared.plan_phase_amount_discount_adjustment import PlanPhaseAmountDiscountAdjustment
 from .shared.plan_phase_percentage_discount_adjustment import PlanPhasePercentageDiscountAdjustment
 
-__all__ = ["Plan", "Adjustment", "BasePlan", "PlanPhase", "Product", "TrialConfig"]
+__all__ = [
+    "Plan",
+    "Adjustment",
+    "AdjustmentPlanPhaseTieredPercentageDiscountAdjustment",
+    "AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentFilter",
+    "AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentTier",
+    "BasePlan",
+    "PlanPhase",
+    "Product",
+    "TrialConfig",
+]
+
+
+class AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentFilter(BaseModel):
+    field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
+    """The property of the price to filter on."""
+
+    operator: Literal["includes", "excludes"]
+    """Should prices that match the filter be included or excluded."""
+
+    values: List[str]
+    """The IDs or values that match this filter."""
+
+
+class AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentTier(BaseModel):
+    """One band of a tiered percentage discount.
+
+    Bounds are denominated in the discount's currency.
+    `lower_bound` is the exclusive start of the band and `upper_bound` is the inclusive end;
+    `upper_bound` is null only for the open-ended final tier.
+    """
+
+    lower_bound: float
+    """Exclusive lower bound of cumulative spend for this tier."""
+
+    percentage: float
+    """
+    The percentage (between 0 and 1) discounted from spend that falls within this
+    tier.
+    """
+
+    upper_bound: Optional[float] = None
+    """
+    Inclusive upper bound of cumulative spend for this tier; null for the final
+    open-ended tier.
+    """
+
+
+class AdjustmentPlanPhaseTieredPercentageDiscountAdjustment(BaseModel):
+    id: str
+
+    adjustment_type: Literal["tiered_percentage_discount"]
+
+    applies_to_price_ids: List[str]
+    """The price IDs that this adjustment applies to."""
+
+    filters: List[AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentFilter]
+    """The filters that determine which prices to apply this adjustment to."""
+
+    is_invoice_level: bool
+    """
+    True for adjustments that apply to an entire invoice, false for adjustments that
+    apply to only one price.
+    """
+
+    plan_phase_order: Optional[int] = None
+    """The plan phase in which this adjustment is active."""
+
+    reason: Optional[str] = None
+    """The reason for the adjustment."""
+
+    replaces_adjustment_id: Optional[str] = None
+    """The adjustment id this adjustment replaces.
+
+    This adjustment will take the place of the replaced adjustment in plan version
+    migrations.
+    """
+
+    tiers: List[AdjustmentPlanPhaseTieredPercentageDiscountAdjustmentTier]
+    """
+    The ordered, contiguous bands of cumulative eligible spend, each discounted at
+    its own percentage (progressive fill-a-tier), applied to the prices this
+    adjustment covers in a given billing period.
+    """
+
 
 Adjustment: TypeAlias = Annotated[
     Union[
         PlanPhaseUsageDiscountAdjustment,
         PlanPhaseAmountDiscountAdjustment,
         PlanPhasePercentageDiscountAdjustment,
+        AdjustmentPlanPhaseTieredPercentageDiscountAdjustment,
         PlanPhaseMinimumAdjustment,
         PlanPhaseMaximumAdjustment,
     ],
@@ -45,6 +130,9 @@ class BasePlan(BaseModel):
     """
 
     name: Optional[str] = None
+
+    billing_entity_id: Optional[str] = None
+    """The id of the default billing entity of this plan."""
 
 
 class PlanPhase(BaseModel):
@@ -74,6 +162,9 @@ class PlanPhase(BaseModel):
 
     order: int
     """Determines the ordering of the phase in a plan's lifecycle. 1 = first phase."""
+
+    price_ids: List[str]
+    """The IDs of the prices active in this phase."""
 
 
 class Product(BaseModel):
@@ -117,6 +208,9 @@ class Plan(BaseModel):
     plan', overriding prices from the parent.
     """
 
+    billing_entity_id: Optional[str] = None
+    """The id of the default billing entity of this plan."""
+
     created_at: datetime
 
     currency: str
@@ -141,6 +235,9 @@ class Plan(BaseModel):
     as an alias for this Plan. Use this field to identify a plan by an existing
     identifier in your system.
     """
+
+    has_draft: bool
+    """Whether the plan has an unpublished draft version."""
 
     invoicing_currency: str
     """An ISO 4217 currency string for which this plan is billed in.
@@ -167,12 +264,14 @@ class Plan(BaseModel):
     name: str
 
     net_terms: Optional[int] = None
-    """Determines the difference between the invoice issue date and the due date.
-
-    A value of "0" here signifies that invoices are due on issue, whereas a value of
-    "30" means that the customer has a month to pay the invoice before its overdue.
-    Note that individual subscriptions or invoices may set a different net terms
-    configuration.
+    """
+    The number of days until invoices are due, counting the start date set by the
+    account's
+    [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+    as day 1. A value of "0" here signifies that invoices are due on issue, whereas
+    a value of "30" means that the customer has a month to pay the invoice before
+    its overdue. Note that individual subscriptions or invoices may set a different
+    net terms configuration.
     """
 
     plan_phases: Optional[List[PlanPhase]] = None

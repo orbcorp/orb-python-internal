@@ -7,13 +7,21 @@ from typing import Dict, Optional
 import httpx
 
 from ... import _legacy_response
+from .prices import (
+    Prices,
+    AsyncPrices,
+    PricesWithRawResponse,
+    AsyncPricesWithRawResponse,
+    PricesWithStreamingResponse,
+    AsyncPricesWithStreamingResponse,
+)
 from ...types import (
     dimensional_price_group_list_params,
     dimensional_price_group_create_params,
     dimensional_price_group_update_params,
 )
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from ..._utils import maybe_transform, async_maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
@@ -36,6 +44,10 @@ class DimensionalPriceGroups(SyncAPIResource):
     @cached_property
     def external_dimensional_price_group_id(self) -> ExternalDimensionalPriceGroupID:
         return ExternalDimensionalPriceGroupID(self._client)
+
+    @cached_property
+    def prices(self) -> Prices:
+        return Prices(self._client)
 
     @cached_property
     def with_raw_response(self) -> DimensionalPriceGroupsWithRawResponse:
@@ -132,8 +144,12 @@ class DimensionalPriceGroups(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DimensionalPriceGroup:
-        """
-        Fetch dimensional price group
+        """This endpoint returns a dimensional price group identified by its ID.
+
+        A
+        dimensional price group partitions the result of a billable metric by a set of
+        dimensions, and the prices in the group specify which partition their usage is
+        derived from.
 
         Args:
           extra_headers: Send extra headers
@@ -149,7 +165,10 @@ class DimensionalPriceGroups(SyncAPIResource):
                 f"Expected a non-empty value for `dimensional_price_group_id` but received {dimensional_price_group_id!r}"
             )
         return self._get(
-            f"/dimensional_price_groups/{dimensional_price_group_id}",
+            path_template(
+                "/dimensional_price_groups/{dimensional_price_group_id}",
+                dimensional_price_group_id=dimensional_price_group_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -200,7 +219,10 @@ class DimensionalPriceGroups(SyncAPIResource):
                 f"Expected a non-empty value for `dimensional_price_group_id` but received {dimensional_price_group_id!r}"
             )
         return self._put(
-            f"/dimensional_price_groups/{dimensional_price_group_id}",
+            path_template(
+                "/dimensional_price_groups/{dimensional_price_group_id}",
+                dimensional_price_group_id=dimensional_price_group_id,
+            ),
             body=maybe_transform(
                 {
                     "external_dimensional_price_group_id": external_dimensional_price_group_id,
@@ -221,6 +243,7 @@ class DimensionalPriceGroups(SyncAPIResource):
     def list(
         self,
         *,
+        billable_metric_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -230,12 +253,23 @@ class DimensionalPriceGroups(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncPage[DimensionalPriceGroup]:
-        """List dimensional price groups
+        """This endpoint returns a list of all dimensional price groups for an account.
+
+        A
+        dimensional price group partitions the result of a billable metric by a set of
+        dimensions, and the prices in the group specify which partition their usage is
+        derived from.
+
+        Filter with `billable_metric_id`. Each group includes `price_count`:
+        non-archived prices in the group. Subscription overrides are not counted.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
+          billable_metric_id: Filter to groups that use this billable metric.
 
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
           limit: The number of items to fetch. Defaults to 20.
@@ -258,6 +292,7 @@ class DimensionalPriceGroups(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billable_metric_id": billable_metric_id,
                         "cursor": cursor,
                         "limit": limit,
                     },
@@ -272,6 +307,10 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
     @cached_property
     def external_dimensional_price_group_id(self) -> AsyncExternalDimensionalPriceGroupID:
         return AsyncExternalDimensionalPriceGroupID(self._client)
+
+    @cached_property
+    def prices(self) -> AsyncPrices:
+        return AsyncPrices(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncDimensionalPriceGroupsWithRawResponse:
@@ -368,8 +407,12 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DimensionalPriceGroup:
-        """
-        Fetch dimensional price group
+        """This endpoint returns a dimensional price group identified by its ID.
+
+        A
+        dimensional price group partitions the result of a billable metric by a set of
+        dimensions, and the prices in the group specify which partition their usage is
+        derived from.
 
         Args:
           extra_headers: Send extra headers
@@ -385,7 +428,10 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
                 f"Expected a non-empty value for `dimensional_price_group_id` but received {dimensional_price_group_id!r}"
             )
         return await self._get(
-            f"/dimensional_price_groups/{dimensional_price_group_id}",
+            path_template(
+                "/dimensional_price_groups/{dimensional_price_group_id}",
+                dimensional_price_group_id=dimensional_price_group_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -436,7 +482,10 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
                 f"Expected a non-empty value for `dimensional_price_group_id` but received {dimensional_price_group_id!r}"
             )
         return await self._put(
-            f"/dimensional_price_groups/{dimensional_price_group_id}",
+            path_template(
+                "/dimensional_price_groups/{dimensional_price_group_id}",
+                dimensional_price_group_id=dimensional_price_group_id,
+            ),
             body=await async_maybe_transform(
                 {
                     "external_dimensional_price_group_id": external_dimensional_price_group_id,
@@ -457,6 +506,7 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
     def list(
         self,
         *,
+        billable_metric_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -466,12 +516,23 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[DimensionalPriceGroup, AsyncPage[DimensionalPriceGroup]]:
-        """List dimensional price groups
+        """This endpoint returns a list of all dimensional price groups for an account.
+
+        A
+        dimensional price group partitions the result of a billable metric by a set of
+        dimensions, and the prices in the group specify which partition their usage is
+        derived from.
+
+        Filter with `billable_metric_id`. Each group includes `price_count`:
+        non-archived prices in the group. Subscription overrides are not counted.
+
+        The response also includes pagination_metadata, which lets the caller retrieve
+        the next page of results if they exist.
 
         Args:
-          cursor: Cursor for pagination.
+          billable_metric_id: Filter to groups that use this billable metric.
 
-        This can be populated by the `next_cursor` value returned
+          cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
           limit: The number of items to fetch. Defaults to 20.
@@ -494,6 +555,7 @@ class AsyncDimensionalPriceGroups(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "billable_metric_id": billable_metric_id,
                         "cursor": cursor,
                         "limit": limit,
                     },
@@ -527,6 +589,10 @@ class DimensionalPriceGroupsWithRawResponse:
             self._dimensional_price_groups.external_dimensional_price_group_id
         )
 
+    @cached_property
+    def prices(self) -> PricesWithRawResponse:
+        return PricesWithRawResponse(self._dimensional_price_groups.prices)
+
 
 class AsyncDimensionalPriceGroupsWithRawResponse:
     def __init__(self, dimensional_price_groups: AsyncDimensionalPriceGroups) -> None:
@@ -550,6 +616,10 @@ class AsyncDimensionalPriceGroupsWithRawResponse:
         return AsyncExternalDimensionalPriceGroupIDWithRawResponse(
             self._dimensional_price_groups.external_dimensional_price_group_id
         )
+
+    @cached_property
+    def prices(self) -> AsyncPricesWithRawResponse:
+        return AsyncPricesWithRawResponse(self._dimensional_price_groups.prices)
 
 
 class DimensionalPriceGroupsWithStreamingResponse:
@@ -575,6 +645,10 @@ class DimensionalPriceGroupsWithStreamingResponse:
             self._dimensional_price_groups.external_dimensional_price_group_id
         )
 
+    @cached_property
+    def prices(self) -> PricesWithStreamingResponse:
+        return PricesWithStreamingResponse(self._dimensional_price_groups.prices)
+
 
 class AsyncDimensionalPriceGroupsWithStreamingResponse:
     def __init__(self, dimensional_price_groups: AsyncDimensionalPriceGroups) -> None:
@@ -598,3 +672,7 @@ class AsyncDimensionalPriceGroupsWithStreamingResponse:
         return AsyncExternalDimensionalPriceGroupIDWithStreamingResponse(
             self._dimensional_price_groups.external_dimensional_price_group_id
         )
+
+    @cached_property
+    def prices(self) -> AsyncPricesWithStreamingResponse:
+        return AsyncPricesWithStreamingResponse(self._dimensional_price_groups.prices)

@@ -10,6 +10,8 @@ import pytest
 from orb_sdk import Orb, AsyncOrb
 from orb_sdk.types import (
     Customer,
+    CustomerCreatePortalSessionResponse,
+    CustomerCreatePortalSessionByExternalIDResponse,
 )
 from orb_sdk._utils import parse_datetime
 from tests.utils import assert_matches_type
@@ -38,7 +40,7 @@ class TestCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -47,13 +49,14 @@ class TestCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -66,6 +69,7 @@ class TestCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -74,8 +78,8 @@ class TestCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -92,6 +96,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
             timezone="timezone",
         )
         assert_matches_type(Customer, customer, path=["response"])
@@ -137,7 +148,7 @@ class TestCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -146,14 +157,16 @@ class TestCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
+            default_payment_method_id="default_payment_method_id",
             email="dev@stainless.com",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -167,6 +180,7 @@ class TestCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -175,8 +189,8 @@ class TestCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -193,6 +207,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -303,6 +324,100 @@ class TestCustomers:
             )
 
     @parametrize
+    def test_method_create_portal_session(self, client: Orb) -> None:
+        customer = client.customers.create_portal_session(
+            customer_id="customer_id",
+        )
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    def test_method_create_portal_session_with_all_params(self, client: Orb) -> None:
+        customer = client.customers.create_portal_session(
+            customer_id="customer_id",
+            expires_in_minutes=1,
+            invalidate_existing=True,
+        )
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_portal_session(self, client: Orb) -> None:
+        response = client.customers.with_raw_response.create_portal_session(
+            customer_id="customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_portal_session(self, client: Orb) -> None:
+        with client.customers.with_streaming_response.create_portal_session(
+            customer_id="customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = response.parse()
+            assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_create_portal_session(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `customer_id` but received ''"):
+            client.customers.with_raw_response.create_portal_session(
+                customer_id="",
+            )
+
+    @parametrize
+    def test_method_create_portal_session_by_external_id(self, client: Orb) -> None:
+        customer = client.customers.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        )
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    def test_method_create_portal_session_by_external_id_with_all_params(self, client: Orb) -> None:
+        customer = client.customers.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+            expires_in_minutes=1,
+            invalidate_existing=True,
+        )
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_portal_session_by_external_id(self, client: Orb) -> None:
+        response = client.customers.with_raw_response.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_portal_session_by_external_id(self, client: Orb) -> None:
+        with client.customers.with_streaming_response.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = response.parse()
+            assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_create_portal_session_by_external_id(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
+            client.customers.with_raw_response.create_portal_session_by_external_id(
+                external_customer_id="",
+            )
+
+    @parametrize
     def test_method_fetch(self, client: Orb) -> None:
         customer = client.customers.fetch(
             "customer_id",
@@ -375,6 +490,82 @@ class TestCustomers:
     def test_path_params_fetch_by_external_id(self, client: Orb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
             client.customers.with_raw_response.fetch_by_external_id(
+                "",
+            )
+
+    @parametrize
+    def test_method_reset_portal_url(self, client: Orb) -> None:
+        customer = client.customers.reset_portal_url(
+            "customer_id",
+        )
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    def test_raw_response_reset_portal_url(self, client: Orb) -> None:
+        response = client.customers.with_raw_response.reset_portal_url(
+            "customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    def test_streaming_response_reset_portal_url(self, client: Orb) -> None:
+        with client.customers.with_streaming_response.reset_portal_url(
+            "customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = response.parse()
+            assert_matches_type(Customer, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_reset_portal_url(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `customer_id` but received ''"):
+            client.customers.with_raw_response.reset_portal_url(
+                "",
+            )
+
+    @parametrize
+    def test_method_reset_portal_url_by_external_id(self, client: Orb) -> None:
+        customer = client.customers.reset_portal_url_by_external_id(
+            "external_customer_id",
+        )
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    def test_raw_response_reset_portal_url_by_external_id(self, client: Orb) -> None:
+        response = client.customers.with_raw_response.reset_portal_url_by_external_id(
+            "external_customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    def test_streaming_response_reset_portal_url_by_external_id(self, client: Orb) -> None:
+        with client.customers.with_streaming_response.reset_portal_url_by_external_id(
+            "external_customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = response.parse()
+            assert_matches_type(Customer, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_reset_portal_url_by_external_id(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
+            client.customers.with_raw_response.reset_portal_url_by_external_id(
                 "",
             )
 
@@ -469,7 +660,7 @@ class TestCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -478,14 +669,16 @@ class TestCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
+            default_payment_method_id="default_payment_method_id",
             email="dev@stainless.com",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -499,6 +692,7 @@ class TestCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -507,8 +701,8 @@ class TestCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -525,6 +719,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -582,7 +783,7 @@ class TestAsyncCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -591,13 +792,14 @@ class TestAsyncCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -610,6 +812,7 @@ class TestAsyncCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -618,8 +821,8 @@ class TestAsyncCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -636,6 +839,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
             timezone="timezone",
         )
         assert_matches_type(Customer, customer, path=["response"])
@@ -681,7 +891,7 @@ class TestAsyncCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -690,14 +900,16 @@ class TestAsyncCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
+            default_payment_method_id="default_payment_method_id",
             email="dev@stainless.com",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -711,6 +923,7 @@ class TestAsyncCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -719,8 +932,8 @@ class TestAsyncCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -737,6 +950,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -847,6 +1067,100 @@ class TestAsyncCustomers:
             )
 
     @parametrize
+    async def test_method_create_portal_session(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.create_portal_session(
+            customer_id="customer_id",
+        )
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_method_create_portal_session_with_all_params(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.create_portal_session(
+            customer_id="customer_id",
+            expires_in_minutes=1,
+            invalidate_existing=True,
+        )
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_portal_session(self, async_client: AsyncOrb) -> None:
+        response = await async_client.customers.with_raw_response.create_portal_session(
+            customer_id="customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_portal_session(self, async_client: AsyncOrb) -> None:
+        async with async_client.customers.with_streaming_response.create_portal_session(
+            customer_id="customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = await response.parse()
+            assert_matches_type(CustomerCreatePortalSessionResponse, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_create_portal_session(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `customer_id` but received ''"):
+            await async_client.customers.with_raw_response.create_portal_session(
+                customer_id="",
+            )
+
+    @parametrize
+    async def test_method_create_portal_session_by_external_id(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        )
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_method_create_portal_session_by_external_id_with_all_params(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+            expires_in_minutes=1,
+            invalidate_existing=True,
+        )
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_portal_session_by_external_id(self, async_client: AsyncOrb) -> None:
+        response = await async_client.customers.with_raw_response.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_portal_session_by_external_id(self, async_client: AsyncOrb) -> None:
+        async with async_client.customers.with_streaming_response.create_portal_session_by_external_id(
+            external_customer_id="external_customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = await response.parse()
+            assert_matches_type(CustomerCreatePortalSessionByExternalIDResponse, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_create_portal_session_by_external_id(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
+            await async_client.customers.with_raw_response.create_portal_session_by_external_id(
+                external_customer_id="",
+            )
+
+    @parametrize
     async def test_method_fetch(self, async_client: AsyncOrb) -> None:
         customer = await async_client.customers.fetch(
             "customer_id",
@@ -919,6 +1233,82 @@ class TestAsyncCustomers:
     async def test_path_params_fetch_by_external_id(self, async_client: AsyncOrb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
             await async_client.customers.with_raw_response.fetch_by_external_id(
+                "",
+            )
+
+    @parametrize
+    async def test_method_reset_portal_url(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.reset_portal_url(
+            "customer_id",
+        )
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    async def test_raw_response_reset_portal_url(self, async_client: AsyncOrb) -> None:
+        response = await async_client.customers.with_raw_response.reset_portal_url(
+            "customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_reset_portal_url(self, async_client: AsyncOrb) -> None:
+        async with async_client.customers.with_streaming_response.reset_portal_url(
+            "customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = await response.parse()
+            assert_matches_type(Customer, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_reset_portal_url(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `customer_id` but received ''"):
+            await async_client.customers.with_raw_response.reset_portal_url(
+                "",
+            )
+
+    @parametrize
+    async def test_method_reset_portal_url_by_external_id(self, async_client: AsyncOrb) -> None:
+        customer = await async_client.customers.reset_portal_url_by_external_id(
+            "external_customer_id",
+        )
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    async def test_raw_response_reset_portal_url_by_external_id(self, async_client: AsyncOrb) -> None:
+        response = await async_client.customers.with_raw_response.reset_portal_url_by_external_id(
+            "external_customer_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        customer = response.parse()
+        assert_matches_type(Customer, customer, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_reset_portal_url_by_external_id(self, async_client: AsyncOrb) -> None:
+        async with async_client.customers.with_streaming_response.reset_portal_url_by_external_id(
+            "external_customer_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            customer = await response.parse()
+            assert_matches_type(Customer, customer, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_reset_portal_url_by_external_id(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `external_customer_id` but received ''"):
+            await async_client.customers.with_raw_response.reset_portal_url_by_external_id(
                 "",
             )
 
@@ -1025,7 +1415,7 @@ class TestAsyncCustomers:
                 "accounting_providers": [
                     {
                         "external_provider_id": "external_provider_id",
-                        "provider_type": "provider_type",
+                        "provider_type": "quickbooks",
                     }
                 ],
                 "excluded": True,
@@ -1034,14 +1424,16 @@ class TestAsyncCustomers:
             auto_collection=True,
             auto_issuance=True,
             billing_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
                 "state": "state",
             },
+            billing_entity_id="billing_entity_id",
             currency="currency",
+            default_payment_method_id="default_payment_method_id",
             email="dev@stainless.com",
             email_delivery=True,
             external_customer_id="external_customer_id",
@@ -1055,6 +1447,7 @@ class TestAsyncCustomers:
                 "payment_providers": [
                     {
                         "provider_type": "stripe",
+                        "default_shared_payment_token": "default_shared_payment_token",
                         "excluded_payment_method_types": ["string"],
                     }
                 ]
@@ -1063,8 +1456,8 @@ class TestAsyncCustomers:
             payment_provider_id="payment_provider_id",
             reporting_configuration={"exempt": True},
             shipping_address={
+                "country": "x",
                 "city": "city",
-                "country": "country",
                 "line1": "line1",
                 "line2": "line2",
                 "postal_code": "postal_code",
@@ -1081,6 +1474,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 

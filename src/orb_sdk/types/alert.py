@@ -9,7 +9,7 @@ from .threshold import Threshold
 from .shared.customer_minified import CustomerMinified
 from .shared.subscription_minified import SubscriptionMinified
 
-__all__ = ["Alert", "Metric", "Plan", "BalanceAlertStatus", "LicenseType"]
+__all__ = ["Alert", "Metric", "Plan", "BalanceAlertStatus", "LicenseType", "PriceFilter", "ThresholdOverride"]
 
 
 class Metric(BaseModel):
@@ -34,6 +34,9 @@ class Plan(BaseModel):
 
     plan_version: str
 
+    billing_entity_id: Optional[str] = None
+    """The id of the default billing entity of this plan."""
+
 
 class BalanceAlertStatus(BaseModel):
     """Alert status is used to determine if an alert is currently in-alert or not."""
@@ -49,6 +52,43 @@ class LicenseType(BaseModel):
     """Minified license type for alert serialization."""
 
     id: str
+
+
+class PriceFilter(BaseModel):
+    field: Literal["price_id", "item_id", "price_type", "currency", "pricing_unit_id"]
+    """The property of the price to filter on."""
+
+    operator: Literal["includes", "excludes"]
+    """Should prices that match the filter be included or excluded."""
+
+    values: List[str]
+    """The IDs or values that match this filter."""
+
+
+class ThresholdOverride(BaseModel):
+    """A per-group threshold override on a grouped cost alert.
+
+    An empty `thresholds` list means the group is silenced (never fires).
+    A non-empty list fully replaces the default thresholds for that group.
+    """
+
+    group_values: List[str]
+    """
+    The values identifying this group, ordered to match group_keys when set and the
+    alert's grouping_keys otherwise.
+    """
+
+    thresholds: List[Threshold]
+    """The thresholds applied to this group.
+
+    An empty list means the group is silenced.
+    """
+
+    group_keys: Optional[List[str]] = None
+    """The subset of the alert's grouping_keys this override binds.
+
+    Null when the override targets one exact group across every grouping key.
+    """
 
 
 class Alert(BaseModel):
@@ -95,6 +135,7 @@ class Alert(BaseModel):
         "credit_balance_recovered",
         "usage_exceeded",
         "cost_exceeded",
+        "spend_exceeded",
         "license_balance_threshold_reached",
     ]
     """The type of alert. This must be a valid alert type."""
@@ -105,5 +146,26 @@ class Alert(BaseModel):
     This field is only present for credit balance alerts.
     """
 
+    grouping_keys: Optional[List[str]] = None
+    """The property keys to group cost alerts by.
+
+    Only present for cost alerts with grouping enabled.
+    """
+
     license_type: Optional[LicenseType] = None
     """Minified license type for alert serialization."""
+
+    price_filters: Optional[List[PriceFilter]] = None
+    """
+    Filters scoping which prices are included in spend and grouped cost alert
+    evaluation. Alerts use the price_id, item_id, and price_type fields only; the
+    alert's pricing unit is reported by currency.
+    """
+
+    threshold_overrides: Optional[List[ThresholdOverride]] = None
+    """Per-group threshold overrides.
+
+    Each override maps a specific combination of grouping_keys values to a
+    replacement threshold list. Only present for grouped cost alerts that have at
+    least one override.
+    """

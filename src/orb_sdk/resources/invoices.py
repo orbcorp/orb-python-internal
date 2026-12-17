@@ -10,7 +10,9 @@ import httpx
 
 from .. import _legacy_response
 from ..types import (
+    invoice_pay_params,
     invoice_list_params,
+    invoice_fetch_params,
     invoice_issue_params,
     invoice_create_params,
     invoice_update_params,
@@ -20,13 +22,14 @@ from ..types import (
     invoice_fetch_upcoming_params,
 )
 from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from .._utils import maybe_transform, async_maybe_transform
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
 from ..pagination import SyncPage, AsyncPage
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.shared.invoice import Invoice
+from ..types.invoice_status_filter import InvoiceStatusFilter
 from ..types.shared_params.discount import Discount
 from ..types.invoice_list_summary_response import InvoiceListSummaryResponse
 from ..types.invoice_issue_summary_response import InvoiceIssueSummaryResponse
@@ -36,6 +39,13 @@ __all__ = ["Invoices", "AsyncInvoices"]
 
 
 class Invoices(SyncAPIResource):
+    """
+    An [`Invoice`](/core-concepts#invoice) is a fundamental billing entity, representing the request for payment for
+    a single subscription. This includes a set of line items, which correspond to prices in the subscription's plan and
+    can represent fixed recurring fees or usage-based fees. They are generated at the end of a billing period, or as
+    the result of an action, such as a cancellation.
+    """
+
     @cached_property
     def with_raw_response(self) -> InvoicesWithRawResponse:
         """
@@ -61,9 +71,12 @@ class Invoices(SyncAPIResource):
         currency: str,
         invoice_date: Union[str, datetime],
         line_items: Iterable[invoice_create_params.LineItem],
+        auto_collection: Optional[bool] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         discount: Optional[Discount] | Omit = omit,
         due_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
+        external_billing_entity_id: Optional[str] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         memo: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -84,8 +97,17 @@ class Invoices(SyncAPIResource):
           currency: An ISO 4217 currency string. Must be the same as the customer's currency if it
               is set.
 
-          invoice_date: Optional invoice date to set. Must be in the past, if not set, `invoice_date` is
-              set to the current time in the customer's timezone.
+          invoice_date: An ISO 8601 date or timestamp, interpreted in the customer's timezone. If a date
+              is set without a time, `invoice_date` is set to midnight on the chosen date in
+              the customer's timezone. `invoice_date` cannot be more than one year in the
+              future.
+
+          auto_collection: Determines whether this invoice will automatically attempt to charge a saved
+              payment method, if any. If not specified, the invoice inherits the customer's
+              auto_collection setting.
+
+          billing_entity_id: The id of the active billing entity that issues this invoice. If not specified,
+              falls back to the customer's billing entity.
 
           customer_id: The id of the `Customer` to create this invoice for. One of `customer_id` and
               `external_customer_id` are required.
@@ -94,6 +116,8 @@ class Invoices(SyncAPIResource):
 
           due_date: An optional custom due date for the invoice. If not set, the due date will be
               calculated based on the `net_terms` value.
+
+          external_billing_entity_id: The external id of the active billing entity that issues this invoice.
 
           external_customer_id: The `external_customer_id` of the `Customer` to create this invoice for. One of
               `customer_id` and `external_customer_id` are required.
@@ -105,15 +129,16 @@ class Invoices(SyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: The net terms determines the due date of the invoice. Due date is calculated
-              based on the invoice or issuance date, depending on the account's configured due
-              date calculation method. A value of '0' here represents that the invoice is due
-              on issue, whereas a value of '30' represents that the customer has 30 days to
-              pay the invoice. Do not set this field if you want to set a custom due date.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. A value of
+              '0' here represents that the invoice is due on issue. Do not set this field if
+              you want to set a custom due date.
 
-          will_auto_issue: When true, this invoice will be submitted for issuance upon creation. When
-              false, the resulting invoice will require manual review to issue. Defaulted to
-              false.
+          will_auto_issue: When true, auto-issues the invoice on the invoice date. If the invoice date is
+              today's date or earlier, the invoice will be issued upon creation. When false,
+              the resulting invoice will require manual review to issue. Defaults to false.
 
           extra_headers: Send extra headers
 
@@ -132,9 +157,12 @@ class Invoices(SyncAPIResource):
                     "currency": currency,
                     "invoice_date": invoice_date,
                     "line_items": line_items,
+                    "auto_collection": auto_collection,
+                    "billing_entity_id": billing_entity_id,
                     "customer_id": customer_id,
                     "discount": discount,
                     "due_date": due_date,
+                    "external_billing_entity_id": external_billing_entity_id,
                     "external_customer_id": external_customer_id,
                     "memo": memo,
                     "metadata": metadata,
@@ -157,6 +185,7 @@ class Invoices(SyncAPIResource):
         self,
         invoice_id: str,
         *,
+        auto_collection: Optional[bool] | Omit = omit,
         due_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         invoice_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -170,15 +199,20 @@ class Invoices(SyncAPIResource):
         idempotency_key: str | None = None,
     ) -> Invoice:
         """
-        This endpoint allows you to update the `metadata`, `net_terms`, `due_date`, and
-        `invoice_date` properties on an invoice. If you pass null for the metadata
-        value, it will clear any existing metadata for that invoice.
+        This endpoint allows you to update the `metadata`, `net_terms`, `due_date`,
+        `invoice_date`, and `auto_collection` properties on an invoice. If you pass null
+        for the metadata value, it will clear any existing metadata for that invoice.
 
         `metadata` can be modified regardless of invoice state. `net_terms`, `due_date`,
-        and `invoice_date` can only be modified if the invoice is in a `draft` state.
-        `invoice_date` can only be modified for non-subscription invoices.
+        `invoice_date`, and `auto_collection` can only be modified if the invoice is in
+        a `draft` state. `invoice_date` can only be modified for non-subscription
+        invoices.
 
         Args:
+          auto_collection: Determines whether this invoice will automatically attempt to charge a saved
+              payment method, if any. Can only be modified on draft invoices. If not
+              specified, the invoice's existing setting is unchanged.
+
           due_date: An optional custom due date for the invoice. If not set, the due date will be
               calculated based on the `net_terms` value.
 
@@ -188,11 +222,12 @@ class Invoices(SyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: The net terms determines the due date of the invoice. Due date is calculated
-              based on the invoice or issuance date, depending on the account's configured due
-              date calculation method. A value of '0' here represents that the invoice is due
-              on issue, whereas a value of '30' represents that the customer has 30 days to
-              pay the invoice. Do not set this field if you want to set a custom due date.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. A value of
+              '0' here represents that the invoice is due on issue. Do not set this field if
+              you want to set a custom due date.
 
           extra_headers: Send extra headers
 
@@ -207,9 +242,10 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._put(
-            f"/invoices/{invoice_id}",
+            path_template("/invoices/{invoice_id}", invoice_id=invoice_id),
             body=maybe_transform(
                 {
+                    "auto_collection": auto_collection,
                     "due_date": due_date,
                     "invoice_date": invoice_date,
                     "metadata": metadata,
@@ -233,6 +269,7 @@ class Invoices(SyncAPIResource):
         amount: Optional[str] | Omit = omit,
         amount_gt: Optional[str] | Omit = omit,
         amount_lt: Optional[str] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         date_type: Optional[Literal["due_date", "invoice_date"]] | Omit = omit,
@@ -241,13 +278,14 @@ class Invoices(SyncAPIResource):
         due_date_gt: Union[str, date, None] | Omit = omit,
         due_date_lt: Union[str, date, None] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         invoice_date_gt: Union[str, datetime, None] | Omit = omit,
         invoice_date_gte: Union[str, datetime, None] | Omit = omit,
         invoice_date_lt: Union[str, datetime, None] | Omit = omit,
         invoice_date_lte: Union[str, datetime, None] | Omit = omit,
         is_recurring: Optional[bool] | Omit = omit,
         limit: int | Omit = omit,
-        status: Optional[List[Literal["draft", "issued", "paid", "synced", "void"]]] | Omit = omit,
+        status: Union[InvoiceStatusFilter, List[InvoiceStatusFilter], None] | Omit = omit,
         subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -271,7 +309,15 @@ class Invoices(SyncAPIResource):
         values for each draft invoice, which may not always be up-to-date since Orb
         regularly refreshes invoices asynchronously.
 
+        If you don't need line item details, minimums, maximums, or discounts, prefer
+        the [list invoices summary](/api-reference/invoice/list-invoices-summary)
+        endpoint for better performance.
+
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -279,6 +325,10 @@ class Invoices(SyncAPIResource):
               Specify the range as a number followed by 'd' (days) or 'm' (months). For
               example, '7d' filters invoices due in the last 7 days, and '2m' filters those
               due in the last 2 months.
+
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -303,6 +353,7 @@ class Invoices(SyncAPIResource):
                         "amount": amount,
                         "amount_gt": amount_gt,
                         "amount_lt": amount_lt,
+                        "billing_entity_id": billing_entity_id,
                         "cursor": cursor,
                         "customer_id": customer_id,
                         "date_type": date_type,
@@ -311,6 +362,7 @@ class Invoices(SyncAPIResource):
                         "due_date_gt": due_date_gt,
                         "due_date_lt": due_date_lt,
                         "external_customer_id": external_customer_id,
+                        "include_zero_quantity_line_items": include_zero_quantity_line_items,
                         "invoice_date_gt": invoice_date_gt,
                         "invoice_date_gte": invoice_date_gte,
                         "invoice_date_lt": invoice_date_lt,
@@ -363,7 +415,11 @@ class Invoices(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `line_item_id` but received {line_item_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            f"/invoices/{invoice_id}/invoice_line_items/{line_item_id}",
+            path_template(
+                "/invoices/{invoice_id}/invoice_line_items/{line_item_id}",
+                invoice_id=invoice_id,
+                line_item_id=line_item_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -378,6 +434,7 @@ class Invoices(SyncAPIResource):
         self,
         invoice_id: str,
         *,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -390,6 +447,10 @@ class Invoices(SyncAPIResource):
         identifier.
 
         Args:
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -401,9 +462,16 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._get(
-            f"/invoices/{invoice_id}",
+            path_template("/invoices/{invoice_id}", invoice_id=invoice_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"include_zero_quantity_line_items": include_zero_quantity_line_items},
+                    invoice_fetch_params.InvoiceFetchParams,
+                ),
             ),
             cast_to=Invoice,
         )
@@ -412,6 +480,7 @@ class Invoices(SyncAPIResource):
         self,
         *,
         subscription_id: str,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -425,6 +494,10 @@ class Invoices(SyncAPIResource):
         subscription.
 
         Args:
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -441,7 +514,11 @@ class Invoices(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=maybe_transform(
-                    {"subscription_id": subscription_id}, invoice_fetch_upcoming_params.InvoiceFetchUpcomingParams
+                    {
+                        "subscription_id": subscription_id,
+                        "include_zero_quantity_line_items": include_zero_quantity_line_items,
+                    },
+                    invoice_fetch_upcoming_params.InvoiceFetchUpcomingParams,
                 ),
             ),
             cast_to=InvoiceFetchUpcomingResponse,
@@ -489,7 +566,7 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._post(
-            f"/invoices/{invoice_id}/issue",
+            path_template("/invoices/{invoice_id}/issue", invoice_id=invoice_id),
             body=maybe_transform({"synchronous": synchronous}, invoice_issue_params.InvoiceIssueParams),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -546,7 +623,7 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._post(
-            f"/invoices/summary/{invoice_id}/issue",
+            path_template("/invoices/summary/{invoice_id}/issue", invoice_id=invoice_id),
             body=maybe_transform({"synchronous": synchronous}, invoice_issue_summary_params.InvoiceIssueSummaryParams),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -564,6 +641,7 @@ class Invoices(SyncAPIResource):
         amount: Optional[str] | Omit = omit,
         amount_gt: Optional[str] | Omit = omit,
         amount_lt: Optional[str] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         date_type: Optional[Literal["due_date", "invoice_date"]] | Omit = omit,
@@ -578,7 +656,7 @@ class Invoices(SyncAPIResource):
         invoice_date_lte: Union[str, datetime, None] | Omit = omit,
         is_recurring: Optional[bool] | Omit = omit,
         limit: int | Omit = omit,
-        status: Optional[Literal["draft", "issued", "paid", "synced", "void"]] | Omit = omit,
+        status: Union[InvoiceStatusFilter, List[InvoiceStatusFilter], None] | Omit = omit,
         subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -606,6 +684,10 @@ class Invoices(SyncAPIResource):
         regularly refreshes invoices asynchronously.
 
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -637,6 +719,7 @@ class Invoices(SyncAPIResource):
                         "amount": amount,
                         "amount_gt": amount_gt,
                         "amount_lt": amount_lt,
+                        "billing_entity_id": billing_entity_id,
                         "cursor": cursor,
                         "customer_id": customer_id,
                         "date_type": date_type,
@@ -700,7 +783,7 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._post(
-            f"/invoices/{invoice_id}/mark_paid",
+            path_template("/invoices/{invoice_id}/mark_paid", invoice_id=invoice_id),
             body=maybe_transform(
                 {
                     "payment_received_date": payment_received_date,
@@ -723,6 +806,70 @@ class Invoices(SyncAPIResource):
         self,
         invoice_id: str,
         *,
+        shared_payment_token_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """This endpoint collects payment for an invoice.
+
+        By default, it uses the
+        customer's default payment method. Optionally, a shared payment token (SPT) can
+        be provided to pay using agent-granted credentials instead. This action can only
+        be taken on invoices with status "issued".
+
+        A `200` response means Orb attempted the charge, not that the payment succeeded.
+        A declined card still returns `200`. To check the outcome, read the returned
+        invoice:
+
+        - `status` is `paid` if the payment succeeded. It stays `issued` if the payment
+          failed or is still processing.
+        - The newest entry in `payment_attempts` has `succeeded: true` only if the
+          charge went through.
+
+        Some payment methods (such as ACH debits) settle asynchronously, so the outcome
+        may not be known when this endpoint returns. Listen for the
+        `invoice.payment_succeeded` and `invoice.payment_failed` webhooks to get the
+        final result.
+
+        Args:
+          shared_payment_token_id: The ID of a shared payment token granted by an agent to use for this payment.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return self._post(
+            path_template("/invoices/{invoice_id}/pay", invoice_id=invoice_id),
+            body=maybe_transform(
+                {"shared_payment_token_id": shared_payment_token_id}, invoice_pay_params.InvoicePayParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    def regenerate_invoice_pdf(
+        self,
+        invoice_id: str,
+        *,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -732,8 +879,29 @@ class Invoices(SyncAPIResource):
         idempotency_key: str | None = None,
     ) -> Invoice:
         """
-        This endpoint collects payment for an invoice using the customer's default
-        payment method. This action can only be taken on invoices with status "issued".
+        This endpoint triggers a regeneration of the PDF for a finalized invoice.
+
+        The invoice must be finalized (`issued`, `paid`, `synced`, or `void`) and must
+        already have an existing PDF. The original PDF is archived (not permanently
+        deleted) to maintain an audit trail.
+
+        **Important Legal Considerations:**
+
+        Regenerating invoice PDFs may not be permitted in all jurisdictions. Many tax
+        authorities require that issued invoices remain unmodified. Before using this
+        endpoint, ensure that:
+
+        - Your local tax regulations permit modification of issued billing documents
+        - You have a legitimate business reason (e.g., fixing template errors, updating
+          branding)
+        - You maintain proper records of the original PDF (archived automatically by
+          Orb)
+
+        Recommended use cases:
+
+        - Correcting template rendering issues
+        - Applying updated company branding
+        - Updating customer data that was incorrect at issuance
 
         Args:
           extra_headers: Send extra headers
@@ -749,7 +917,111 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._post(
-            f"/invoices/{invoice_id}/pay",
+            path_template("/invoices/{invoice_id}/regenerate_invoice_pdf", invoice_id=invoice_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    def regenerate_receipt_pdf(
+        self,
+        invoice_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """
+        This endpoint triggers a regeneration of the receipt PDF for a paid invoice.
+
+        The invoice must be in `paid` status and must already have an existing receipt
+        PDF. The original PDF is archived (not permanently deleted) to maintain an audit
+        trail.
+
+        **Important Legal Considerations:**
+
+        Regenerating receipt PDFs may not be permitted in all jurisdictions. Many tax
+        authorities require that issued receipts remain unmodified. Before using this
+        endpoint, ensure that:
+
+        - Your local tax regulations permit modification of issued billing documents
+        - You have a legitimate business reason (e.g., fixing template errors, updating
+          branding)
+        - You maintain proper records of the original PDF (archived automatically by
+          Orb)
+
+        Recommended use cases:
+
+        - Correcting template rendering issues
+        - Applying updated company branding
+        - Updating customer data that was incorrect at issuance
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return self._post(
+            path_template("/invoices/{invoice_id}/regenerate_receipt_pdf", invoice_id=invoice_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    def reset_hosted_invoice_url(
+        self,
+        invoice_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """Resets the invoice's `hosted_invoice_url`.
+
+        The existing URL stops working
+        immediately and the returned invoice has a new `hosted_invoice_url`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return self._post(
+            path_template("/invoices/{invoice_id}/reset_hosted_invoice_url", invoice_id=invoice_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -800,7 +1072,7 @@ class Invoices(SyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return self._post(
-            f"/invoices/{invoice_id}/void",
+            path_template("/invoices/{invoice_id}/void", invoice_id=invoice_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -813,6 +1085,13 @@ class Invoices(SyncAPIResource):
 
 
 class AsyncInvoices(AsyncAPIResource):
+    """
+    An [`Invoice`](/core-concepts#invoice) is a fundamental billing entity, representing the request for payment for
+    a single subscription. This includes a set of line items, which correspond to prices in the subscription's plan and
+    can represent fixed recurring fees or usage-based fees. They are generated at the end of a billing period, or as
+    the result of an action, such as a cancellation.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncInvoicesWithRawResponse:
         """
@@ -838,9 +1117,12 @@ class AsyncInvoices(AsyncAPIResource):
         currency: str,
         invoice_date: Union[str, datetime],
         line_items: Iterable[invoice_create_params.LineItem],
+        auto_collection: Optional[bool] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         discount: Optional[Discount] | Omit = omit,
         due_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
+        external_billing_entity_id: Optional[str] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         memo: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -861,8 +1143,17 @@ class AsyncInvoices(AsyncAPIResource):
           currency: An ISO 4217 currency string. Must be the same as the customer's currency if it
               is set.
 
-          invoice_date: Optional invoice date to set. Must be in the past, if not set, `invoice_date` is
-              set to the current time in the customer's timezone.
+          invoice_date: An ISO 8601 date or timestamp, interpreted in the customer's timezone. If a date
+              is set without a time, `invoice_date` is set to midnight on the chosen date in
+              the customer's timezone. `invoice_date` cannot be more than one year in the
+              future.
+
+          auto_collection: Determines whether this invoice will automatically attempt to charge a saved
+              payment method, if any. If not specified, the invoice inherits the customer's
+              auto_collection setting.
+
+          billing_entity_id: The id of the active billing entity that issues this invoice. If not specified,
+              falls back to the customer's billing entity.
 
           customer_id: The id of the `Customer` to create this invoice for. One of `customer_id` and
               `external_customer_id` are required.
@@ -871,6 +1162,8 @@ class AsyncInvoices(AsyncAPIResource):
 
           due_date: An optional custom due date for the invoice. If not set, the due date will be
               calculated based on the `net_terms` value.
+
+          external_billing_entity_id: The external id of the active billing entity that issues this invoice.
 
           external_customer_id: The `external_customer_id` of the `Customer` to create this invoice for. One of
               `customer_id` and `external_customer_id` are required.
@@ -882,15 +1175,16 @@ class AsyncInvoices(AsyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: The net terms determines the due date of the invoice. Due date is calculated
-              based on the invoice or issuance date, depending on the account's configured due
-              date calculation method. A value of '0' here represents that the invoice is due
-              on issue, whereas a value of '30' represents that the customer has 30 days to
-              pay the invoice. Do not set this field if you want to set a custom due date.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. A value of
+              '0' here represents that the invoice is due on issue. Do not set this field if
+              you want to set a custom due date.
 
-          will_auto_issue: When true, this invoice will be submitted for issuance upon creation. When
-              false, the resulting invoice will require manual review to issue. Defaulted to
-              false.
+          will_auto_issue: When true, auto-issues the invoice on the invoice date. If the invoice date is
+              today's date or earlier, the invoice will be issued upon creation. When false,
+              the resulting invoice will require manual review to issue. Defaults to false.
 
           extra_headers: Send extra headers
 
@@ -909,9 +1203,12 @@ class AsyncInvoices(AsyncAPIResource):
                     "currency": currency,
                     "invoice_date": invoice_date,
                     "line_items": line_items,
+                    "auto_collection": auto_collection,
+                    "billing_entity_id": billing_entity_id,
                     "customer_id": customer_id,
                     "discount": discount,
                     "due_date": due_date,
+                    "external_billing_entity_id": external_billing_entity_id,
                     "external_customer_id": external_customer_id,
                     "memo": memo,
                     "metadata": metadata,
@@ -934,6 +1231,7 @@ class AsyncInvoices(AsyncAPIResource):
         self,
         invoice_id: str,
         *,
+        auto_collection: Optional[bool] | Omit = omit,
         due_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         invoice_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
@@ -947,15 +1245,20 @@ class AsyncInvoices(AsyncAPIResource):
         idempotency_key: str | None = None,
     ) -> Invoice:
         """
-        This endpoint allows you to update the `metadata`, `net_terms`, `due_date`, and
-        `invoice_date` properties on an invoice. If you pass null for the metadata
-        value, it will clear any existing metadata for that invoice.
+        This endpoint allows you to update the `metadata`, `net_terms`, `due_date`,
+        `invoice_date`, and `auto_collection` properties on an invoice. If you pass null
+        for the metadata value, it will clear any existing metadata for that invoice.
 
         `metadata` can be modified regardless of invoice state. `net_terms`, `due_date`,
-        and `invoice_date` can only be modified if the invoice is in a `draft` state.
-        `invoice_date` can only be modified for non-subscription invoices.
+        `invoice_date`, and `auto_collection` can only be modified if the invoice is in
+        a `draft` state. `invoice_date` can only be modified for non-subscription
+        invoices.
 
         Args:
+          auto_collection: Determines whether this invoice will automatically attempt to charge a saved
+              payment method, if any. Can only be modified on draft invoices. If not
+              specified, the invoice's existing setting is unchanged.
+
           due_date: An optional custom due date for the invoice. If not set, the due date will be
               calculated based on the `net_terms` value.
 
@@ -965,11 +1268,12 @@ class AsyncInvoices(AsyncAPIResource):
               by setting the value to `null`, and the entire metadata mapping can be cleared
               by setting `metadata` to `null`.
 
-          net_terms: The net terms determines the due date of the invoice. Due date is calculated
-              based on the invoice or issuance date, depending on the account's configured due
-              date calculation method. A value of '0' here represents that the invoice is due
-              on issue, whereas a value of '30' represents that the customer has 30 days to
-              pay the invoice. Do not set this field if you want to set a custom due date.
+          net_terms: The number of days until the invoice is due, counting the start date as day 1,
+              so net 30 from October 1 is due October 30. The account's
+              [due date calculation method](/invoicing/payments#configuring-net-terms-and-collection-behavior)
+              sets whether the start date is the invoice date or the issuance date. A value of
+              '0' here represents that the invoice is due on issue. Do not set this field if
+              you want to set a custom due date.
 
           extra_headers: Send extra headers
 
@@ -984,9 +1288,10 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._put(
-            f"/invoices/{invoice_id}",
+            path_template("/invoices/{invoice_id}", invoice_id=invoice_id),
             body=await async_maybe_transform(
                 {
+                    "auto_collection": auto_collection,
                     "due_date": due_date,
                     "invoice_date": invoice_date,
                     "metadata": metadata,
@@ -1010,6 +1315,7 @@ class AsyncInvoices(AsyncAPIResource):
         amount: Optional[str] | Omit = omit,
         amount_gt: Optional[str] | Omit = omit,
         amount_lt: Optional[str] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         date_type: Optional[Literal["due_date", "invoice_date"]] | Omit = omit,
@@ -1018,13 +1324,14 @@ class AsyncInvoices(AsyncAPIResource):
         due_date_gt: Union[str, date, None] | Omit = omit,
         due_date_lt: Union[str, date, None] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         invoice_date_gt: Union[str, datetime, None] | Omit = omit,
         invoice_date_gte: Union[str, datetime, None] | Omit = omit,
         invoice_date_lt: Union[str, datetime, None] | Omit = omit,
         invoice_date_lte: Union[str, datetime, None] | Omit = omit,
         is_recurring: Optional[bool] | Omit = omit,
         limit: int | Omit = omit,
-        status: Optional[List[Literal["draft", "issued", "paid", "synced", "void"]]] | Omit = omit,
+        status: Union[InvoiceStatusFilter, List[InvoiceStatusFilter], None] | Omit = omit,
         subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1048,7 +1355,15 @@ class AsyncInvoices(AsyncAPIResource):
         values for each draft invoice, which may not always be up-to-date since Orb
         regularly refreshes invoices asynchronously.
 
+        If you don't need line item details, minimums, maximums, or discounts, prefer
+        the [list invoices summary](/api-reference/invoice/list-invoices-summary)
+        endpoint for better performance.
+
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -1056,6 +1371,10 @@ class AsyncInvoices(AsyncAPIResource):
               Specify the range as a number followed by 'd' (days) or 'm' (months). For
               example, '7d' filters invoices due in the last 7 days, and '2m' filters those
               due in the last 2 months.
+
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -1080,6 +1399,7 @@ class AsyncInvoices(AsyncAPIResource):
                         "amount": amount,
                         "amount_gt": amount_gt,
                         "amount_lt": amount_lt,
+                        "billing_entity_id": billing_entity_id,
                         "cursor": cursor,
                         "customer_id": customer_id,
                         "date_type": date_type,
@@ -1088,6 +1408,7 @@ class AsyncInvoices(AsyncAPIResource):
                         "due_date_gt": due_date_gt,
                         "due_date_lt": due_date_lt,
                         "external_customer_id": external_customer_id,
+                        "include_zero_quantity_line_items": include_zero_quantity_line_items,
                         "invoice_date_gt": invoice_date_gt,
                         "invoice_date_gte": invoice_date_gte,
                         "invoice_date_lt": invoice_date_lt,
@@ -1140,7 +1461,11 @@ class AsyncInvoices(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `line_item_id` but received {line_item_id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            f"/invoices/{invoice_id}/invoice_line_items/{line_item_id}",
+            path_template(
+                "/invoices/{invoice_id}/invoice_line_items/{line_item_id}",
+                invoice_id=invoice_id,
+                line_item_id=line_item_id,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1155,6 +1480,7 @@ class AsyncInvoices(AsyncAPIResource):
         self,
         invoice_id: str,
         *,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1167,6 +1493,10 @@ class AsyncInvoices(AsyncAPIResource):
         identifier.
 
         Args:
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1178,9 +1508,16 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._get(
-            f"/invoices/{invoice_id}",
+            path_template("/invoices/{invoice_id}", invoice_id=invoice_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"include_zero_quantity_line_items": include_zero_quantity_line_items},
+                    invoice_fetch_params.InvoiceFetchParams,
+                ),
             ),
             cast_to=Invoice,
         )
@@ -1189,6 +1526,7 @@ class AsyncInvoices(AsyncAPIResource):
         self,
         *,
         subscription_id: str,
+        include_zero_quantity_line_items: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1202,6 +1540,10 @@ class AsyncInvoices(AsyncAPIResource):
         subscription.
 
         Args:
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
+              every line item. A line item that is grouped as part of a line item minimum is
+              always returned; an invoice-level minimum does not exempt it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1218,7 +1560,11 @@ class AsyncInvoices(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=await async_maybe_transform(
-                    {"subscription_id": subscription_id}, invoice_fetch_upcoming_params.InvoiceFetchUpcomingParams
+                    {
+                        "subscription_id": subscription_id,
+                        "include_zero_quantity_line_items": include_zero_quantity_line_items,
+                    },
+                    invoice_fetch_upcoming_params.InvoiceFetchUpcomingParams,
                 ),
             ),
             cast_to=InvoiceFetchUpcomingResponse,
@@ -1266,7 +1612,7 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._post(
-            f"/invoices/{invoice_id}/issue",
+            path_template("/invoices/{invoice_id}/issue", invoice_id=invoice_id),
             body=await async_maybe_transform({"synchronous": synchronous}, invoice_issue_params.InvoiceIssueParams),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -1323,7 +1669,7 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._post(
-            f"/invoices/summary/{invoice_id}/issue",
+            path_template("/invoices/summary/{invoice_id}/issue", invoice_id=invoice_id),
             body=await async_maybe_transform(
                 {"synchronous": synchronous}, invoice_issue_summary_params.InvoiceIssueSummaryParams
             ),
@@ -1343,6 +1689,7 @@ class AsyncInvoices(AsyncAPIResource):
         amount: Optional[str] | Omit = omit,
         amount_gt: Optional[str] | Omit = omit,
         amount_lt: Optional[str] | Omit = omit,
+        billing_entity_id: Optional[str] | Omit = omit,
         cursor: Optional[str] | Omit = omit,
         customer_id: Optional[str] | Omit = omit,
         date_type: Optional[Literal["due_date", "invoice_date"]] | Omit = omit,
@@ -1357,7 +1704,7 @@ class AsyncInvoices(AsyncAPIResource):
         invoice_date_lte: Union[str, datetime, None] | Omit = omit,
         is_recurring: Optional[bool] | Omit = omit,
         limit: int | Omit = omit,
-        status: Optional[Literal["draft", "issued", "paid", "synced", "void"]] | Omit = omit,
+        status: Union[InvoiceStatusFilter, List[InvoiceStatusFilter], None] | Omit = omit,
         subscription_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1385,6 +1732,10 @@ class AsyncInvoices(AsyncAPIResource):
         regularly refreshes invoices asynchronously.
 
         Args:
+          billing_entity_id: Filters to objects issued by this billing entity. Filtering on the account's
+              default billing entity also matches objects created before the account had
+              billing entities.
+
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
 
@@ -1416,6 +1767,7 @@ class AsyncInvoices(AsyncAPIResource):
                         "amount": amount,
                         "amount_gt": amount_gt,
                         "amount_lt": amount_lt,
+                        "billing_entity_id": billing_entity_id,
                         "cursor": cursor,
                         "customer_id": customer_id,
                         "date_type": date_type,
@@ -1479,7 +1831,7 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._post(
-            f"/invoices/{invoice_id}/mark_paid",
+            path_template("/invoices/{invoice_id}/mark_paid", invoice_id=invoice_id),
             body=await async_maybe_transform(
                 {
                     "payment_received_date": payment_received_date,
@@ -1502,6 +1854,70 @@ class AsyncInvoices(AsyncAPIResource):
         self,
         invoice_id: str,
         *,
+        shared_payment_token_id: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """This endpoint collects payment for an invoice.
+
+        By default, it uses the
+        customer's default payment method. Optionally, a shared payment token (SPT) can
+        be provided to pay using agent-granted credentials instead. This action can only
+        be taken on invoices with status "issued".
+
+        A `200` response means Orb attempted the charge, not that the payment succeeded.
+        A declined card still returns `200`. To check the outcome, read the returned
+        invoice:
+
+        - `status` is `paid` if the payment succeeded. It stays `issued` if the payment
+          failed or is still processing.
+        - The newest entry in `payment_attempts` has `succeeded: true` only if the
+          charge went through.
+
+        Some payment methods (such as ACH debits) settle asynchronously, so the outcome
+        may not be known when this endpoint returns. Listen for the
+        `invoice.payment_succeeded` and `invoice.payment_failed` webhooks to get the
+        final result.
+
+        Args:
+          shared_payment_token_id: The ID of a shared payment token granted by an agent to use for this payment.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return await self._post(
+            path_template("/invoices/{invoice_id}/pay", invoice_id=invoice_id),
+            body=await async_maybe_transform(
+                {"shared_payment_token_id": shared_payment_token_id}, invoice_pay_params.InvoicePayParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    async def regenerate_invoice_pdf(
+        self,
+        invoice_id: str,
+        *,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1511,8 +1927,29 @@ class AsyncInvoices(AsyncAPIResource):
         idempotency_key: str | None = None,
     ) -> Invoice:
         """
-        This endpoint collects payment for an invoice using the customer's default
-        payment method. This action can only be taken on invoices with status "issued".
+        This endpoint triggers a regeneration of the PDF for a finalized invoice.
+
+        The invoice must be finalized (`issued`, `paid`, `synced`, or `void`) and must
+        already have an existing PDF. The original PDF is archived (not permanently
+        deleted) to maintain an audit trail.
+
+        **Important Legal Considerations:**
+
+        Regenerating invoice PDFs may not be permitted in all jurisdictions. Many tax
+        authorities require that issued invoices remain unmodified. Before using this
+        endpoint, ensure that:
+
+        - Your local tax regulations permit modification of issued billing documents
+        - You have a legitimate business reason (e.g., fixing template errors, updating
+          branding)
+        - You maintain proper records of the original PDF (archived automatically by
+          Orb)
+
+        Recommended use cases:
+
+        - Correcting template rendering issues
+        - Applying updated company branding
+        - Updating customer data that was incorrect at issuance
 
         Args:
           extra_headers: Send extra headers
@@ -1528,7 +1965,111 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._post(
-            f"/invoices/{invoice_id}/pay",
+            path_template("/invoices/{invoice_id}/regenerate_invoice_pdf", invoice_id=invoice_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    async def regenerate_receipt_pdf(
+        self,
+        invoice_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """
+        This endpoint triggers a regeneration of the receipt PDF for a paid invoice.
+
+        The invoice must be in `paid` status and must already have an existing receipt
+        PDF. The original PDF is archived (not permanently deleted) to maintain an audit
+        trail.
+
+        **Important Legal Considerations:**
+
+        Regenerating receipt PDFs may not be permitted in all jurisdictions. Many tax
+        authorities require that issued receipts remain unmodified. Before using this
+        endpoint, ensure that:
+
+        - Your local tax regulations permit modification of issued billing documents
+        - You have a legitimate business reason (e.g., fixing template errors, updating
+          branding)
+        - You maintain proper records of the original PDF (archived automatically by
+          Orb)
+
+        Recommended use cases:
+
+        - Correcting template rendering issues
+        - Applying updated company branding
+        - Updating customer data that was incorrect at issuance
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return await self._post(
+            path_template("/invoices/{invoice_id}/regenerate_receipt_pdf", invoice_id=invoice_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Invoice,
+        )
+
+    async def reset_hosted_invoice_url(
+        self,
+        invoice_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Invoice:
+        """Resets the invoice's `hosted_invoice_url`.
+
+        The existing URL stops working
+        immediately and the returned invoice has a new `hosted_invoice_url`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not invoice_id:
+            raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
+        return await self._post(
+            path_template("/invoices/{invoice_id}/reset_hosted_invoice_url", invoice_id=invoice_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1579,7 +2120,7 @@ class AsyncInvoices(AsyncAPIResource):
         if not invoice_id:
             raise ValueError(f"Expected a non-empty value for `invoice_id` but received {invoice_id!r}")
         return await self._post(
-            f"/invoices/{invoice_id}/void",
+            path_template("/invoices/{invoice_id}/void", invoice_id=invoice_id),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1628,6 +2169,15 @@ class InvoicesWithRawResponse:
         self.pay = _legacy_response.to_raw_response_wrapper(
             invoices.pay,
         )
+        self.regenerate_invoice_pdf = _legacy_response.to_raw_response_wrapper(
+            invoices.regenerate_invoice_pdf,
+        )
+        self.regenerate_receipt_pdf = _legacy_response.to_raw_response_wrapper(
+            invoices.regenerate_receipt_pdf,
+        )
+        self.reset_hosted_invoice_url = _legacy_response.to_raw_response_wrapper(
+            invoices.reset_hosted_invoice_url,
+        )
         self.void = _legacy_response.to_raw_response_wrapper(
             invoices.void,
         )
@@ -1669,6 +2219,15 @@ class AsyncInvoicesWithRawResponse:
         )
         self.pay = _legacy_response.async_to_raw_response_wrapper(
             invoices.pay,
+        )
+        self.regenerate_invoice_pdf = _legacy_response.async_to_raw_response_wrapper(
+            invoices.regenerate_invoice_pdf,
+        )
+        self.regenerate_receipt_pdf = _legacy_response.async_to_raw_response_wrapper(
+            invoices.regenerate_receipt_pdf,
+        )
+        self.reset_hosted_invoice_url = _legacy_response.async_to_raw_response_wrapper(
+            invoices.reset_hosted_invoice_url,
         )
         self.void = _legacy_response.async_to_raw_response_wrapper(
             invoices.void,
@@ -1712,6 +2271,15 @@ class InvoicesWithStreamingResponse:
         self.pay = to_streamed_response_wrapper(
             invoices.pay,
         )
+        self.regenerate_invoice_pdf = to_streamed_response_wrapper(
+            invoices.regenerate_invoice_pdf,
+        )
+        self.regenerate_receipt_pdf = to_streamed_response_wrapper(
+            invoices.regenerate_receipt_pdf,
+        )
+        self.reset_hosted_invoice_url = to_streamed_response_wrapper(
+            invoices.reset_hosted_invoice_url,
+        )
         self.void = to_streamed_response_wrapper(
             invoices.void,
         )
@@ -1753,6 +2321,15 @@ class AsyncInvoicesWithStreamingResponse:
         )
         self.pay = async_to_streamed_response_wrapper(
             invoices.pay,
+        )
+        self.regenerate_invoice_pdf = async_to_streamed_response_wrapper(
+            invoices.regenerate_invoice_pdf,
+        )
+        self.regenerate_receipt_pdf = async_to_streamed_response_wrapper(
+            invoices.regenerate_receipt_pdf,
+        )
+        self.reset_hosted_invoice_url = async_to_streamed_response_wrapper(
+            invoices.reset_hosted_invoice_url,
         )
         self.void = async_to_streamed_response_wrapper(
             invoices.void,

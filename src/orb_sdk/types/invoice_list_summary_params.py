@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import List, Union, Optional
 from datetime import date, datetime
 from typing_extensions import Literal, Annotated, TypedDict
 
 from .._utils import PropertyInfo
+from .invoice_status_filter import InvoiceStatusFilter
 
 __all__ = ["InvoiceListSummaryParams"]
 
@@ -17,6 +18,13 @@ class InvoiceListSummaryParams(TypedDict, total=False):
     amount_gt: Annotated[Optional[str], PropertyInfo(alias="amount[gt]")]
 
     amount_lt: Annotated[Optional[str], PropertyInfo(alias="amount[lt]")]
+
+    billing_entity_id: Optional[str]
+    """Filters to objects issued by this billing entity.
+
+    Filtering on the account's default billing entity also matches objects created
+    before the account had billing entities.
+    """
 
     cursor: Optional[str]
     """Cursor for pagination.
@@ -58,6 +66,6 @@ class InvoiceListSummaryParams(TypedDict, total=False):
     limit: int
     """The number of items to fetch. Defaults to 20."""
 
-    status: Optional[Literal["draft", "issued", "paid", "synced", "void"]]
+    status: Union[InvoiceStatusFilter, List[InvoiceStatusFilter], None]
 
     subscription_id: Optional[str]

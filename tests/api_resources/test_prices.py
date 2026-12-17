@@ -27,7 +27,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_1(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -39,7 +39,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_1(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -47,6 +47,7 @@ class TestPrices:
             unit_config={
                 "unit_amount": "unit_amount",
                 "prorated": True,
+                "scaling_factor": 0,
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -60,7 +61,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -79,7 +80,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_1(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -95,7 +96,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_1(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -113,7 +114,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_2(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -132,7 +133,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_2(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -159,7 +160,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -178,7 +179,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_2(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -201,7 +202,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_2(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -227,7 +228,7 @@ class TestPrices:
     def test_method_create_overload_3(self, client: Orb) -> None:
         price = client.prices.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -246,7 +247,7 @@ class TestPrices:
                     }
                 ]
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -263,7 +264,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -283,7 +284,7 @@ class TestPrices:
     def test_raw_response_create_overload_3(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -299,7 +300,7 @@ class TestPrices:
     def test_streaming_response_create_overload_3(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -325,7 +326,7 @@ class TestPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -354,7 +355,7 @@ class TestPrices:
                     },
                 ],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -371,7 +372,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -399,7 +400,7 @@ class TestPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -423,7 +424,7 @@ class TestPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -440,7 +441,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_5(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -455,7 +456,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_5(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -476,7 +477,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -495,7 +496,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_5(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -514,7 +515,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_5(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -535,7 +536,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_6(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -556,7 +557,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_6(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -566,8 +567,10 @@ class TestPrices:
                     {
                         "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
+                        "scaling_factor": 0,
                     }
                 ],
+                "scaling_factor": 0,
             },
             model_type="matrix",
             name="Annual fee",
@@ -583,7 +586,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -602,7 +605,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_6(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -627,7 +630,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_6(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -654,7 +657,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_7(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -677,7 +680,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_7(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -707,7 +710,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -726,7 +729,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_7(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -753,7 +756,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_7(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -782,7 +785,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_8(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -806,7 +809,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_8(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -836,7 +839,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -855,7 +858,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_8(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -883,7 +886,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_8(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -913,7 +916,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_9(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -938,7 +941,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_9(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -971,7 +974,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -990,7 +993,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_9(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -1019,7 +1022,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_9(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -1050,7 +1053,7 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_10(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -1074,7 +1077,7 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_10(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -1104,7 +1107,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1123,7 +1126,7 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_10(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -1151,7 +1154,7 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_10(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -1181,52 +1184,44 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_11(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_11(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -1239,7 +1234,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1258,26 +1253,22 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_11(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         )
 
         assert response.is_closed is True
@@ -1288,26 +1279,22 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_11(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1320,15 +1307,25 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_12(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         )
         assert_matches_type(Price, price, path=["response"])
@@ -1336,15 +1333,25 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_12(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -1358,7 +1365,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1377,15 +1384,25 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_12(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         )
 
@@ -1397,15 +1414,25 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_12(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         ) as response:
             assert not response.is_closed
@@ -1419,14 +1446,15 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_13(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         )
         assert_matches_type(Price, price, path=["response"])
@@ -1434,14 +1462,15 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_13(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -1455,7 +1484,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1474,14 +1503,15 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_13(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         )
 
@@ -1493,14 +1523,15 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_13(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         ) as response:
             assert not response.is_closed
@@ -1514,44 +1545,30 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_14(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_14(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -1564,7 +1581,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1583,22 +1600,15 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_14(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         )
 
         assert response.is_closed is True
@@ -1609,22 +1619,15 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_14(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1637,38 +1640,46 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_15(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_15(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
+                        "scaling_factor": "scaling_factor",
                     }
-                ]
+                ],
+                "scaling_factor": "scaling_factor",
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -1681,7 +1692,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1700,19 +1711,22 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_15(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         )
 
         assert response.is_closed is True
@@ -1723,19 +1737,22 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_15(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1748,24 +1765,46 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_16(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_16(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -1778,7 +1817,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1797,12 +1836,23 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_16(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         )
 
         assert response.is_closed is True
@@ -1813,12 +1863,23 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_16(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -1831,15 +1892,20 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_17(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -1847,15 +1913,31 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_17(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                        "second_dimension_value": "second_dimension_value",
+                    }
+                ],
+                "second_dimension": "second_dimension",
+                "threshold_discount_groups": [
+                    {
+                        "above_threshold_discount_percentage": "above_threshold_discount_percentage",
+                        "below_threshold_discount_percentage": "below_threshold_discount_percentage",
+                        "cell_coordinates": "cell_coordinates",
+                        "threshold_amount": "threshold_amount",
+                        "description": "description",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -1869,7 +1951,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1888,15 +1970,20 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_17(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         )
 
@@ -1908,15 +1995,20 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_17(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -1930,35 +2022,38 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_18(self, client: Orb) -> None:
         price = client.prices.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_18(self, client: Orb) -> None:
         price = client.prices.create(
-            bulk_with_proration_config={
-                "tiers": [
-                    {
-                        "unit_amount": "unit_amount",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "unit_amount": "unit_amount",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
-                ]
-            },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -1971,7 +2066,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -1990,12 +2085,19 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_18(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         )
 
         assert response.is_closed is True
@@ -2006,12 +2108,19 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_18(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -2024,32 +2133,24 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_19(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_19(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -2062,7 +2163,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2081,16 +2182,12 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_19(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         )
 
         assert response.is_closed is True
@@ -2101,16 +2198,12 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_19(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -2123,28 +2216,15 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_20(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -2152,28 +2232,15 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_20(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -2187,7 +2254,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2206,28 +2273,15 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_20(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         )
 
@@ -2239,28 +2293,15 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_20(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -2274,16 +2315,11 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_21(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -2291,16 +2327,22 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_21(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
-            currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
+            bulk_with_proration_config={
+                "tiers": [
+                    {
+                        "unit_amount": "unit_amount",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "unit_amount": "unit_amount",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ]
             },
+            cadence="one_time",
+            currency="currency",
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -2314,7 +2356,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2333,16 +2375,11 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_21(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         )
 
@@ -2354,16 +2391,11 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_21(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -2377,20 +2409,15 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_22(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -2398,20 +2425,15 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_22(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -2425,7 +2447,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2444,20 +2466,15 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_22(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         )
 
@@ -2469,20 +2486,15 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_22(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -2496,24 +2508,28 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_23(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -2521,24 +2537,28 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_23(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -2552,7 +2572,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2571,24 +2591,28 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_23(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         )
 
@@ -2600,24 +2624,28 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_23(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -2631,24 +2659,16 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_24(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -2656,24 +2676,16 @@ class TestPrices:
     @parametrize
     def test_method_create_with_all_params_overload_24(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -2687,7 +2699,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2706,24 +2718,16 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_24(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         )
 
@@ -2735,24 +2739,16 @@ class TestPrices:
     @parametrize
     def test_streaming_response_create_overload_24(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -2766,45 +2762,42 @@ class TestPrices:
     @parametrize
     def test_method_create_overload_25(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="scalable_matrix_with_unit_pricing",
-            name="Annual fee",
-            scalable_matrix_with_unit_pricing_config={
-                "first_dimension": "first_dimension",
-                "matrix_scaling_factors": [
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
                     {
-                        "first_dimension_value": "first_dimension_value",
-                        "scaling_factor": "scaling_factor",
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
                     }
                 ],
-                "unit_price": "unit_price",
             },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params_overload_25(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="scalable_matrix_with_unit_pricing",
-            name="Annual fee",
-            scalable_matrix_with_unit_pricing_config={
-                "first_dimension": "first_dimension",
-                "matrix_scaling_factors": [
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
                     {
-                        "first_dimension_value": "first_dimension_value",
-                        "scaling_factor": "scaling_factor",
-                        "second_dimension_value": "second_dimension_value",
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
                     }
                 ],
-                "unit_price": "unit_price",
-                "prorate": True,
-                "second_dimension": "second_dimension",
             },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -2817,7 +2810,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2836,7 +2829,400 @@ class TestPrices:
     @parametrize
     def test_raw_response_create_overload_25(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
+                    {
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_25(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
+                    {
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_26(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_26(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_26(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_26(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_27(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_27(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_27(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_27(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_28(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="scalable_matrix_with_unit_pricing",
+            name="Annual fee",
+            scalable_matrix_with_unit_pricing_config={
+                "first_dimension": "first_dimension",
+                "matrix_scaling_factors": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "scaling_factor": "scaling_factor",
+                    }
+                ],
+                "unit_price": "unit_price",
+            },
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_28(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="scalable_matrix_with_unit_pricing",
+            name="Annual fee",
+            scalable_matrix_with_unit_pricing_config={
+                "first_dimension": "first_dimension",
+                "matrix_scaling_factors": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "scaling_factor": "scaling_factor",
+                        "second_dimension_value": "second_dimension_value",
+                    }
+                ],
+                "unit_price": "unit_price",
+                "grouping_key": "x",
+                "prorate": True,
+                "second_dimension": "second_dimension",
+            },
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_28(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_unit_pricing",
@@ -2859,9 +3245,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_25(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_28(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_unit_pricing",
@@ -2886,9 +3272,9 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_26(self, client: Orb) -> None:
+    def test_method_create_overload_29(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -2916,9 +3302,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_26(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_29(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -2956,7 +3342,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -2973,9 +3359,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_26(self, client: Orb) -> None:
+    def test_raw_response_create_overload_29(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -3007,9 +3393,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_26(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_29(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -3043,9 +3429,9 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_27(self, client: Orb) -> None:
+    def test_method_create_overload_30(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -3064,9 +3450,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_27(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_30(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -3093,7 +3479,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3110,9 +3496,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_27(self, client: Orb) -> None:
+    def test_raw_response_create_overload_30(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -3135,9 +3521,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_27(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_30(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -3162,9 +3548,9 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_28(self, client: Orb) -> None:
+    def test_method_create_overload_31(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -3179,9 +3565,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_28(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_31(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -3204,7 +3590,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3221,9 +3607,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_28(self, client: Orb) -> None:
+    def test_raw_response_create_overload_31(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -3242,9 +3628,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_28(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_31(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -3265,9 +3651,241 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_29(self, client: Orb) -> None:
+    def test_method_create_overload_32(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_32(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_32(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_32(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_33(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_33(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+                "allowance_display_name": "x",
+                "consumption_display_name": "x",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_33(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_33(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_34(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -3277,9 +3895,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_29(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_34(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={
@@ -3300,7 +3918,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3317,9 +3935,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_29(self, client: Orb) -> None:
+    def test_raw_response_create_overload_34(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -3333,9 +3951,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_29(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_34(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -3351,26 +3969,31 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_30(self, client: Orb) -> None:
+    def test_method_create_overload_35(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_30(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_35(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={
+                "percent": 1,
+                "maximum_amount": "maximum_amount",
+                "minimum_amount": "minimum_amount",
+                "prorated": True,
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -3383,7 +4006,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3400,14 +4023,14 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_30(self, client: Orb) -> None:
+    def test_raw_response_create_overload_35(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         )
 
         assert response.is_closed is True
@@ -3416,14 +4039,14 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_30(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_35(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -3434,9 +4057,9 @@ class TestPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    def test_method_create_overload_31(self, client: Orb) -> None:
+    def test_method_create_overload_36(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
@@ -3446,9 +4069,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_method_create_with_all_params_overload_31(self, client: Orb) -> None:
+    def test_method_create_with_all_params_overload_36(self, client: Orb) -> None:
         price = client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={
                 "unit_rating_key": "x",
@@ -3470,7 +4093,7 @@ class TestPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3487,9 +4110,9 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_raw_response_create_overload_31(self, client: Orb) -> None:
+    def test_raw_response_create_overload_36(self, client: Orb) -> None:
         response = client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
@@ -3503,14 +4126,117 @@ class TestPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    def test_streaming_response_create_overload_31(self, client: Orb) -> None:
+    def test_streaming_response_create_overload_36(self, client: Orb) -> None:
         with client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
             model_type="event_output",
             name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_create_overload_37(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_method_create_with_all_params_overload_37(self, client: Orb) -> None:
+        price = client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_raw_response_create_overload_37(self, client: Orb) -> None:
+        response = client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    def test_streaming_response_create_overload_37(self, client: Orb) -> None:
+        with client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -3618,6 +4344,7 @@ class TestPrices:
             external_customer_id="external_customer_id",
             filter="my_numeric_property > 100 AND my_other_property = 'bar'",
             grouping_keys=["case when my_event_type = 'foo' then true else false end"],
+            metric_parameter_overrides={"foo": "bar"},
         )
         assert_matches_type(PriceEvaluateResponse, price, path=["response"])
 
@@ -3678,8 +4405,9 @@ class TestPrices:
                     "external_price_id": "external_price_id",
                     "filter": "my_numeric_property > 100 AND my_other_property = 'bar'",
                     "grouping_keys": ["case when my_event_type = 'foo' then true else false end"],
+                    "metric_parameter_overrides": {"foo": "bar"},
                     "price": {
-                        "cadence": "annual",
+                        "cadence": "one_time",
                         "currency": "currency",
                         "item_id": "item_id",
                         "model_type": "unit",
@@ -3687,6 +4415,7 @@ class TestPrices:
                         "unit_config": {
                             "unit_amount": "unit_amount",
                             "prorated": True,
+                            "scaling_factor": 0,
                         },
                         "billable_metric_id": "billable_metric_id",
                         "billed_in_advance": True,
@@ -3700,7 +4429,7 @@ class TestPrices:
                             "unit_config": {"unit_amount": "unit_amount"},
                         },
                         "dimensional_price_configuration": {
-                            "dimension_values": ["string"],
+                            "dimension_values": ["x"],
                             "dimensional_price_group_id": "dimensional_price_group_id",
                             "external_dimensional_price_group_id": "external_dimensional_price_group_id",
                         },
@@ -3775,8 +4504,9 @@ class TestPrices:
                     "external_price_id": "external_price_id",
                     "filter": "my_numeric_property > 100 AND my_other_property = 'bar'",
                     "grouping_keys": ["case when my_event_type = 'foo' then true else false end"],
+                    "metric_parameter_overrides": {"foo": "bar"},
                     "price": {
-                        "cadence": "annual",
+                        "cadence": "one_time",
                         "currency": "currency",
                         "item_id": "item_id",
                         "model_type": "unit",
@@ -3784,6 +4514,7 @@ class TestPrices:
                         "unit_config": {
                             "unit_amount": "unit_amount",
                             "prorated": True,
+                            "scaling_factor": 0,
                         },
                         "billable_metric_id": "billable_metric_id",
                         "billed_in_advance": True,
@@ -3797,7 +4528,7 @@ class TestPrices:
                             "unit_config": {"unit_amount": "unit_amount"},
                         },
                         "dimensional_price_configuration": {
-                            "dimension_values": ["string"],
+                            "dimension_values": ["x"],
                             "dimensional_price_group_id": "dimensional_price_group_id",
                             "external_dimensional_price_group_id": "external_dimensional_price_group_id",
                         },
@@ -3890,7 +4621,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_1(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -3902,7 +4633,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_1(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -3910,6 +4641,7 @@ class TestAsyncPrices:
             unit_config={
                 "unit_amount": "unit_amount",
                 "prorated": True,
+                "scaling_factor": 0,
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -3923,7 +4655,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -3942,7 +4674,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_1(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -3958,7 +4690,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_1(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="unit",
@@ -3976,7 +4708,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_2(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -3995,7 +4727,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_2(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -4022,7 +4754,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4041,7 +4773,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_2(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -4064,7 +4796,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_2(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered",
@@ -4090,7 +4822,7 @@ class TestAsyncPrices:
     async def test_method_create_overload_3(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -4109,7 +4841,7 @@ class TestAsyncPrices:
                     }
                 ]
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -4126,7 +4858,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4146,7 +4878,7 @@ class TestAsyncPrices:
     async def test_raw_response_create_overload_3(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -4162,7 +4894,7 @@ class TestAsyncPrices:
     async def test_streaming_response_create_overload_3(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
             bulk_config={"tiers": [{"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk",
@@ -4188,7 +4920,7 @@ class TestAsyncPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -4217,7 +4949,7 @@ class TestAsyncPrices:
                     },
                 ],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -4234,7 +4966,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4262,7 +4994,7 @@ class TestAsyncPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -4286,7 +5018,7 @@ class TestAsyncPrices:
                 ],
                 "tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}],
             },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="bulk_with_filters",
@@ -4303,7 +5035,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_5(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -4318,7 +5050,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_5(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -4339,7 +5071,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4358,7 +5090,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_5(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -4377,7 +5109,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_5(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="package",
@@ -4398,7 +5130,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_6(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -4419,7 +5151,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_6(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -4429,8 +5161,10 @@ class TestAsyncPrices:
                     {
                         "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
+                        "scaling_factor": 0,
                     }
                 ],
+                "scaling_factor": 0,
             },
             model_type="matrix",
             name="Annual fee",
@@ -4446,7 +5180,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4465,7 +5199,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_6(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -4490,7 +5224,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_6(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             matrix_config={
@@ -4517,7 +5251,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_7(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -4540,7 +5274,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_7(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -4570,7 +5304,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4589,7 +5323,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_7(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -4616,7 +5350,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_7(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="threshold_total_amount",
@@ -4645,7 +5379,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_8(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -4669,7 +5403,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_8(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -4699,7 +5433,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4718,7 +5452,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_8(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -4746,7 +5480,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_8(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_package",
@@ -4776,7 +5510,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_9(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -4801,7 +5535,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_9(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -4834,7 +5568,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4853,7 +5587,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_9(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -4882,7 +5616,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_9(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="tiered_with_minimum",
@@ -4913,7 +5647,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_10(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -4937,7 +5671,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_10(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -4967,7 +5701,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -4986,7 +5720,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_10(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -5014,7 +5748,7 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_10(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             grouped_tiered_config={
                 "grouping_key": "x",
@@ -5044,52 +5778,44 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_11(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_11(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5102,7 +5828,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5121,26 +5847,22 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_11(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         )
 
         assert response.is_closed is True
@@ -5151,26 +5873,22 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_11(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            model_type="tiered_package_with_minimum",
-            name="Annual fee",
-            tiered_package_with_minimum_config={
-                "package_size": 0,
+            grouped_tiered_matrix_config={
+                "default_unit_amount": "default_unit_amount",
+                "dimension": "x",
                 "tiers": [
                     {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
+                        "dimension_value": "dimension_value",
                         "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "minimum_amount": "minimum_amount",
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
+            item_id="item_id",
+            model_type="grouped_tiered_matrix",
+            name="Annual fee",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5183,15 +5901,25 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_12(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         )
         assert_matches_type(Price, price, path=["response"])
@@ -5199,15 +5927,25 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_12(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -5221,7 +5959,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5240,15 +5978,25 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_12(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         )
 
@@ -5260,15 +6008,25 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_12(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="package_with_allocation",
+            model_type="tiered_package_with_minimum",
             name="Annual fee",
-            package_with_allocation_config={
-                "allocation": "allocation",
-                "package_amount": "package_amount",
-                "package_size": "package_size",
+            tiered_package_with_minimum_config={
+                "package_size": 0,
+                "tiers": [
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "minimum_amount": "minimum_amount",
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
             },
         ) as response:
             assert not response.is_closed
@@ -5282,14 +6040,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_13(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         )
         assert_matches_type(Price, price, path=["response"])
@@ -5297,14 +6056,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_13(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -5318,7 +6078,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5337,14 +6097,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_13(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         )
 
@@ -5356,14 +6117,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_13(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_percent",
+            model_type="package_with_allocation",
             name="Annual fee",
-            unit_with_percent_config={
-                "percent": "percent",
-                "unit_amount": "unit_amount",
+            package_with_allocation_config={
+                "allocation": "allocation",
+                "package_amount": "package_amount",
+                "package_size": "package_size",
             },
         ) as response:
             assert not response.is_closed
@@ -5377,44 +6139,30 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_14(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_14(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5427,7 +6175,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5446,22 +6194,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_14(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         )
 
         assert response.is_closed is True
@@ -5472,22 +6213,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_14(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            matrix_with_allocation_config={
-                "allocation": "allocation",
-                "default_unit_amount": "default_unit_amount",
-                "dimensions": ["string"],
-                "matrix_values": [
-                    {
-                        "dimension_values": ["string"],
-                        "unit_amount": "unit_amount",
-                    }
-                ],
-            },
-            model_type="matrix_with_allocation",
+            model_type="unit_with_percent",
             name="Annual fee",
+            unit_with_percent_config={
+                "percent": "percent",
+                "unit_amount": "unit_amount",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5500,38 +6234,46 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_15(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_15(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
+                        "scaling_factor": "scaling_factor",
                     }
-                ]
+                ],
+                "scaling_factor": "scaling_factor",
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5544,7 +6286,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5563,19 +6305,22 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_15(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         )
 
         assert response.is_closed is True
@@ -5586,19 +6331,22 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_15(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="tiered_with_proration",
-            name="Annual fee",
-            tiered_with_proration_config={
-                "tiers": [
+            matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "matrix_values": [
                     {
-                        "tier_lower_bound": "tier_lower_bound",
+                        "dimension_values": ["string"],
                         "unit_amount": "unit_amount",
                     }
-                ]
+                ],
             },
+            model_type="matrix_with_allocation",
+            name="Annual fee",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5611,24 +6359,46 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_16(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_16(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5641,7 +6411,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5660,12 +6430,23 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_16(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         )
 
         assert response.is_closed is True
@@ -5676,12 +6457,23 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_16(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="unit_with_proration",
+            model_type="tiered_matrix_with_allocation",
             name="Annual fee",
-            unit_with_proration_config={"unit_amount": "unit_amount"},
+            tiered_matrix_with_allocation_config={
+                "allocation": "allocation",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["x"],
+                "tiers": [
+                    {
+                        "dimension_values": ["x"],
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5694,15 +6486,20 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_17(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -5710,15 +6507,31 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_17(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                        "second_dimension_value": "second_dimension_value",
+                    }
+                ],
+                "second_dimension": "second_dimension",
+                "threshold_discount_groups": [
+                    {
+                        "above_threshold_discount_percentage": "above_threshold_discount_percentage",
+                        "below_threshold_discount_percentage": "below_threshold_discount_percentage",
+                        "cell_coordinates": "cell_coordinates",
+                        "threshold_amount": "threshold_amount",
+                        "description": "description",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -5732,7 +6545,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5751,15 +6564,20 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_17(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         )
 
@@ -5771,15 +6589,20 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_17(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_allocation_config={
-                "allocation": "allocation",
-                "grouping_key": "x",
-                "overage_unit_rate": "overage_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_allocation",
+            matrix_with_threshold_discounts_config={
+                "default_unit_amount": "default_unit_amount",
+                "first_dimension": "first_dimension",
+                "matrix_values": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_threshold_discounts",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -5793,35 +6616,38 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_18(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_18(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            bulk_with_proration_config={
-                "tiers": [
-                    {
-                        "unit_amount": "unit_amount",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
-                    {
-                        "unit_amount": "unit_amount",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
-                ]
-            },
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5834,7 +6660,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5853,12 +6679,19 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_18(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         )
 
         assert response.is_closed is True
@@ -5869,12 +6702,19 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_18(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="bulk_with_proration",
+            model_type="tiered_with_proration",
             name="Annual fee",
+            tiered_with_proration_config={
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    }
+                ]
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5887,32 +6727,24 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_19(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_19(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -5925,7 +6757,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -5944,16 +6776,12 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_19(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         )
 
         assert response.is_closed is True
@@ -5964,16 +6792,12 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_19(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_prorated_minimum_config={
-                "grouping_key": "x",
-                "minimum": "minimum",
-                "unit_rate": "unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_prorated_minimum",
+            model_type="unit_with_proration",
             name="Annual fee",
+            unit_with_proration_config={"unit_amount": "unit_amount"},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -5986,28 +6810,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_20(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -6015,28 +6826,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_20(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -6050,7 +6848,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6069,28 +6867,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_20(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         )
 
@@ -6102,28 +6887,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_20(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_with_metered_minimum_config={
+            grouped_allocation_config={
+                "allocation": "allocation",
                 "grouping_key": "x",
-                "minimum_unit_amount": "minimum_unit_amount",
-                "pricing_key": "pricing_key",
-                "scaling_factors": [
-                    {
-                        "scaling_factor": "scaling_factor",
-                        "scaling_value": "scaling_value",
-                    }
-                ],
-                "scaling_key": "scaling_key",
-                "unit_amounts": [
-                    {
-                        "pricing_value": "pricing_value",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+                "overage_unit_rate": "overage_unit_rate",
             },
             item_id="item_id",
-            model_type="grouped_with_metered_minimum",
+            model_type="grouped_allocation",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -6137,16 +6909,11 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_21(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -6154,16 +6921,22 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_21(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
-            currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
+            bulk_with_proration_config={
+                "tiers": [
+                    {
+                        "unit_amount": "unit_amount",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "unit_amount": "unit_amount",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ]
             },
+            cadence="one_time",
+            currency="currency",
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -6177,7 +6950,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6196,16 +6969,11 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_21(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         )
 
@@ -6217,16 +6985,11 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_21(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            bulk_with_proration_config={"tiers": [{"unit_amount": "unit_amount"}, {"unit_amount": "unit_amount"}]},
+            cadence="one_time",
             currency="currency",
-            grouped_with_min_max_thresholds_config={
-                "grouping_key": "x",
-                "maximum_charge": "maximum_charge",
-                "minimum_charge": "minimum_charge",
-                "per_unit_rate": "per_unit_rate",
-            },
             item_id="item_id",
-            model_type="grouped_with_min_max_thresholds",
+            model_type="bulk_with_proration",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -6240,20 +7003,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_22(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -6261,20 +7019,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_22(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -6288,7 +7041,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6307,20 +7060,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_22(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         )
 
@@ -6332,20 +7080,15 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_22(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            matrix_with_display_name_config={
-                "dimension": "dimension",
-                "unit_amounts": [
-                    {
-                        "dimension_value": "dimension_value",
-                        "display_name": "display_name",
-                        "unit_amount": "unit_amount",
-                    }
-                ],
+            grouped_with_prorated_minimum_config={
+                "grouping_key": "x",
+                "minimum": "minimum",
+                "unit_rate": "unit_rate",
             },
-            model_type="matrix_with_display_name",
+            item_id="item_id",
+            model_type="grouped_with_prorated_minimum",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -6359,24 +7102,28 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_23(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -6384,24 +7131,28 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_23(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -6415,7 +7166,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6434,24 +7185,28 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_23(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         )
 
@@ -6463,24 +7218,28 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_23(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            grouped_tiered_package_config={
+            grouped_with_metered_minimum_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
+                "minimum_unit_amount": "minimum_unit_amount",
+                "pricing_key": "pricing_key",
+                "scaling_factors": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "scaling_factor": "scaling_factor",
+                        "scaling_value": "scaling_value",
+                    }
+                ],
+                "scaling_key": "scaling_key",
+                "unit_amounts": [
                     {
-                        "per_unit": "per_unit",
-                        "tier_lower_bound": "tier_lower_bound",
-                    },
+                        "pricing_value": "pricing_value",
+                        "unit_amount": "unit_amount",
+                    }
                 ],
             },
             item_id="item_id",
-            model_type="grouped_tiered_package",
+            model_type="grouped_with_metered_minimum",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -6494,24 +7253,16 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_24(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
@@ -6519,24 +7270,16 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_with_all_params_overload_24(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
@@ -6550,7 +7293,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6569,24 +7312,16 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_24(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         )
 
@@ -6598,24 +7333,16 @@ class TestAsyncPrices:
     @parametrize
     async def test_streaming_response_create_overload_24(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
-            item_id="item_id",
-            max_group_tiered_package_config={
+            grouped_with_min_max_thresholds_config={
                 "grouping_key": "x",
-                "package_size": "package_size",
-                "tiers": [
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                    {
-                        "tier_lower_bound": "tier_lower_bound",
-                        "unit_amount": "unit_amount",
-                    },
-                ],
+                "maximum_charge": "maximum_charge",
+                "minimum_charge": "minimum_charge",
+                "per_unit_rate": "per_unit_rate",
             },
-            model_type="max_group_tiered_package",
+            item_id="item_id",
+            model_type="grouped_with_min_max_thresholds",
             name="Annual fee",
         ) as response:
             assert not response.is_closed
@@ -6629,45 +7356,42 @@ class TestAsyncPrices:
     @parametrize
     async def test_method_create_overload_25(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="scalable_matrix_with_unit_pricing",
-            name="Annual fee",
-            scalable_matrix_with_unit_pricing_config={
-                "first_dimension": "first_dimension",
-                "matrix_scaling_factors": [
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
                     {
-                        "first_dimension_value": "first_dimension_value",
-                        "scaling_factor": "scaling_factor",
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
                     }
                 ],
-                "unit_price": "unit_price",
             },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params_overload_25(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
-            model_type="scalable_matrix_with_unit_pricing",
-            name="Annual fee",
-            scalable_matrix_with_unit_pricing_config={
-                "first_dimension": "first_dimension",
-                "matrix_scaling_factors": [
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
                     {
-                        "first_dimension_value": "first_dimension_value",
-                        "scaling_factor": "scaling_factor",
-                        "second_dimension_value": "second_dimension_value",
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
                     }
                 ],
-                "unit_price": "unit_price",
-                "prorate": True,
-                "second_dimension": "second_dimension",
             },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -6680,7 +7404,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6699,7 +7423,400 @@ class TestAsyncPrices:
     @parametrize
     async def test_raw_response_create_overload_25(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
+                    {
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_25(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            matrix_with_display_name_config={
+                "dimension": "dimension",
+                "unit_amounts": [
+                    {
+                        "dimension_value": "dimension_value",
+                        "display_name": "display_name",
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            model_type="matrix_with_display_name",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_26(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_26(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_26(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_26(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            grouped_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                    {
+                        "per_unit": "per_unit",
+                        "tier_lower_bound": "tier_lower_bound",
+                    },
+                ],
+            },
+            item_id="item_id",
+            model_type="grouped_tiered_package",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_27(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_27(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_27(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_27(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            max_group_tiered_package_config={
+                "grouping_key": "x",
+                "package_size": "package_size",
+                "tiers": [
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                    {
+                        "tier_lower_bound": "tier_lower_bound",
+                        "unit_amount": "unit_amount",
+                    },
+                ],
+            },
+            model_type="max_group_tiered_package",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_28(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="scalable_matrix_with_unit_pricing",
+            name="Annual fee",
+            scalable_matrix_with_unit_pricing_config={
+                "first_dimension": "first_dimension",
+                "matrix_scaling_factors": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "scaling_factor": "scaling_factor",
+                    }
+                ],
+                "unit_price": "unit_price",
+            },
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_28(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="scalable_matrix_with_unit_pricing",
+            name="Annual fee",
+            scalable_matrix_with_unit_pricing_config={
+                "first_dimension": "first_dimension",
+                "matrix_scaling_factors": [
+                    {
+                        "first_dimension_value": "first_dimension_value",
+                        "scaling_factor": "scaling_factor",
+                        "second_dimension_value": "second_dimension_value",
+                    }
+                ],
+                "unit_price": "unit_price",
+                "grouping_key": "x",
+                "prorate": True,
+                "second_dimension": "second_dimension",
+            },
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_28(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_unit_pricing",
@@ -6722,9 +7839,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_25(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_28(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_unit_pricing",
@@ -6749,9 +7866,9 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_26(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_29(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -6779,9 +7896,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_26(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_29(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -6819,7 +7936,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6836,9 +7953,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_26(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_29(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -6870,9 +7987,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_26(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_29(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="scalable_matrix_with_tiered_pricing",
@@ -6906,9 +8023,9 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_27(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_30(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -6927,9 +8044,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_27(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_30(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -6956,7 +8073,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -6973,9 +8090,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_27(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_30(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -6998,9 +8115,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_27(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_30(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_bulk_config={
                 "dimension_values": [
                     {
@@ -7025,9 +8142,9 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_28(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_31(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -7042,9 +8159,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_28(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_31(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -7067,7 +8184,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -7084,9 +8201,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_28(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_31(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -7105,9 +8222,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_28(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_31(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             cumulative_grouped_allocation_config={
                 "cumulative_allocation": "cumulative_allocation",
                 "group_allocation": "group_allocation",
@@ -7128,9 +8245,241 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_29(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_32(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_32(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_32(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_32(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            daily_credit_allowance_config={
+                "daily_allowance": "daily_allowance",
+                "default_unit_amount": "default_unit_amount",
+                "dimensions": ["string"],
+                "event_day_property": "x",
+                "matrix_values": [
+                    {
+                        "dimension_values": ["string"],
+                        "unit_amount": "unit_amount",
+                    }
+                ],
+            },
+            item_id="item_id",
+            model_type="daily_credit_allowance",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_33(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_33(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+                "allowance_display_name": "x",
+                "consumption_display_name": "x",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_33(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_33(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            metered_allowance_config={
+                "allowance_grouping_value": "x",
+                "consumption_grouping_value": "x",
+                "grouping_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            model_type="metered_allowance",
+            name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_34(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -7140,9 +8489,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_29(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_34(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={
@@ -7163,7 +8512,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -7180,9 +8529,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_29(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_34(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -7196,9 +8545,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_29(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_34(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             minimum_composite_config={"minimum_amount": "minimum_amount"},
@@ -7214,26 +8563,31 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_30(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_35(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         )
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_30(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_35(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={
+                "percent": 1,
+                "maximum_amount": "maximum_amount",
+                "minimum_amount": "minimum_amount",
+                "prorated": True,
+            },
             billable_metric_id="billable_metric_id",
             billed_in_advance=True,
             billing_cycle_configuration={
@@ -7246,7 +8600,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -7263,14 +8617,14 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_30(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_35(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         )
 
         assert response.is_closed is True
@@ -7279,14 +8633,14 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_30(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_35(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             item_id="item_id",
             model_type="percent",
             name="Annual fee",
-            percent_config={"percent": 0},
+            percent_config={"percent": 1},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -7297,9 +8651,9 @@ class TestAsyncPrices:
         assert cast(Any, response.is_closed) is True
 
     @parametrize
-    async def test_method_create_overload_31(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_overload_36(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
@@ -7309,9 +8663,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_method_create_with_all_params_overload_31(self, async_client: AsyncOrb) -> None:
+    async def test_method_create_with_all_params_overload_36(self, async_client: AsyncOrb) -> None:
         price = await async_client.prices.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={
                 "unit_rating_key": "x",
@@ -7333,7 +8687,7 @@ class TestAsyncPrices:
                 "unit_config": {"unit_amount": "unit_amount"},
             },
             dimensional_price_configuration={
-                "dimension_values": ["string"],
+                "dimension_values": ["x"],
                 "dimensional_price_group_id": "dimensional_price_group_id",
                 "external_dimensional_price_group_id": "external_dimensional_price_group_id",
             },
@@ -7350,9 +8704,9 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_raw_response_create_overload_31(self, async_client: AsyncOrb) -> None:
+    async def test_raw_response_create_overload_36(self, async_client: AsyncOrb) -> None:
         response = await async_client.prices.with_raw_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
@@ -7366,14 +8720,117 @@ class TestAsyncPrices:
         assert_matches_type(Price, price, path=["response"])
 
     @parametrize
-    async def test_streaming_response_create_overload_31(self, async_client: AsyncOrb) -> None:
+    async def test_streaming_response_create_overload_36(self, async_client: AsyncOrb) -> None:
         async with async_client.prices.with_streaming_response.create(
-            cadence="annual",
+            cadence="one_time",
             currency="currency",
             event_output_config={"unit_rating_key": "x"},
             item_id="item_id",
             model_type="event_output",
             name="Annual fee",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            price = await response.parse()
+            assert_matches_type(Price, price, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_create_overload_37(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params_overload_37(self, async_client: AsyncOrb) -> None:
+        price = await async_client.prices.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+            billable_metric_id="billable_metric_id",
+            billed_in_advance=True,
+            billing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            conversion_rate=0,
+            conversion_rate_config={
+                "conversion_rate_type": "unit",
+                "unit_config": {"unit_amount": "unit_amount"},
+            },
+            dimensional_price_configuration={
+                "dimension_values": ["x"],
+                "dimensional_price_group_id": "dimensional_price_group_id",
+                "external_dimensional_price_group_id": "external_dimensional_price_group_id",
+            },
+            external_price_id="external_price_id",
+            fixed_price_quantity=0,
+            invoice_grouping_key="x",
+            invoicing_cycle_configuration={
+                "duration": 0,
+                "duration_unit": "day",
+            },
+            license_type_id="license_type_id",
+            metadata={"foo": "string"},
+        )
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_raw_response_create_overload_37(self, async_client: AsyncOrb) -> None:
+        response = await async_client.prices.with_raw_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        price = response.parse()
+        assert_matches_type(Price, price, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_create_overload_37(self, async_client: AsyncOrb) -> None:
+        async with async_client.prices.with_streaming_response.create(
+            cadence="one_time",
+            currency="currency",
+            item_id="item_id",
+            model_type="unit_with_multiplier",
+            name="Annual fee",
+            unit_with_multiplier_config={
+                "default_display_name": "x",
+                "display_name_key": "x",
+                "multiplier_key": "x",
+                "unit_amount": "unit_amount",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -7481,6 +8938,7 @@ class TestAsyncPrices:
             external_customer_id="external_customer_id",
             filter="my_numeric_property > 100 AND my_other_property = 'bar'",
             grouping_keys=["case when my_event_type = 'foo' then true else false end"],
+            metric_parameter_overrides={"foo": "bar"},
         )
         assert_matches_type(PriceEvaluateResponse, price, path=["response"])
 
@@ -7541,8 +8999,9 @@ class TestAsyncPrices:
                     "external_price_id": "external_price_id",
                     "filter": "my_numeric_property > 100 AND my_other_property = 'bar'",
                     "grouping_keys": ["case when my_event_type = 'foo' then true else false end"],
+                    "metric_parameter_overrides": {"foo": "bar"},
                     "price": {
-                        "cadence": "annual",
+                        "cadence": "one_time",
                         "currency": "currency",
                         "item_id": "item_id",
                         "model_type": "unit",
@@ -7550,6 +9009,7 @@ class TestAsyncPrices:
                         "unit_config": {
                             "unit_amount": "unit_amount",
                             "prorated": True,
+                            "scaling_factor": 0,
                         },
                         "billable_metric_id": "billable_metric_id",
                         "billed_in_advance": True,
@@ -7563,7 +9023,7 @@ class TestAsyncPrices:
                             "unit_config": {"unit_amount": "unit_amount"},
                         },
                         "dimensional_price_configuration": {
-                            "dimension_values": ["string"],
+                            "dimension_values": ["x"],
                             "dimensional_price_group_id": "dimensional_price_group_id",
                             "external_dimensional_price_group_id": "external_dimensional_price_group_id",
                         },
@@ -7638,8 +9098,9 @@ class TestAsyncPrices:
                     "external_price_id": "external_price_id",
                     "filter": "my_numeric_property > 100 AND my_other_property = 'bar'",
                     "grouping_keys": ["case when my_event_type = 'foo' then true else false end"],
+                    "metric_parameter_overrides": {"foo": "bar"},
                     "price": {
-                        "cadence": "annual",
+                        "cadence": "one_time",
                         "currency": "currency",
                         "item_id": "item_id",
                         "model_type": "unit",
@@ -7647,6 +9108,7 @@ class TestAsyncPrices:
                         "unit_config": {
                             "unit_amount": "unit_amount",
                             "prorated": True,
+                            "scaling_factor": 0,
                         },
                         "billable_metric_id": "billable_metric_id",
                         "billed_in_advance": True,
@@ -7660,7 +9122,7 @@ class TestAsyncPrices:
                             "unit_config": {"unit_amount": "unit_amount"},
                         },
                         "dimensional_price_configuration": {
-                            "dimension_values": ["string"],
+                            "dimension_values": ["x"],
                             "dimensional_price_group_id": "dimensional_price_group_id",
                             "external_dimensional_price_group_id": "external_dimensional_price_group_id",
                         },
